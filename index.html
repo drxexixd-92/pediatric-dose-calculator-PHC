@@ -170,648 +170,387 @@ footer{background:var(--navy);color:rgba(255,255,255,.72);padding:26px 24px;text
 </footer>
 
 <script>
-// ── DRUG DATABASE ─────────────────────────────────────────────────────────────
-// concMgMl = Wasfaty concentration in mg/mL (used for auto mL calculation)
-// dosePerKg = [low, high] mg/kg per DOSE (not per day) unless isDayDose:true
-// maxDoseMg = max per single dose in mg
-// maxDayMg  = max per day in mg
-// fixedMg   = fixed dose (not weight-based)
-// fixedUnit = "IU" for vitamins
-// ageBasedFn= function(ageMonths) returns dose string for age-dependent fixed dosing
-
 var DRUGS = {
-
   "Amoxicillin": {
-    wasfatyConc: "250 mg/5mL Powder for Suspension",
-    concMgMl: 50,
-    indications: [
-      { id:"aom_hi", label:"AOM — High-dose (Infants ≥3mo & Children)",
-        isDayDose:true, dosePerKg:[80,90], freq:"q12h (twice daily)", freqPerDay:2,
-        maxDayMg:4000, duration:"10d severe/recurrent; 5-7d mild-moderate ≥2y",
-        notes:["High-dose for severe, recurrent AOM or TM perforation","4,000 mg/day maximum suggested","Children under 2y: always 10 days"] },
-      { id:"aom_std", label:"AOM — Standard-dose (Infants ≥3mo & Children)",
-        isDayDose:true, dosePerKg:[40,50], freq:"q8-12h", freqPerDay:2,
-        maxDayMg:1500, duration:"10d severe; 5-7d mild-moderate ≥2y",
-        notes:["Standard dose for non-severe AOM"] },
-      { id:"cap_empiric", label:"CAP — Empiric (Infants ≥3mo, Children, Adol)",
-        isDayDose:true, dosePerKg:[90,90], freq:"q12h (twice daily)", freqPerDay:2,
-        maxDayMg:4000, duration:"5d uncomplicated; 7-10d complicated",
-        notes:["First-line for CAP in children","5-day course adequate for uncomplicated CAP"] },
-      { id:"cap_gas", label:"CAP — GAS, mild/step-down",
-        isDayDose:true, dosePerKg:[50,75], freq:"q12h (twice daily)", freqPerDay:2,
-        maxDayMg:4000, duration:"Same as CAP empiric",
-        notes:["For Group A Streptococcus pneumonia, mild or step-down therapy"] },
-      { id:"cap_spn_low", label:"CAP — S. pneumoniae (MIC ≤2 mcg/mL)",
-        isDayDose:true, dosePerKg:[90,90], freq:"q12h or q8h", freqPerDay:2,
-        maxDayMg:4000, duration:"Same as CAP empiric",
-        notes:["q12h: 90 mg/kg/day","q8h: 45 mg/kg/day — either is acceptable"] },
-      { id:"rhino_std", label:"Rhinosinusitis — Standard (<10% PNS)",
-        isDayDose:true, dosePerKg:[40,45], freq:"q12h", freqPerDay:2,
-        maxDoseMg:875, duration:"10 days (some guidelines 5d)",
-        notes:["Max 875 mg/dose q12h OR 500 mg/dose q8h","For <10% penicillin-nonsusceptible prevalence"] },
-      { id:"rhino_hi", label:"Rhinosinusitis — High-dose (≥10% PNS)",
-        isDayDose:true, dosePerKg:[80,90], freq:"q8-12h", freqPerDay:2,
-        maxDayMg:4000, duration:"10 days",
-        notes:["For areas with ≥10% penicillin-nonsusceptible S. pneumoniae"] },
-      { id:"gas_pharyngitis", label:"GAS Pharyngitis / Tonsillitis",
-        isDayDose:true, dosePerKg:[50,50], freq:"once daily or q12h", freqPerDay:1,
-        maxDayMg:1000, duration:"10 days",
-        notes:["Once daily dosing as effective as divided doses","Max 1,000 mg/day"] },
-      { id:"uti_children", label:"UTI — Children & Adolescents",
-        isDayDose:true, dosePerKg:[50,100], freq:"q8h (three times daily)", freqPerDay:3,
-        maxDoseMg:500, duration:"7-14d; may be 3-5d for cystitis",
-        notes:["Cystitis: may consider 30-45 mg/kg/day q8h","Max 500 mg/dose","Not typically used empirically in infants"] }
+    wasfatyConc:"250 mg/5mL Powder for Suspension",concMgMl:50,
+    indications:[
+      {id:"aom_hi",label:"AOM — High-dose (Infants ≥3mo & Children)",isDayDose:true,dosePerKg:[80,90],freqPerDay:2,freqLabel:"twice daily",maxDayMg:4000,duration:"10d severe/recurrent; 5-7d mild-moderate ≥2y",notes:["High-dose for severe or recurrent AOM","Max 4,000 mg/day","Under 2y: always 10 days"]},
+      {id:"aom_std",label:"AOM — Standard-dose",isDayDose:true,dosePerKg:[40,50],freqPerDay:2,freqLabel:"twice daily",maxDayMg:1500,duration:"10d severe; 5-7d mild-moderate ≥2y",notes:["Standard dose for non-severe AOM","Max 1,500 mg/day"]},
+      {id:"cap_empiric",label:"CAP — Empiric (Infants ≥3mo, Children, Adol)",isDayDose:true,dosePerKg:[90,90],freqPerDay:2,freqLabel:"twice daily",maxDayMg:4000,duration:"5d uncomplicated; 7-10d complicated",notes:["First-line for CAP","5-day course for uncomplicated cases"]},
+      {id:"cap_gas",label:"CAP — GAS, mild/step-down",isDayDose:true,dosePerKg:[50,75],freqPerDay:2,freqLabel:"twice daily",maxDayMg:4000,duration:"Same as CAP empiric",notes:["For Group A Streptococcus pneumonia"]},
+      {id:"cap_spn",label:"CAP — S. pneumoniae (MIC ≤2 mcg/mL)",isDayDose:true,dosePerKg:[90,90],freqPerDay:2,freqLabel:"twice daily",maxDayMg:4000,duration:"Same as CAP empiric",notes:["q12h: 90 mg/kg/day OR q8h: 45 mg/kg/day"]},
+      {id:"rhino_std",label:"Rhinosinusitis — Standard (<10% PNS)",isDayDose:true,dosePerKg:[40,45],freqPerDay:2,freqLabel:"twice daily",maxDoseMg:875,duration:"10 days",notes:["Max 875 mg/dose q12h or 500 mg/dose q8h"]},
+      {id:"rhino_hi",label:"Rhinosinusitis — High-dose (≥10% PNS)",isDayDose:true,dosePerKg:[80,90],freqPerDay:2,freqLabel:"twice daily",maxDayMg:4000,duration:"10 days",notes:["For areas with ≥10% penicillin-nonsusceptible S. pneumoniae"]},
+      {id:"gas_pharyngitis",label:"GAS Pharyngitis / Tonsillitis",isDayDose:true,dosePerKg:[50,50],freqPerDay:1,freqLabel:"once daily",maxDayMg:1000,duration:"10 days",notes:["Once daily dosing as effective as divided doses","Max 1,000 mg/day"]},
+      {id:"uti_children",label:"UTI — Children & Adolescents",isDayDose:true,dosePerKg:[50,100],freqPerDay:3,freqLabel:"three times daily",maxDoseMg:500,duration:"7-14d; may be 3-5d cystitis",notes:["Max 500 mg/dose","Not typically used empirically in infants"]}
     ]
   },
-
   "Co-amoxiclav (Amoxicillin/Clavulanate)": {
-    wasfatyConc: "25/6.2 mg/mL Powder for Suspension (4:1 ratio)",
-    concMgMl: 25,
-    warning: "Wasfaty stocks 4:1 ratio only. AOM high-dose requires 14:1 product (NOT available on Wasfaty).",
-    indications: [
-      { id:"aom_std_amcl", label:"AOM — Standard-dose (4:1 or 7:1)",
-        isDayDose:true, dosePerKg:[40,45], freq:"q8-12h", freqPerDay:2,
-        maxDayMg:1750, duration:"10d (<2y); 5-7d (≥2y mild)",
-        notes:["Standard formulations (4:1 or 7:1)","Max 1,750 mg/day as amoxicillin component","14:1 product for high-dose AOM — NOT available on Wasfaty"] },
-      { id:"cap_amcl", label:"CAP — Empiric / H. influenzae BLP+",
-        isDayDose:true, dosePerKg:[90,90], freq:"q12h", freqPerDay:2,
-        maxDayMg:4000, duration:"5d uncomplicated; 7-10d if slow response",
-        notes:["High-dose for H. influenzae beta-lactamase positive","Standard: 45 mg/kg/day q8h"] },
-      { id:"rhino_amcl", label:"Rhinosinusitis — Standard",
-        isDayDose:true, dosePerKg:[40,45], freq:"q12h", freqPerDay:2,
-        maxDoseMg:875, duration:"10d historically; some suggest 5d",
-        notes:["Max 875 mg/dose q12h OR 500 mg/dose q8h"] },
-      { id:"uti_amcl", label:"UTI (Infants ≥2mo, Children, Adol)",
-        isDayDose:true, dosePerKg:[20,50], freq:"q8-12h", freqPerDay:2,
-        maxDayMg:1750, duration:"7-14d; may be 3-5d uncomplicated cystitis ≥2y",
-        notes:["Max 1,750 mg/day","q8h: 500 mg/dose; q12h: 875 mg/dose"] },
-      { id:"bite_amcl", label:"Bite Wound (Animal/Human)",
-        isDayDose:true, dosePerKg:[40,50], freq:"q8-12h", freqPerDay:2,
-        maxDoseMg:875, duration:"Prophylaxis 3-5d; treatment 5-14d",
-        notes:["q8h: max 500 mg/dose; q12h: max 875 mg/dose"] },
-      { id:"impetigo_amcl", label:"Impetigo",
-        isDayDose:true, dosePerKg:[25,45], freq:"q8-12h", freqPerDay:2,
-        maxDoseMg:875, duration:"7 days",
-        notes:["q8h: max 500 mg/dose; q12h: max 875 mg/dose"] }
+    wasfatyConc:"25/6.2 mg/mL Powder for Suspension (4:1 ratio)",concMgMl:25,
+    warning:"Wasfaty stocks 4:1 ratio only. AOM high-dose needs 14:1 product — NOT on Wasfaty.",
+    indications:[
+      {id:"aom_std_amcl",label:"AOM — Standard-dose",isDayDose:true,dosePerKg:[40,45],freqPerDay:2,freqLabel:"twice daily",maxDayMg:1750,duration:"10d (<2y); 5-7d (≥2y mild)",notes:["Standard 4:1 formulation","Max 1,750 mg/day as amoxicillin"]},
+      {id:"cap_amcl",label:"CAP — Empiric / H. influenzae BLP+",isDayDose:true,dosePerKg:[90,90],freqPerDay:2,freqLabel:"twice daily",maxDayMg:4000,duration:"5d; 7-10d if slow response",notes:["High-dose for beta-lactamase positive H. influenzae"]},
+      {id:"rhino_amcl",label:"Rhinosinusitis — Standard",isDayDose:true,dosePerKg:[40,45],freqPerDay:2,freqLabel:"twice daily",maxDoseMg:875,duration:"10 days",notes:["Max 875 mg/dose q12h or 500 mg/dose q8h"]},
+      {id:"uti_amcl",label:"UTI (Infants ≥2mo, Children, Adol)",isDayDose:true,dosePerKg:[20,50],freqPerDay:2,freqLabel:"twice daily",maxDayMg:1750,duration:"7-14d; may be 3-5d cystitis ≥2y",notes:["Max 1,750 mg/day","q8h: 500 mg/dose; q12h: 875 mg/dose"]},
+      {id:"bite_amcl",label:"Bite Wound (Animal/Human)",isDayDose:true,dosePerKg:[40,50],freqPerDay:2,freqLabel:"twice daily",maxDoseMg:875,duration:"Prophylaxis 3-5d; treatment 5-14d",notes:["q8h: max 500 mg/dose; q12h: max 875 mg/dose"]},
+      {id:"impetigo_amcl",label:"Impetigo",isDayDose:true,dosePerKg:[25,45],freqPerDay:2,freqLabel:"twice daily",maxDoseMg:875,duration:"7 days",notes:["q8h: max 500 mg/dose; q12h: max 875 mg/dose"]}
     ]
   },
-
   "Azithromycin": {
-    wasfatyConc: "200 mg/5mL Powder for Suspension",
-    concMgMl: 40,
-    indications: [
-      { id:"cap_5d", label:"CAP Atypical — 5-day mild (Infants >3mo, Children, Adol)",
-        isDayDose:false, dosePerKg:[10,10], freq:"once daily (Day 1 only)", freqPerDay:1,
-        maxDoseMg:500, duration:"5 days",
-        notes:["Day 1: 10 mg/kg/dose (max 500 mg)","Days 2-5: 5 mg/kg/dose once daily (max 250 mg)","Result below shows Day 1 dose — halve from Day 2"] },
-      { id:"cap_3d", label:"CAP Atypical — 3-day",
-        isDayDose:false, dosePerKg:[10,10], freq:"once daily", freqPerDay:1,
-        maxDoseMg:500, duration:"3 days",
-        notes:["10 mg/kg/dose once daily (max 500 mg)","Oral or IV"] },
-      { id:"gas_5d", label:"GAS Pharyngitis — 5-day (severe PCN allergy)",
-        isDayDose:false, dosePerKg:[12,12], freq:"once daily", freqPerDay:1,
-        maxDoseMg:500, duration:"5 days",
-        notes:["12 mg/kg/dose once daily (max 500 mg)","For severe penicillin allergy only"] },
-      { id:"gas_3d", label:"GAS Pharyngitis — 3-day",
-        isDayDose:false, dosePerKg:[20,20], freq:"once daily", freqPerDay:1,
-        maxDoseMg:1000, duration:"3 days",
-        notes:["20 mg/kg/dose once daily (max 1,000 mg)","Doses ≥60 mg/kg per course preferred for efficacy"] }
+    wasfatyConc:"200 mg/5mL Powder for Suspension",concMgMl:40,
+    indications:[
+      {id:"cap_5d",label:"CAP Atypical — 5-day (Infants >3mo, Children, Adol)",isDayDose:false,dosePerKg:[10,10],freqPerDay:1,freqLabel:"once daily",maxDoseMg:500,duration:"5 days",notes:["Day 1: 10 mg/kg (max 500 mg) — shown below","Days 2-5: HALF the dose → 5 mg/kg/dose (max 250 mg)"]},
+      {id:"cap_3d",label:"CAP Atypical — 3-day",isDayDose:false,dosePerKg:[10,10],freqPerDay:1,freqLabel:"once daily",maxDoseMg:500,duration:"3 days",notes:["10 mg/kg/dose once daily (max 500 mg)"]},
+      {id:"gas_5d",label:"GAS Pharyngitis — 5-day (severe PCN allergy)",isDayDose:false,dosePerKg:[12,12],freqPerDay:1,freqLabel:"once daily",maxDoseMg:500,duration:"5 days",notes:["12 mg/kg/dose once daily (max 500 mg)","For severe penicillin allergy only"]},
+      {id:"gas_3d",label:"GAS Pharyngitis — 3-day",isDayDose:false,dosePerKg:[20,20],freqPerDay:1,freqLabel:"once daily",maxDoseMg:1000,duration:"3 days",notes:["20 mg/kg/dose once daily (max 1,000 mg)"]}
     ]
   },
-
   "Cephalexin": {
-    wasfatyConc: "25 mg/mL Powder for Suspension",
-    concMgMl: 25,
-    indications: [
-      { id:"uti_mild_ceph", label:"UTI — Mild-moderate (cystitis)",
-        isDayDose:true, dosePerKg:[25,50], freq:"q6-12h", freqPerDay:2,
-        maxDoseMg:500, duration:"5 days (uncomplicated cystitis)",
-        notes:["25-50 mg/kg/day divided q6-12h","Max 500 mg/dose"] },
-      { id:"uti_sev_ceph", label:"UTI — Severe (pyelonephritis)",
-        isDayDose:true, dosePerKg:[50,100], freq:"q6-8h", freqPerDay:3,
-        maxDoseMg:1000, duration:"7-10 days",
-        notes:["50-100 mg/kg/day divided q6-8h","Max 1,000 mg/dose"] }
+    wasfatyConc:"25 mg/mL Powder for Suspension",concMgMl:25,
+    indications:[
+      {id:"uti_mild_ceph",label:"UTI — Mild-moderate (cystitis)",isDayDose:true,dosePerKg:[25,50],freqPerDay:2,freqLabel:"twice daily",maxDoseMg:500,duration:"5 days",notes:["Max 500 mg/dose"]},
+      {id:"uti_sev_ceph",label:"UTI — Severe (pyelonephritis)",isDayDose:true,dosePerKg:[50,100],freqPerDay:3,freqLabel:"three times daily",maxDoseMg:1000,duration:"7-10 days",notes:["Max 1,000 mg/dose"]}
     ]
   },
-
   "Cefixime": {
-    wasfatyConc: "100 mg/5mL Suspension",
-    concMgMl: 20,
-    indications: [
-      { id:"uti_cefixime", label:"UTI — Acute (Infants ≥2mo+)",
-        isDayDose:true, dosePerKg:[8,8], freq:"once daily or q12h", freqPerDay:1,
-        maxDoseMg:null, duration:"5d cystitis; 7-10d complicated",
-        notes:["8 mg/kg/day once daily or divided q12h","Limited data in infants under 6 months"] }
+    wasfatyConc:"100 mg/5mL Suspension",concMgMl:20,
+    indications:[
+      {id:"uti_cefixime",label:"UTI — Acute (Infants ≥2mo)",isDayDose:true,dosePerKg:[8,8],freqPerDay:1,freqLabel:"once daily",maxDoseMg:null,duration:"5d cystitis; 7-10d complicated",notes:["8 mg/kg/day once daily or divided q12h"]}
     ]
   },
-
   "Co-trimoxazole (TMP/SMX)": {
-    wasfatyConc: "SMX 200mg / TMP 40mg per 5mL Syrup",
-    concMgMl: 8,
-    concNote: "Concentration shown as TMP component: 8 mg TMP/mL",
-    indications: [
-      { id:"uti_tmp_oral", label:"UTI — Oral (Infants ≥2mo+)",
-        isDayDose:true, dosePerKg:[6,12], freq:"q12h (twice daily)", freqPerDay:2,
-        maxDoseMg:160, duration:"3-5d cystitis; 7-10d complicated",
-        isTMP:true, notes:["Dose as TMP component: 6-12 mg TMP/kg/day","Max 160 mg TMP/dose","Wasfaty: SMX 200mg/TMP 40mg per 5mL"] }
+    wasfatyConc:"SMX 200mg/TMP 40mg per 5mL Syrup",concMgMl:8,
+    concNote:"Concentration as TMP: 8 mg TMP/mL",
+    indications:[
+      {id:"uti_tmp",label:"UTI — Oral (Infants ≥2mo)",isDayDose:true,dosePerKg:[6,12],freqPerDay:2,freqLabel:"twice daily",maxDoseMg:160,isTMP:true,duration:"3-5d cystitis; 7-10d complicated",notes:["Dose as TMP component: 6-12 mg TMP/kg/day","Max 160 mg TMP/dose"]}
     ]
   },
-
   "Metronidazole": {
-    wasfatyConc: "125 mg/5mL Suspension",
-    concMgMl: 25,
-    indications: [
-      { id:"giardia_metro", label:"Giardiasis (Infants, Children, Adol)",
-        isDayDose:false, dosePerKg:[5,5], freq:"q8h (three times daily)", freqPerDay:3,
-        maxDoseMg:250, duration:"5-7 days",
-        notes:["5 mg/kg/dose every 8 hours","Max 250 mg/dose","Duration: 5-7 days"] }
+    wasfatyConc:"125 mg/5mL Suspension",concMgMl:25,
+    indications:[
+      {id:"giardia",label:"Giardiasis (Infants, Children, Adol)",isDayDose:false,dosePerKg:[5,5],freqPerDay:3,freqLabel:"three times daily",maxDoseMg:250,duration:"5-7 days",notes:["5 mg/kg/dose every 8 hours","Max 250 mg/dose"]}
     ]
   },
-
   "Acyclovir": {
-    wasfatyConc: "200 mg/5mL Suspension",
-    concMgMl: 40,
-    indications: [
-      { id:"hsv_4x", label:"HSV Orolabial 4x/day — Infants, Children, Adol",
-        isDayDose:false, dosePerKg:[20,20], freq:"4 times daily", freqPerDay:4,
-        maxDoseMg:800, duration:"5-7 days",
-        notes:["20 mg/kg/dose 4x/day (max 800 mg/dose)","Pediatric, limited data (no HIV)"] },
-      { id:"hsv_5x", label:"HSV Orolabial 5x/day — Children ≤6y",
-        isDayDose:false, dosePerKg:[15,15], freq:"5 times daily", freqPerDay:5,
-        maxDoseMg:200, duration:"7 days",
-        notes:["15 mg/kg/dose 5x/day (max 200 mg/dose)","Alternative max: 3,200 mg/day","Pediatric, limited data"] },
-      { id:"varicella_oral", label:"Varicella — Uncomplicated (Oral, Adol/Adult)",
-        fixedMg:800, freq:"5 times daily", freqPerDay:5,
-        maxDoseMg:800, duration:"5-7 days",
-        notes:["Fixed dose: 800 mg 5x/day","Adult/adolescent dosing — NOT weight-based","Refer to specialist for younger children"] }
+    wasfatyConc:"200 mg/5mL Suspension",concMgMl:40,
+    indications:[
+      {id:"hsv_4x",label:"HSV Orolabial 4x/day (Infants, Children, Adol)",isDayDose:false,dosePerKg:[20,20],freqPerDay:4,freqLabel:"four times daily",maxDoseMg:800,duration:"5-7 days",notes:["20 mg/kg/dose 4x/day (max 800 mg/dose)"]},
+      {id:"hsv_5x",label:"HSV Orolabial 5x/day (Children ≤6y)",isDayDose:false,dosePerKg:[15,15],freqPerDay:5,freqLabel:"five times daily",maxDoseMg:200,duration:"7 days",notes:["15 mg/kg/dose 5x/day (max 200 mg/dose)"]},
+      {id:"varicella_oral",label:"Varicella Uncomplicated (Adol/Adult fixed dose)",fixedMg:800,freqPerDay:5,freqLabel:"five times daily",maxDoseMg:800,duration:"5-7 days",notes:["Fixed adult dose: 800 mg 5x/day — NOT weight-based"]}
     ]
   },
-
   "Mebendazole": {
-    wasfatyConc: "100 mg/5mL Suspension or 100 mg Tablets",
-    concMgMl: 20,
-    indications: [
-      { id:"pinworm_meben", label:"Enterobiasis / Pinworm",
-        fixedMg:100, freq:"Single dose", freqPerDay:1,
-        maxDoseMg:100, duration:"Single dose; repeat in 2 weeks",
-        notes:["100 mg single dose regardless of weight","Repeat in 2 weeks","Limited data under 2 years","Treat all household members simultaneously"] }
+    wasfatyConc:"100 mg/5mL Suspension or 100 mg Tablets",concMgMl:20,
+    indications:[
+      {id:"pinworm",label:"Enterobiasis / Pinworm",fixedMg:100,freqPerDay:1,freqLabel:"single dose",maxDoseMg:100,duration:"Single dose; repeat in 2 weeks",notes:["100 mg once regardless of weight","Repeat in 2 weeks","Treat all household members"]}
     ]
   },
-
   "Nystatin": {
-    wasfatyConc: "100,000 IU/mL Suspension",
-    concMgMl: null,
-    concIU: 100000,
-    indications: [
-      { id:"thrush_inf", label:"Oral Thrush — Infants",
-        fixedIU:200000, freq:"4 times daily", freqPerDay:4,
-        maxDayIU:800000, duration:"7-14 days",
-        notes:["200,000 units 4x/day","Apply half dose to each side of mouth","Continue 48h after clinical resolution","Volume: 2 mL per dose (at 100,000 IU/mL)"] },
-      { id:"thrush_child", label:"Oral Thrush — Children & Adolescents",
-        fixedIU:500000, freq:"4 times daily", freqPerDay:4,
-        maxDayIU:2400000, duration:"7-14 days",
-        notes:["400,000-600,000 units 4x/day","Swish and retain in mouth","Do not swallow immediately","Volume: 5 mL per dose (at 100,000 IU/mL)"] }
+    wasfatyConc:"100,000 IU/mL Suspension",concMgMl:null,concIU:100000,
+    indications:[
+      {id:"thrush_inf",label:"Oral Thrush — Infants",fixedIU:200000,freqPerDay:4,freqLabel:"four times daily",maxDayIU:800000,duration:"7-14 days",notes:["200,000 units 4x/day","Half dose each side of mouth","= 2 mL per dose at 100,000 IU/mL"]},
+      {id:"thrush_child",label:"Oral Thrush — Children & Adolescents",fixedIU:500000,freqPerDay:4,freqLabel:"four times daily",maxDayIU:2400000,duration:"7-14 days",notes:["400,000-600,000 units 4x/day","Swish and retain","= 5 mL per dose at 100,000 IU/mL"]}
     ]
   },
-
   "Cetirizine": {
-    wasfatyConc: "1 mg/mL Solution",
-    concMgMl: 1,
-    indications: [
-      { id:"allergic_rhinitis_cet", label:"Allergic Rhinitis / Conjunctivitis",
-        ageBasedFn: true, freq:"once daily", freqPerDay:1,
-        maxDoseMg:10, duration:"As needed / seasonal",
-        notes:["Not recommended under 6 months","Age ≥6mo-<2y: 2.5 mg once daily","Age <2y: may increase to 2.5 mg twice daily","Age 2-<6y: 2.5-5 mg once daily","Age ≥6y & Adol: 5-10 mg once daily"] }
+    wasfatyConc:"1 mg/mL Solution",concMgMl:1,
+    indications:[
+      {id:"rhinitis_cet",label:"Allergic Rhinitis / Conjunctivitis",ageBasedFn:true,freqLabel:"once daily",duration:"As needed / seasonal",notes:["Not recommended under 6 months","≥6mo: 2.5 mg once daily","<2y: may increase to 2.5 mg twice daily","2-<6y: 2.5-5 mg once daily","≥6y: 5-10 mg once daily"]}
     ]
   },
-
   "Prednisolone": {
-    wasfatyConc: "15 mg/5mL Oral Liquid or 5 mg Tablets",
-    concMgMl: 3,
-    warning: "Wasfaty stocks prednisoLONE (not predniSONE). Prednisolone is near 1:1 equivalent to prednisone.",
-    indications: [
-      { id:"asthma_pred", label:"Acute Asthma Exacerbation (Infants, Children, Adol)",
-        isDayDose:true, dosePerKg:[1,2], freq:"once or twice daily", freqPerDay:1,
-        maxDayMg:60, duration:"3-5 days (up to 10d if needed)",
-        ageCaps: true,
-        notes:["1-2 mg/kg/day divided once or twice daily","Age caps: ≤2y → max 20mg/day; 3-5y → max 30mg/day; 6-11y → max 40mg/day; ≥12y → max 40-50mg/day","Overall max: 60 mg/day","No taper needed if under 14 days"] }
+    wasfatyConc:"15 mg/5mL Oral Liquid or 5 mg Tablets",concMgMl:3,
+    warning:"Wasfaty stocks prednisoLONE (not predniSONE). Near 1:1 equivalent.",
+    indications:[
+      {id:"asthma_pred",label:"Acute Asthma Exacerbation",isDayDose:true,dosePerKg:[1,2],freqPerDay:1,freqLabel:"once daily",maxDayMg:60,ageCaps:true,duration:"3-5 days (up to 10d if needed)",notes:["1-2 mg/kg/day once daily","Age caps: ≤2y max 20mg; 3-5y max 30mg; 6-11y max 40mg; ≥12y max 40-50mg","No taper if under 14 days"]}
     ]
   },
-
   "Budesonide (Nebulised)": {
-    wasfatyConc: "0.5 mg/mL Suspension for Nebulization",
-    concMgMl: 0.5,
-    indications: [
-      { id:"bud_infant", label:"Asthma Maintenance — Infants ≥6mo (limited data)",
-        fixedMg:0.25, fixedUnit:"mg", freq:"twice daily (BID) or 0.5 mg once daily", freqPerDay:2,
-        maxDayMg:1, duration:"Ongoing maintenance",
-        notes:["Initial: 0.25 mg BID or 0.5 mg once daily","Max 1 mg/day","Limited data in infants under 6 months"] },
-      { id:"bud_prior_bronch", label:"Asthma Maintenance — Children/Adol (prior bronchodilators only)",
-        fixedMg:0.25, fixedUnit:"mg", freq:"twice daily (BID) or 0.5 mg once daily", freqPerDay:2,
-        maxDayMg:0.5, duration:"Ongoing maintenance",
-        notes:["Initial: 0.25 mg BID or 0.5 mg once daily","Max 0.5 mg/day for this step"] },
-      { id:"bud_prior_ics", label:"Asthma Maintenance — Children/Adol (prior ICS)",
-        fixedMg:0.25, fixedUnit:"mg", freq:"twice daily (BID) or 0.5 mg once daily", freqPerDay:2,
-        maxDayMg:1, duration:"Ongoing maintenance",
-        notes:["Initial: 0.25 mg BID or 0.5 mg once daily","Max 1 mg/day"] },
-      { id:"bud_prior_oral", label:"Asthma Maintenance — Children/Adol (prior oral corticosteroids)",
-        fixedMg:0.5, fixedUnit:"mg", freq:"twice daily (BID) or 1 mg once daily", freqPerDay:2,
-        maxDayMg:1, duration:"Ongoing maintenance",
-        notes:["Initial: 0.5 mg BID or 1 mg once daily","Max 1 mg/day"] }
+    wasfatyConc:"0.5 mg/mL Suspension for Nebulization",concMgMl:0.5,
+    indications:[
+      {id:"bud_bronch",label:"Asthma Maintenance — prior bronchodilators only",fixedMg:0.25,fixedUnit:"mg",freqPerDay:2,freqLabel:"twice daily",maxDayMg:0.5,duration:"Ongoing",notes:["0.25 mg twice daily OR 0.5 mg once daily","Max 0.5 mg/day"]},
+      {id:"bud_ics",label:"Asthma Maintenance — prior ICS or breastfed infant",fixedMg:0.25,fixedUnit:"mg",freqPerDay:2,freqLabel:"twice daily",maxDayMg:1,duration:"Ongoing",notes:["0.25 mg twice daily OR 0.5 mg once daily","Max 1 mg/day"]},
+      {id:"bud_oral_cs",label:"Asthma Maintenance — prior oral corticosteroids",fixedMg:0.5,fixedUnit:"mg",freqPerDay:2,freqLabel:"twice daily",maxDayMg:1,duration:"Ongoing",notes:["0.5 mg twice daily OR 1 mg once daily","Max 1 mg/day"]}
     ]
   },
-
   "Simethicone": {
-    wasfatyConc: "40 mg/mL Drops",
-    concMgMl: 40,
-    indications: [
-      { id:"sime_infant", label:"Infant Gas / Colic (<2y, <10.9 kg)",
-        fixedMg:20, freq:"4 times daily after meals & bedtime", freqPerDay:4,
-        maxDayMg:240, duration:"PRN",
-        notes:["20 mg 4x/day PRN","Max 240 mg/24h","For infants under 2y weighing less than 10.9 kg"] },
-      { id:"sime_child", label:"Gas / Bloating (<2y ≥10.9kg or 2-<12y)",
-        fixedMg:40, freq:"4 times daily PRN", freqPerDay:4,
-        maxDayMg:480, duration:"PRN",
-        notes:["40 mg 4x/day PRN","Max 480 mg/24h"] },
-      { id:"sime_adol", label:"Gas / Bloating (≥12y & Adolescents)",
-        fixedMg:80, freq:"4 times daily PRN", freqPerDay:4,
-        maxDayMg:500, duration:"PRN",
-        notes:["40-125 mg 4x/day PRN","Max 500 mg/24h","Some formulations: 250 mg single dose"] }
+    wasfatyConc:"40 mg/mL Drops",concMgMl:40,
+    indications:[
+      {id:"sime_infant",label:"Infant Colic (<2y & <10.9 kg)",fixedMg:20,freqPerDay:4,freqLabel:"four times daily",maxDayMg:240,duration:"PRN",notes:["20 mg 4x/day PRN after meals and at bedtime","Max 240 mg/day"]},
+      {id:"sime_child",label:"Gas/Bloating (<2y ≥10.9kg or 2-<12y)",fixedMg:40,freqPerDay:4,freqLabel:"four times daily",maxDayMg:480,duration:"PRN",notes:["40 mg 4x/day PRN","Max 480 mg/day"]},
+      {id:"sime_adol",label:"Gas/Bloating (≥12y & Adolescents)",fixedMg:80,freqPerDay:4,freqLabel:"four times daily",maxDayMg:500,duration:"PRN",notes:["40-125 mg 4x/day PRN","Max 500 mg/day"]}
     ]
   },
-
   "Domperidone": {
-    wasfatyConc: "1 mg/mL Suspension",
-    concMgMl: 1,
-    warning: "NASPGHAN/ESPGHAN do not recommend routine use. QTc prolongation risk. US: IND only.",
-    indications: [
-      { id:"domp_child", label:"Nausea/Vomiting — Children (<35 kg)",
-        isDayDose:false, dosePerKg:[0.3,0.6], freq:"3-4 times daily before meals", freqPerDay:3,
-        maxDoseMg:10, maxDayMg:30, duration:"Shortest effective duration",
-        notes:["0.3-0.6 mg/kg/dose 3-4x/day before meals","Max 10 mg/dose; 30 mg/day","QTc monitoring recommended"] },
-      { id:"domp_adol", label:"Nausea/Vomiting — Adolescents (≥12y & ≥35 kg)",
-        fixedMg:10, freq:"3 times daily before meals", freqPerDay:3,
-        maxDayMg:30, duration:"Shortest effective duration",
-        notes:["Fixed dose: 10 mg 3x/day before meals","Max 30 mg/day","QTc monitoring recommended"] }
+    wasfatyConc:"1 mg/mL Suspension",concMgMl:1,
+    warning:"NASPGHAN/ESPGHAN: do not recommend routine use. QTc prolongation risk.",
+    indications:[
+      {id:"domp_child",label:"Nausea/Vomiting — Children (<35 kg)",isDayDose:false,dosePerKg:[0.3,0.6],freqPerDay:3,freqLabel:"three times daily before meals",maxDoseMg:10,maxDayMg:30,duration:"Shortest effective duration",notes:["0.3-0.6 mg/kg/dose 3-4x/day","Max 10 mg/dose; 30 mg/day"]},
+      {id:"domp_adol",label:"Nausea/Vomiting — Adolescents (≥12y & ≥35 kg)",fixedMg:10,freqPerDay:3,freqLabel:"three times daily before meals",maxDayMg:30,duration:"Shortest effective duration",notes:["Fixed: 10 mg 3x/day before meals","Max 30 mg/day"]}
     ]
   },
-
   "Lactulose": {
-    wasfatyConc: "0.67 g/mL Syrup (670 mg/mL)",
-    concMgMl: 670,
-    indications: [
-      { id:"constip_lact", label:"Constipation (Infants, Children, Adol)",
-        isDayDose:true, dosePerKg:[667,2000], freq:"once or twice daily", freqPerDay:1,
-        maxDayMg:40000, duration:"Titrate to produce 2-3 soft stools/day",
-        isGperKg: true,
-        notes:["0.667-2 g/kg/day (1-3 mL/kg/day)","Once or twice daily","Max 40 g/day (60 mL/day)","Titrate dose to achieve 2-3 soft stools per day","Bloating and flatulence are common side effects"] }
+    wasfatyConc:"0.67 g/mL Syrup",concMgMl:670,
+    indications:[
+      {id:"constip",label:"Constipation (Infants, Children, Adol)",isLactulose:true,freqPerDay:1,freqLabel:"once daily (or divided twice daily)",maxDayMg:40000,duration:"Titrate to 2-3 soft stools/day",notes:["0.667-2 g/kg/day = 1-3 mL/kg/day","Max 40 g/day (60 mL/day)","Titrate to achieve 2-3 soft stools per day"]}
     ]
   },
-
-  "Vitamin D3 (Cholecalciferol)": {
-    wasfatyConc: "2800 IU/mL Drops",
-    concMgMl: null,
-    concIU: 2800,
-    indications: [
-      { id:"vitd_inf_prev", label:"Prevention — Breastfed Infants (fully/partially)",
-        fixedIU:400, freq:"once daily", freqPerDay:1,
-        duration:"From first days of life",
-        notes:["400 IU (10 mcg) daily","Start from first days of life","Wasfaty: 2800 IU/mL drops → 0.14 mL per dose"] },
-      { id:"vitd_child_prev", label:"Prevention — Children & Adolescents (inadequate intake)",
-        fixedIU:600, freq:"once daily", freqPerDay:1,
-        duration:"Ongoing",
-        notes:["600 IU (15 mcg) daily","Wasfaty: 2800 IU/mL drops → 0.21 mL per dose"] },
-      { id:"vitd_inf_tx", label:"Treatment — Infants (severe/symptomatic deficiency)",
-        fixedIU:2000, freq:"once daily", freqPerDay:1,
-        duration:"6 weeks, then maintenance 400-1000 IU/day",
-        notes:["2,000 IU (50 mcg) daily x 6 weeks","Then maintenance: 400-1,000 IU/day","Wasfaty: 2800 IU/mL drops → 0.71 mL per dose"] },
-      { id:"vitd_child_tx", label:"Treatment — Children & Adolescents",
-        fixedIU:2000, freq:"once daily", freqPerDay:1,
-        duration:"6-8 weeks, then maintenance 600-1000 IU/day",
-        notes:["2,000 IU (50 mcg) daily x 6-8 weeks","Then maintenance: 600-1,000 IU/day","Wasfaty: 2800 IU/mL drops → 0.71 mL per dose"] }
+  "Vitamin D3": {
+    wasfatyConc:"2800 IU/mL Drops",concMgMl:null,concIU:2800,
+    indications:[
+      {id:"vitd_prev_inf",label:"Prevention — Breastfed Infants",fixedIU:400,freqPerDay:1,freqLabel:"once daily",duration:"From first days of life",notes:["400 IU/day = 0.14 mL/day (2800 IU/mL drops)"]},
+      {id:"vitd_prev_child",label:"Prevention — Children & Adolescents",fixedIU:600,freqPerDay:1,freqLabel:"once daily",duration:"Ongoing",notes:["600 IU/day = 0.21 mL/day (2800 IU/mL drops)"]},
+      {id:"vitd_tx_inf",label:"Treatment — Infants (symptomatic deficiency)",fixedIU:2000,freqPerDay:1,freqLabel:"once daily",duration:"6 weeks, then maintenance",notes:["2,000 IU/day = 0.71 mL/day (2800 IU/mL drops)","Maintenance: 400-1,000 IU/day after 6 weeks"]},
+      {id:"vitd_tx_child",label:"Treatment — Children & Adolescents",fixedIU:2000,freqPerDay:1,freqLabel:"once daily",duration:"6-8 weeks, then maintenance",notes:["2,000 IU/day = 0.71 mL/day (2800 IU/mL drops)","Maintenance: 600-1,000 IU/day after 6-8 weeks"]}
     ]
   },
-
   "Iron (Ferric Hydroxide Polymaltose)": {
-    wasfatyConc: "Iron 10 mg/mL Syrup (Ferric Hydroxide Polymaltose)",
-    concMgMl: 10,
-    warning: "Wasfaty stocks Ferric Hydroxide Polymaltose (not ferrous fumarate). Dose as elemental iron.",
-    indications: [
-      { id:"iron_prev", label:"Prevention — Breastfed Infants ≥4 months (AAP)",
-        isDayDose:true, dosePerKg:[1,1], freq:"once daily", freqPerDay:1,
-        maxDoseMg:null, duration:"Until adequate complementary food intake",
-        notes:["1 mg elemental iron/kg/day","Start at 4 months for exclusively breastfed infants","Continue until iron-rich foods are well established"] },
-      { id:"iron_tx", label:"Treatment — Iron Deficiency",
-        ageBasedFn: true, freq:"once daily", freqPerDay:1,
-        duration:"3 consecutive months/year (WHO)",
-        notes:["Age 6mo-<2y: 10-12.5 mg elemental iron/day","Age 2-<5y: 30 mg elemental iron/day","Age 5-12y: 30-60 mg elemental iron/day","Wasfaty: 10 mg/mL syrup"] }
+    wasfatyConc:"10 mg elemental iron/mL Syrup",concMgMl:10,
+    warning:"Wasfaty: Ferric Hydroxide Polymaltose (not ferrous fumarate). Dose as elemental iron.",
+    indications:[
+      {id:"iron_prev",label:"Prevention — Breastfed Infants ≥4 months (AAP)",isDayDose:true,dosePerKg:[1,1],freqPerDay:1,freqLabel:"once daily",maxDoseMg:null,duration:"Until complementary foods established",notes:["1 mg elemental iron/kg/day"]},
+      {id:"iron_tx",label:"Treatment — Iron Deficiency (WHO)",ageBasedFn:true,freqLabel:"once daily",duration:"3 months",notes:["6mo-<2y: 10-12.5 mg/day = 1-1.25 mL/day","2-<5y: 30 mg/day = 3 mL/day","5-12y: 30-60 mg/day = 3-6 mL/day"]}
     ]
   },
-
   "Dextromethorphan": {
-    wasfatyConc: "3 mg/mL Syrup",
-    concMgMl: 3,
-    warning: "NOT recommended for children under 12 years. Per FDA/AAP, not for children under 4 years.",
-    indications: [
-      { id:"cough_dm", label:"Cough (Children ≥12 years & Adolescents ONLY)",
-        fixedMg:20, freq:"every 4 hours PRN", freqPerDay:6,
-        maxDayMg:120, duration:"PRN — do not exceed 6 doses in 24h",
-        notes:["20 mg every 4 hours PRN","Do not exceed 6 doses in 24 hours (120 mg/day)","NOT for children under 12 years","Per FDA/AAP: OTC cough products not recommended in children under 4 years"] }
+    wasfatyConc:"3 mg/mL Syrup",concMgMl:3,
+    warning:"NOT for children under 12 years. Not recommended under 4 years (FDA/AAP).",
+    indications:[
+      {id:"cough_dm",label:"Cough (Children ≥12y & Adolescents ONLY)",fixedMg:20,freqPerDay:6,freqLabel:"every 4 hours PRN",maxDayMg:120,duration:"PRN — max 6 doses in 24h",notes:["20 mg every 4 hours PRN","Max 120 mg/day (6 doses)","NOT for children under 12 years"]}
     ]
   }
 };
 
-// ── POPULATE DRUG SELECT ─────────────────────────────────────────────────────
+// ── POPULATE ─────────────────────────────────────────────────────────────────
 var drugSel = document.getElementById("drug-sel");
 var diagSel = document.getElementById("diag-sel");
-
-Object.keys(DRUGS).sort().forEach(function(name){
-  var o = document.createElement("option");
-  o.value = name; o.textContent = name;
-  drugSel.appendChild(o);
+Object.keys(DRUGS).sort().forEach(function(n){
+  var o=document.createElement("option"); o.value=n; o.textContent=n; drugSel.appendChild(o);
+});
+drugSel.addEventListener("change",function(){
+  var d=DRUGS[this.value]; diagSel.innerHTML="";
+  if(!d){diagSel.innerHTML="<option value=''>-- Select medication first --</option>";diagSel.disabled=true;return;}
+  var ph=document.createElement("option");ph.value="";ph.textContent="-- Select indication --";diagSel.appendChild(ph);
+  d.indications.forEach(function(ind){var o=document.createElement("option");o.value=ind.id;o.textContent=ind.label;diagSel.appendChild(o);});
+  diagSel.disabled=false;
 });
 
-drugSel.addEventListener("change", function(){
-  var d = DRUGS[this.value];
-  diagSel.innerHTML = "";
-  if(!d){ diagSel.innerHTML="<option value=''>-- Select medication first --</option>"; diagSel.disabled=true; return; }
-  var ph = document.createElement("option"); ph.value=""; ph.textContent="-- Select indication --";
-  diagSel.appendChild(ph);
-  d.indications.forEach(function(ind){
-    var o = document.createElement("option"); o.value=ind.id; o.textContent=ind.label;
-    diagSel.appendChild(o);
-  });
-  diagSel.disabled = false;
-});
-
-// ── HELPERS ──────────────────────────────────────────────────────────────────
-function fmt(n){ return Math.round(n*10)/10; }
-function fmtMl(ml){ return (Math.round(ml*10)/10).toFixed(1); }
-
-function getAgeCaps(ageM, baseCalc){
-  if(ageM<=24 && baseCalc>20) return 20;
-  if(ageM<=60 && baseCalc>30) return 30;
-  if(ageM<=132 && baseCalc>40) return 40;
-  if(ageM<=144 && baseCalc>40) return 40;
-  if(baseCalc>50) return 50;
-  return baseCalc;
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function r1(n){return Math.round(n*10)/10;}
+function fml(mg,conc){return r1(mg/conc).toFixed(1);}
+function getAgeCap(ageM,val){
+  if(ageM<=24&&val>20)return 20;
+  if(ageM<=60&&val>30)return 30;
+  if(ageM<=132&&val>40)return 40;
+  if(val>50)return 50;
+  return val;
+}
+function freqText(n,label){
+  // Returns e.g. "3 times daily" from freqLabel
+  return label;
 }
 
-// ── CALCULATE ────────────────────────────────────────────────────────────────
+// ── CALCULATE ─────────────────────────────────────────────────────────────────
 function calculate(){
-  var drugName = drugSel.value;
-  var diagId   = diagSel.value;
-  var wKg      = parseFloat(document.getElementById("weight").value);
-  var yr       = parseInt(document.getElementById("age-yr").value)||0;
-  var mo       = parseInt(document.getElementById("age-mo").value)||0;
-  var errEl    = document.getElementById("err-msg");
-  var resPanel = document.getElementById("result-panel");
-
-  errEl.classList.remove("show");
-  resPanel.classList.remove("show");
-
+  var drugName=drugSel.value, diagId=diagSel.value;
+  var wKg=parseFloat(document.getElementById("weight").value);
+  var yr=parseInt(document.getElementById("age-yr").value)||0;
+  var mo=parseInt(document.getElementById("age-mo").value)||0;
+  var errEl=document.getElementById("err-msg"),resPanel=document.getElementById("result-panel");
+  errEl.classList.remove("show"); resPanel.classList.remove("show");
   var errs=[];
-  if(!drugName) errs.push("Please select a medication.");
-  if(!diagId)   errs.push("Please select a diagnosis / indication.");
-  if(!wKg||wKg<=0) errs.push("Please enter a valid weight in kg.");
-  if(yr===0&&mo===0) errs.push("Please enter patient age.");
-  if(errs.length){ errEl.textContent=errs.join(" "); errEl.classList.add("show"); return; }
-  if(wKg>120){ errEl.textContent="Weight seems too high. Please verify."; errEl.classList.add("show"); return; }
+  if(!drugName)errs.push("Please select a medication.");
+  if(!diagId)errs.push("Please select a diagnosis / indication.");
+  if(!wKg||wKg<=0)errs.push("Please enter a valid weight in kg.");
+  if(yr===0&&mo===0)errs.push("Please enter patient age.");
+  if(errs.length){errEl.textContent=errs.join(" ");errEl.classList.add("show");return;}
+  if(wKg>120){errEl.textContent="Weight seems too high.";errEl.classList.add("show");return;}
 
-  var ageM = yr*12+mo;
-  var drug = DRUGS[drugName];
-  var ind  = drug.indications.find(function(i){return i.id===diagId;});
-  if(!ind) return;
+  var ageM=yr*12+mo;
+  var drug=DRUGS[drugName];
+  var ind=drug.indications.find(function(i){return i.id===diagId;});
+  if(!ind)return;
+  var conc=drug.concMgMl, concIU=drug.concIU||null;
+  var ageStr=yr>0&&mo>0?yr+" yr "+mo+" mo":yr>0?yr+" yr":mo+" mo";
 
-  var conc = drug.concMgMl;
-  var concIU = drug.concIU || null;
-  var ageStr = yr>0&&mo>0 ? yr+" yr "+mo+" mo" : yr>0 ? yr+" yr" : mo+" mo";
+  // ── CORE CALCULATIONS ────────────────────────────────────────────────────
+  var perDoseLo=null,perDoseHi=null; // mg per single dose
+  var perDayLo=null,perDayHi=null;   // mg per day
+  var perDoseMlLo=null,perDoseMlHi=null;
+  var perDayMlLo=null,perDayMlHi=null;
+  var maxDoseMg=ind.maxDoseMg||null;
+  var maxDayMg=ind.maxDayMg||null;
+  var maxDoseMl=null,maxDayMl=null;
 
-  // ── DOSE CALCS ────────────────────────────────────────────────────────────
-  var doseLo=null, doseHi=null, dosePerDayLo=null, dosePerDayHi=null;
-  var mlLo=null, mlHi=null, mlPerDayLo=null, mlPerDayHi=null;
-  var maxDoseStr="", maxDayStr="";
-  var isFixed=false, isIU=false, isAgeBase=false;
+  if(ind.isLactulose){
+    // mL/kg/day
+    var mlKgLo=1*wKg, mlKgHi=Math.min(3*wKg,60);
+    perDayLo=Math.round(mlKgLo*670); perDayHi=Math.round(Math.min(mlKgHi*670,40000));
+    perDoseLo=Math.round(perDayLo/2); perDoseHi=Math.round(perDayHi/2); // if twice daily
+    perDoseMlLo=r1(mlKgLo/2).toFixed(1); perDoseMlHi=r1(Math.min(mlKgHi,60)/2).toFixed(1);
+    perDayMlLo=r1(mlKgLo).toFixed(1); perDayMlHi=r1(Math.min(mlKgHi,60)).toFixed(1);
+    maxDayMl="60 mL";
 
-  if(ind.fixedIU){
-    // Nystatin / Vitamin D
-    isFixed=true; isIU=true;
-    var iuVal = ind.fixedIU;
-    var maxDayIU = ind.maxDayIU||null;
-    var ml = concIU ? fmtMl(iuVal/concIU) : null;
-    var maxDayMl = (concIU&&maxDayIU) ? fmtMl(maxDayIU/concIU) : null;
-    doseLo=iuVal; doseHi=iuVal;
-    if(ml) mlLo=ml;
-    maxDoseStr = iuVal.toLocaleString()+" IU / dose";
-    if(maxDayIU) maxDayStr = maxDayIU.toLocaleString()+" IU / day"+(maxDayMl?" ("+maxDayMl+" mL/day)":"");
+  } else if(ind.fixedIU){
+    // IU-based
+    perDoseLo=ind.fixedIU; perDoseHi=ind.fixedIU;
+    perDayLo=ind.fixedIU*ind.freqPerDay; perDayHi=perDayLo;
+    if(concIU){
+      perDoseMlLo=r1(ind.fixedIU/concIU).toFixed(1); perDoseMlHi=perDoseMlLo;
+      perDayMlLo=r1(perDayLo/concIU).toFixed(1); perDayMlHi=perDayMlLo;
+      if(ind.maxDayIU) maxDayMl=r1(ind.maxDayIU/concIU).toFixed(1)+" mL";
+    }
 
   } else if(ind.ageBasedFn){
-    // Cetirizine / Iron treatment
-    isAgeBase=true;
+    // skip numeric calc — handled in display
 
   } else if(ind.fixedMg!==undefined){
-    // Fixed mg dose
-    isFixed=true;
-    if(ind.fixedUnit==="mg"){
-      // Budesonide — mg not mL-calculable the usual way
-      doseLo=ind.fixedMg; doseHi=ind.fixedMg;
-      if(conc) mlLo=fmtMl(ind.fixedMg/conc);
-      if(ind.maxDayMg) maxDayStr=ind.maxDayMg+" mg / day"+(conc?" ("+fmtMl(ind.maxDayMg/conc)+" mL/day)":"");
-    } else {
-      doseLo=ind.fixedMg; doseHi=ind.fixedMg;
-      if(conc) mlLo=fmtMl(ind.fixedMg/conc);
-      if(ind.maxDoseMg) maxDoseStr=ind.maxDoseMg+" mg / dose"+(conc?" ("+fmtMl(ind.maxDoseMg/conc)+" mL/dose)":"");
-      if(ind.maxDayMg){
-        var mdml = conc?fmtMl(ind.maxDayMg/conc):null;
-        maxDayStr=ind.maxDayMg+" mg / day"+(mdml?" ("+mdml+" mL/day)":"");
-      }
+    perDoseLo=ind.fixedMg; perDoseHi=ind.fixedMg;
+    perDayLo=r1(ind.fixedMg*ind.freqPerDay); perDayHi=perDayLo;
+    if(conc){
+      perDoseMlLo=r1(ind.fixedMg/conc).toFixed(1); perDoseMlHi=perDoseMlLo;
+      perDayMlLo=r1(perDayLo/conc).toFixed(1); perDayMlHi=perDayMlLo;
     }
-
-  } else if(ind.isGperKg){
-    // Lactulose g/kg/day → mg
-    var gLo = 0.667*wKg, gHi = 2*wKg;
-    var mlPerDay_lo = Math.min(1*wKg, 60);
-    var mlPerDay_hi = Math.min(3*wKg, 60);
-    doseLo = Math.min(Math.round(gLo*1000), 40000);
-    doseHi = Math.min(Math.round(gHi*1000), 40000);
-    mlLo = fmtMl(mlPerDay_lo);
-    mlHi = fmtMl(mlPerDay_hi);
-    maxDayStr = "40 g / day (60 mL / day)";
+    if(maxDayMg&&conc) maxDayMl=r1(maxDayMg/conc).toFixed(1)+" mL";
+    if(maxDoseMg&&conc) maxDoseMl=r1(maxDoseMg/conc).toFixed(1)+" mL";
 
   } else if(ind.dosePerKg){
-    // Weight-based
-    var lo = ind.dosePerKg[0], hi = ind.dosePerKg[1];
-    var rawLo, rawHi;
+    var lo=ind.dosePerKg[0],hi=ind.dosePerKg[1];
     if(ind.isDayDose){
-      // per day → divide by freqPerDay for per-dose
-      rawLo = Math.round(lo*wKg);
-      rawHi = Math.round(hi*wKg);
-      // apply max day
-      if(ind.maxDayMg){ rawLo=Math.min(rawLo,ind.maxDayMg); rawHi=Math.min(rawHi,ind.maxDayMg); }
-      // prednisolone age caps
-      if(ind.ageCaps){ rawLo=getAgeCaps(ageM,rawLo); rawHi=getAgeCaps(ageM,rawHi); }
-      dosePerDayLo=rawLo; dosePerDayHi=rawHi;
-      doseLo=Math.round(rawLo/ind.freqPerDay);
-      doseHi=Math.round(rawHi/ind.freqPerDay);
-      // apply per-dose max
-      if(ind.maxDoseMg){ doseLo=Math.min(doseLo,ind.maxDoseMg); doseHi=Math.min(doseHi,ind.maxDoseMg); }
+      // day dose → per dose = day / freq
+      var dayLo=Math.round(lo*wKg), dayHi=Math.round(hi*wKg);
+      if(maxDayMg){dayLo=Math.min(dayLo,maxDayMg);dayHi=Math.min(dayHi,maxDayMg);}
+      if(ind.ageCaps){dayLo=getAgeCap(ageM,dayLo);dayHi=getAgeCap(ageM,dayHi);}
+      perDayLo=dayLo; perDayHi=dayHi;
+      perDoseLo=Math.round(dayLo/ind.freqPerDay);
+      perDoseHi=Math.round(dayHi/ind.freqPerDay);
     } else {
-      // per dose
-      doseLo = Math.round(lo*wKg);
-      doseHi = Math.round(hi*wKg);
-      if(ind.maxDoseMg){ doseLo=Math.min(doseLo,ind.maxDoseMg); doseHi=Math.min(doseHi,ind.maxDoseMg); }
-      dosePerDayLo = doseLo*ind.freqPerDay;
-      dosePerDayHi = doseHi*ind.freqPerDay;
-      if(ind.maxDayMg){ dosePerDayLo=Math.min(dosePerDayLo,ind.maxDayMg); dosePerDayHi=Math.min(dosePerDayHi,ind.maxDayMg); }
+      // per-dose basis
+      perDoseLo=Math.round(lo*wKg); perDoseHi=Math.round(hi*wKg);
+      perDayLo=perDoseLo*ind.freqPerDay; perDayHi=perDoseHi*ind.freqPerDay;
+      if(maxDayMg){perDayLo=Math.min(perDayLo,maxDayMg);perDayHi=Math.min(perDayHi,maxDayMg);}
     }
+    // Apply per-dose max
+    if(maxDoseMg){perDoseLo=Math.min(perDoseLo,maxDoseMg);perDoseHi=Math.min(perDoseHi,maxDoseMg);}
+    // Recalc day after dose cap
+    if(!ind.isDayDose){perDayLo=perDoseLo*ind.freqPerDay;perDayHi=perDoseHi*ind.freqPerDay;}
+    // mL
     if(conc){
-      mlLo = fmtMl(doseLo/conc);
-      mlHi = fmtMl(doseHi/conc);
-      mlPerDayLo = fmtMl(dosePerDayLo/conc);
-      mlPerDayHi = fmtMl(dosePerDayHi/conc);
-    }
-    if(ind.maxDoseMg){
-      var mdml2=conc?fmtMl(ind.maxDoseMg/conc):null;
-      maxDoseStr=ind.maxDoseMg+" mg / dose"+(mdml2?" ("+mdml2+" mL/dose)":"");
-    }
-    if(ind.maxDayMg){
-      var mddml=conc?fmtMl(ind.maxDayMg/conc):null;
-      maxDayStr=ind.maxDayMg+" mg / day"+(mddml?" ("+mddml+" mL/day)":"");
+      perDoseMlLo=fml(perDoseLo,conc); perDoseMlHi=fml(perDoseHi,conc);
+      perDayMlLo=fml(perDoseLo*ind.freqPerDay,conc); perDayMlHi=fml(perDoseHi*ind.freqPerDay,conc);
+      if(maxDoseMg) maxDoseMl=fml(maxDoseMg,conc)+" mL";
+      if(maxDayMg) maxDayMl=fml(maxDayMg,conc)+" mL";
     }
   }
 
-  // ── BUILD HTML ────────────────────────────────────────────────────────────
+  // ── BUILD RESULT ─────────────────────────────────────────────────────────
   var h="";
-
-  // Header
   h+="<div class='res-drug'>"+drugName+"</div>";
   h+="<div class='res-ind'>"+ind.label+"</div>";
   h+="<div class='chips'>";
   h+="<span class='chip'>Age: "+ageStr+"</span>";
   h+="<span class='chip'>Weight: "+wKg.toFixed(1)+" kg</span>";
-  h+="<span class='chip gold'>"+ind.freq+"</span>";
   if(ind.duration) h+="<span class='chip'>Duration: "+ind.duration+"</span>";
   h+="<span class='chip green'>Wasfaty: "+drug.wasfatyConc+"</span>";
   h+="</div>";
-
-  // Warning box
-  if(drug.warning){
-    h+="<div class='warn-box'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/></svg><p>"+drug.warning+"</p></div>";
-  }
-
+  if(drug.warning) h+="<div class='warn-box'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/></svg><p>"+drug.warning+"</p></div>";
   h+="<div class='divider'></div>";
-  h+="<div class='dose-section-lbl'>Calculated Dose</div>";
 
-  // ── IU (Nystatin/VitD) ──
-  if(isIU){
-    var iuDose=doseLo;
-    var iuMl = concIU ? fmtMl(iuDose/concIU) : null;
-    h+="<div class='dose-grid'>";
-    h+="<div class='dc dc-blue'><div class='dc-lbl'>Dose per administration</div><div class='dc-val'>"+iuDose.toLocaleString()+" IU</div><div class='dc-sub'>"+ind.freq+"</div></div>";
-    if(iuMl) h+="<div class='dc dc-green'><div class='dc-lbl'>Volume per dose (mL)</div><div class='dc-val'>"+iuMl+" mL</div><div class='dc-sub'>@ "+concIU.toLocaleString()+" IU/mL</div></div>";
-    if(maxDoseStr) h+="<div class='dc dc-gold'><div class='dc-lbl'>Max per dose</div><div class='dc-val' style='font-size:1.1rem;'>"+maxDoseStr+"</div></div>";
-    if(maxDayStr) h+="<div class='dc dc-gold'><div class='dc-lbl'>Max per day</div><div class='dc-val' style='font-size:1.1rem;'>"+maxDayStr+"</div></div>";
-    h+="</div>";
+  // ── WASFATY PRESCRIPTION SECTION ─────────────────────────────────────────
+  h+="<div class='dose-section-lbl'>Wasfaty Prescription — Fill in as follows</div>";
 
-  // ── Age-based ──
-  } else if(isAgeBase){
-    var ageDoseStr="", ageMlStr="";
-    if(ind.id==="allergic_rhinitis_cet"){
-      if(ageM<6){ ageDoseStr="NOT RECOMMENDED under 6 months"; }
-      else if(ageM<12){ ageDoseStr="2.5 mg once daily"; ageMlStr=conc?"2.5 mL once daily":""; }
-      else if(ageM<24){ ageDoseStr="2.5 mg once daily (may increase to 2.5 mg twice daily)"; ageMlStr=conc?"2.5 mL once daily":""; }
-      else if(ageM<72){ ageDoseStr="2.5 - 5 mg once daily"; ageMlStr=conc?"2.5 - 5 mL once daily":""; }
-      else { ageDoseStr="5 - 10 mg once daily"; ageMlStr=conc?"5 - 10 mL once daily":""; }
+  if(ind.ageBasedFn){
+    // Age-based (Cetirizine, Iron)
+    var aStr="",aMl="";
+    if(ind.id==="rhinitis_cet"){
+      if(ageM<6){aStr="NOT RECOMMENDED under 6 months";}
+      else if(ageM<12){aStr="2.5 mg"; aMl=conc?fml(2.5,conc)+" mL":"";}
+      else if(ageM<24){aStr="2.5 mg (may increase to 2.5 mg twice daily)"; aMl=conc?fml(2.5,conc)+" mL":"";}
+      else if(ageM<72){aStr="2.5 – 5 mg"; aMl=conc?fml(2.5,conc)+" – "+fml(5,conc)+" mL":"";}
+      else {aStr="5 – 10 mg"; aMl=conc?fml(5,conc)+" – "+fml(10,conc)+" mL":"";}
     } else if(ind.id==="iron_tx"){
-      if(ageM<6){ ageDoseStr="Not recommended under 6 months"; }
-      else if(ageM<24){ ageDoseStr="10-12.5 mg elemental iron once daily"; ageMlStr=conc?"1.0-1.25 mL once daily":""; }
-      else if(ageM<60){ ageDoseStr="30 mg elemental iron once daily"; ageMlStr=conc?"3 mL once daily":""; }
-      else { ageDoseStr="30-60 mg elemental iron once daily"; ageMlStr=conc?"3-6 mL once daily":""; }
+      if(ageM<6){aStr="Not recommended under 6 months";}
+      else if(ageM<24){aStr="10 – 12.5 mg elemental iron"; aMl=conc?fml(10,conc)+" – "+fml(12.5,conc)+" mL":"";}
+      else if(ageM<60){aStr="30 mg elemental iron"; aMl=conc?fml(30,conc)+" mL":"";}
+      else {aStr="30 – 60 mg elemental iron"; aMl=conc?fml(30,conc)+" – "+fml(60,conc)+" mL":"";}
     }
-    var isDanger = ageDoseStr.toLowerCase().indexOf("not") === 0;
-    h+="<div class='dose-grid'>";
+    var isDanger=aStr.toLowerCase().indexOf("not")===0;
     if(isDanger){
-      h+="<div class='dc dc-red' style='grid-column:1/-1'><div class='dc-lbl'>Warning</div><div class='dc-val'>"+ageDoseStr+"</div></div>";
+      h+="<div class='dose-grid'><div class='dc dc-red' style='grid-column:1/-1'><div class='dc-lbl'>Warning</div><div class='dc-val'>"+aStr+"</div></div></div>";
     } else {
-      h+="<div class='dc dc-blue'><div class='dc-lbl'>Dose for age ("+ageStr+")</div><div class='dc-val' style='font-size:1.1rem;'>"+ageDoseStr+"</div><div class='dc-sub'>"+ind.freq+"</div></div>";
-      if(ageMlStr) h+="<div class='dc dc-green'><div class='dc-lbl'>Volume</div><div class='dc-val' style='font-size:1.1rem;'>"+ageMlStr+"</div><div class='dc-sub'>@ "+conc+" mg/mL</div></div>";
+      h+="<div class='dose-grid'>";
+      h+="<div class='dc dc-blue'><div class='dc-lbl'>Take (mg) — per dose</div><div class='dc-val'>"+aStr+"</div><div class='dc-sub'>"+ind.freqLabel+"</div></div>";
+      if(aMl) h+="<div class='dc dc-green'><div class='dc-lbl'>Give (mL) — per dose</div><div class='dc-val'>"+aMl+"</div><div class='dc-sub'>"+ind.freqLabel+" &nbsp;@&nbsp; "+conc+" mg/mL</div></div>";
+      h+="</div>";
     }
-    h+="</div>";
 
-  // ── Lactulose (g/kg) ──
-  } else if(ind.isGperKg){
+  } else if(ind.fixedIU){
+    // IU (Nystatin, Vit D)
     h+="<div class='dose-grid'>";
-    h+="<div class='dc dc-blue'><div class='dc-lbl'>Daily dose (mg)</div><div class='dc-val'>"+(doseLo===doseHi?doseLo:doseLo+" – "+doseHi)+" mg</div><div class='dc-sub'>per day, divided once-twice daily</div></div>";
-    h+="<div class='dc dc-green'><div class='dc-lbl'>Daily volume (mL)</div><div class='dc-val'>"+(mlLo===mlHi?mlLo:mlLo+" – "+mlHi)+" mL</div><div class='dc-sub'>@ 670 mg/mL — divide per dose</div></div>";
-    h+="<div class='dc dc-gold'><div class='dc-lbl'>Maximum per day</div><div class='dc-val' style='font-size:1.1rem;'>40 g / day</div><div class='dc-sub'>60 mL / day maximum</div></div>";
-    h+="</div>";
-    h+="<div class='info-grid'>";
-    h+="<div class='ib'><div class='ib-lbl'>Dose per kg/day</div><div class='ib-val'>0.667 – 2 g/kg/day (1-3 mL/kg/day)</div></div>";
-    h+="<div class='ib'><div class='ib-lbl'>For this child (mL/day)</div><div class='ib-val'>"+(mlLo+" – "+mlHi)+" mL/day</div></div>";
+    h+="<div class='dc dc-blue'><div class='dc-lbl'>Take (IU) — per dose</div><div class='dc-val'>"+perDoseLo.toLocaleString()+" IU</div><div class='dc-sub'>"+ind.freqLabel+"</div></div>";
+    if(perDoseMlLo) h+="<div class='dc dc-green'><div class='dc-lbl'>Give (mL) — per dose</div><div class='dc-val'>"+perDoseMlLo+" mL</div><div class='dc-sub'>"+ind.freqLabel+" &nbsp;@&nbsp; "+concIU.toLocaleString()+" IU/mL</div></div>";
+    h+="<div class='dc dc-gold'><div class='dc-lbl'>Max per day</div><div class='dc-val' style='font-size:1rem;'>"+(ind.maxDayIU?(ind.maxDayIU.toLocaleString()+" IU"):"—")+(maxDayMl?" ("+maxDayMl+")":"")+"</div></div>";
     h+="</div>";
 
-  // ── Fixed mg ──
-  } else if(isFixed){
+  } else if(ind.isLactulose){
     h+="<div class='dose-grid'>";
-    h+="<div class='dc dc-blue'><div class='dc-lbl'>Dose per administration</div><div class='dc-val'>"+(ind.fixedUnit==="mg"?ind.fixedMg+" mg":doseLo+" mg")+"</div><div class='dc-sub'>"+ind.freq+"</div></div>";
-    if(mlLo) h+="<div class='dc dc-green'><div class='dc-lbl'>Volume per dose</div><div class='dc-val'>"+mlLo+" mL</div><div class='dc-sub'>@ "+conc+" mg/mL — "+ind.freq+"</div></div>";
-    if(maxDoseStr) h+="<div class='dc dc-gold'><div class='dc-lbl'>Max per dose</div><div class='dc-val' style='font-size:1.1rem;'>"+maxDoseStr+"</div></div>";
-    if(maxDayStr) h+="<div class='dc dc-gold'><div class='dc-lbl'>Max per day</div><div class='dc-val' style='font-size:1.1rem;'>"+maxDayStr+"</div></div>";
+    h+="<div class='dc dc-blue'><div class='dc-lbl'>Take (mg) — per dose (twice daily)</div><div class='dc-val'>"+(perDoseLo===perDoseHi?perDoseLo:perDoseLo+" – "+perDoseHi)+" mg</div><div class='dc-sub'>twice daily</div></div>";
+    h+="<div class='dc dc-green'><div class='dc-lbl'>Give (mL) — per dose (twice daily)</div><div class='dc-val'>"+perDoseMlLo+" – "+perDoseMlHi+" mL</div><div class='dc-sub'>twice daily</div></div>";
+    h+="<div class='dc dc-gold'><div class='dc-lbl'>Max per day</div><div class='dc-val' style='font-size:1rem;'>40 g / day (60 mL / day)</div></div>";
     h+="</div>";
 
-  // ── Weight-based ──
-  } else if(doseLo!==null){
+  } else if(perDoseLo!==null){
+    var isFixed2=(ind.fixedMg!==undefined);
+    var isMg = (ind.fixedUnit!=="mg" || ind.fixedUnit===undefined);
+    var doseDisp = perDoseLo===perDoseHi ? perDoseLo : perDoseLo+" – "+perDoseHi;
+    var mlDisp   = perDoseMlLo && perDoseMlHi ? (perDoseMlLo===perDoseMlHi ? perDoseMlLo : perDoseMlLo+" – "+perDoseMlHi) : null;
+
     h+="<div class='dose-grid'>";
-    // Per dose mg
-    if(doseLo===doseHi){
-      h+="<div class='dc dc-blue'><div class='dc-lbl'>Dose per administration (mg)</div><div class='dc-val'>"+doseLo+" mg</div><div class='dc-sub'>"+ind.freq+"</div></div>";
-    } else {
-      h+="<div class='dc dc-blue'><div class='dc-lbl'>Dose per administration (mg)</div><div class='dc-val'>"+doseLo+" – "+doseHi+" mg</div><div class='dc-sub'>"+ind.freq+"</div></div>";
+    // ── MAIN: per dose mg
+    h+="<div class='dc dc-blue'><div class='dc-lbl'>Take (mg) — per dose</div><div class='dc-val'>"+doseDisp+" mg</div><div class='dc-sub'>"+ind.freqLabel+"</div></div>";
+    // ── MAIN: per dose mL
+    if(mlDisp) h+="<div class='dc dc-green'><div class='dc-lbl'>Give (mL) — per dose</div><div class='dc-val'>"+mlDisp+" mL</div><div class='dc-sub'>"+ind.freqLabel+" &nbsp;@&nbsp; "+conc+" mg/mL</div></div>";
+    // ── MAX per dose
+    if(maxDoseMg){
+      var mdStr=maxDoseMg+" mg"+(maxDoseMl?" ("+maxDoseMl+")":"");
+      h+="<div class='dc dc-gold'><div class='dc-lbl'>Max per dose</div><div class='dc-val' style='font-size:1rem;'>"+mdStr+"</div></div>";
     }
-    // Per dose mL
-    if(mlLo){
-      if(mlLo===mlHi){
-        h+="<div class='dc dc-green'><div class='dc-lbl'>Volume per dose (mL)</div><div class='dc-val'>"+mlLo+" mL</div><div class='dc-sub'>@ "+conc+" mg/mL — "+ind.freq+"</div></div>";
-      } else {
-        h+="<div class='dc dc-green'><div class='dc-lbl'>Volume per dose (mL)</div><div class='dc-val'>"+mlLo+" – "+mlHi+" mL</div><div class='dc-sub'>@ "+conc+" mg/mL — "+ind.freq+"</div></div>";
-      }
+    // ── MAX per day
+    if(maxDayMg){
+      var mdStr2=maxDayMg+" mg"+(maxDayMl?" ("+maxDayMl+")":"");
+      h+="<div class='dc dc-gold'><div class='dc-lbl'>Max per day</div><div class='dc-val' style='font-size:1rem;'>"+mdStr2+"</div></div>";
     }
-    // Max per dose
-    if(maxDoseStr) h+="<div class='dc dc-gold'><div class='dc-lbl'>Max per dose</div><div class='dc-val' style='font-size:1.1rem;'>"+maxDoseStr+"</div></div>";
-    // Max per day
-    if(maxDayStr) h+="<div class='dc dc-gold'><div class='dc-lbl'>Max per day</div><div class='dc-val' style='font-size:1.1rem;'>"+maxDayStr+"</div></div>";
     h+="</div>";
 
-    // Info row
-    h+="<div class='info-grid'>";
-    if(ind.dosePerKg){
-      h+="<div class='ib'><div class='ib-lbl'>Dose basis (mg/kg)</div><div class='ib-val'>"+ind.dosePerKg[0]+(ind.dosePerKg[1]!==ind.dosePerKg[0]?" – "+ind.dosePerKg[1]:"")+" mg/kg"+(ind.isDayDose?"/day":"/dose")+"</div></div>";
+    // ── SUMMARY ROW: daily totals
+    if(perDayLo!==null&&!isFixed2){
+      var dayMgDisp=perDayLo===perDayHi?perDayLo+" mg":perDayLo+" – "+perDayHi+" mg";
+      var dayMlDisp=perDayMlLo&&perDayMlHi?(perDayMlLo===perDayMlHi?perDayMlLo+" mL":perDayMlLo+" – "+perDayMlHi+" mL"):null;
+      h+="<div class='info-grid'>";
+      h+="<div class='ib'><div class='ib-lbl'>Total daily dose (mg)</div><div class='ib-val'>"+dayMgDisp+" / day</div></div>";
+      if(dayMlDisp) h+="<div class='ib'><div class='ib-lbl'>Total daily volume (mL)</div><div class='ib-val'>"+dayMlDisp+" / day</div></div>";
+      if(ind.dosePerKg) h+="<div class='ib'><div class='ib-lbl'>Dose basis</div><div class='ib-val'>"+ind.dosePerKg[0]+(ind.dosePerKg[1]!==ind.dosePerKg[0]?" – "+ind.dosePerKg[1]:"")+" mg/kg"+(ind.isDayDose?"/day":"/dose")+"</div></div>";
+      h+="<div class='ib'><div class='ib-lbl'>Frequency</div><div class='ib-val'>"+ind.freqLabel+"</div></div>";
+      h+="</div>";
     }
-    if(dosePerDayLo!==null){
-      var pdStr = dosePerDayLo===dosePerDayHi ? dosePerDayLo+" mg/day" : dosePerDayLo+" – "+dosePerDayHi+" mg/day";
-      var pdMlStr = mlPerDayLo ? (mlPerDayLo===mlPerDayHi ? mlPerDayLo+" mL/day" : mlPerDayLo+" – "+mlPerDayHi+" mL/day") : "";
-      h+="<div class='ib'><div class='ib-lbl'>Total daily dose</div><div class='ib-val'>"+pdStr+(pdMlStr?" ("+pdMlStr+")":"")+"</div></div>";
-    }
-    h+="</div>";
   }
 
   // Wasfaty box
-  h+="<div class='wasfaty-box'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='#2E9FD4' stroke-width='2' stroke-linecap='round'><path d='M9 12l2 2 4-4'/><circle cx='12' cy='12' r='10'/></svg><div><div class='wb-title'>Wasfaty PHC Formulary</div><div class='wb-val'>"+drug.wasfatyConc+(drug.concNote?" &nbsp;&middot;&nbsp; "+drug.concNote:"")+"</div></div></div>";
-
+  h+="<div class='wasfaty-box'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='#2E9FD4' stroke-width='2' stroke-linecap='round'><path d='M9 12l2 2 4-4'/><circle cx='12' cy='12' r='10'/></svg><div><div class='wb-title'>Wasfaty PHC Formulary (July 2026)</div><div class='wb-val'>"+drug.wasfatyConc+(drug.concNote?" &nbsp;&middot;&nbsp; "+drug.concNote:"")+"</div></div></div>";
   // Notes
   if(ind.notes&&ind.notes.length){
     h+="<div class='notes-box'><div class='notes-title'>Clinical Notes</div><ul>";
     ind.notes.forEach(function(n){h+="<li>"+n+"</li>";});
     h+="</ul></div>";
   }
-
   // Disclaimer
-  h+="<div class='disclaimer'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/></svg><p>Always verify against current local formulary and clinical guidelines. Doses are for pediatric patients only unless otherwise stated. Individual patient factors (renal/hepatic function, allergies, comorbidities) must be considered. This tool does not replace clinical judgment.</p></div>";
+  h+="<div class='disclaimer'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/></svg><p>Always verify against current local formulary and clinical guidelines. This tool does not replace clinical judgment.</p></div>";
 
   document.getElementById("result-content").innerHTML=h;
   resPanel.classList.add("show");
   resPanel.scrollIntoView({behavior:"smooth",block:"start"});
 }
-</script>
+</script></script>
 </body>
 </html>
