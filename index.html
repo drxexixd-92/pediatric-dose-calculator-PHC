@@ -181,7 +181,7 @@ var DRUGS = {
       {id:"cap_spn",label:"CAP — S. pneumoniae (MIC ≤2 mcg/mL)",isDayDose:true,dosePerKg:[90,90],freqPerDay:2,freqLabel:"twice daily",maxDayMg:4000,duration:"Same as CAP empiric",notes:["q12h: 90 mg/kg/day OR q8h: 45 mg/kg/day"]},
       {id:"rhino_std",label:"Rhinosinusitis — Standard (<10% PNS)",isDayDose:true,dosePerKg:[40,45],freqPerDay:2,freqLabel:"twice daily",maxDoseMg:875,duration:"10 days",notes:["Max 875 mg/dose q12h or 500 mg/dose q8h"]},
       {id:"rhino_hi",label:"Rhinosinusitis — High-dose (≥10% PNS)",isDayDose:true,dosePerKg:[80,90],freqPerDay:2,freqLabel:"twice daily",maxDayMg:4000,duration:"10 days",notes:["For areas with ≥10% penicillin-nonsusceptible S. pneumoniae"]},
-      {id:"gas_pharyngitis",label:"GAS Pharyngitis / Tonsillitis",isDayDose:true,dosePerKg:[50,50],freqPerDay:1,freqLabel:"once daily",maxDayMg:1000,duration:"10 days",notes:["Once daily dosing as effective as divided doses","Max 1,000 mg/day"]},
+      {id:"gas_pharyngitis",label:"GAS Pharyngitis / Tonsillitis",isDayDose:true,dosePerKg:[50,50],freqPerDay:2,freqLabel:"twice daily",maxDayMg:1000,duration:"10 days",notes:["Twice daily dosing used here; once daily is equally effective","Max 1,000 mg/day"]},
       {id:"uti_children",label:"UTI — Children & Adolescents",isDayDose:true,dosePerKg:[50,100],freqPerDay:3,freqLabel:"three times daily",maxDoseMg:500,duration:"7-14d; may be 3-5d cystitis",notes:["Max 500 mg/dose","Not typically used empirically in infants"]}
     ]
   },
@@ -305,12 +305,11 @@ var DRUGS = {
       {id:"vitd_tx_child",label:"Treatment — Children & Adolescents",fixedIU:2000,freqPerDay:1,freqLabel:"once daily",duration:"6-8 weeks, then maintenance",notes:["2,000 IU/day = 0.71 mL/day (2800 IU/mL drops)","Maintenance: 600-1,000 IU/day after 6-8 weeks"]}
     ]
   },
-  "Iron (Ferric Hydroxide Polymaltose)": {
+  "Iron (Elemental)": {
     wasfatyConc:"10 mg elemental iron/mL Syrup",concMgMl:10,
-    warning:"Wasfaty: Ferric Hydroxide Polymaltose (not ferrous fumarate). Dose as elemental iron.",
     indications:[
-      {id:"iron_prev",label:"Prevention — Breastfed Infants ≥4 months (AAP)",isDayDose:true,dosePerKg:[1,1],freqPerDay:1,freqLabel:"once daily",maxDoseMg:null,duration:"Until complementary foods established",notes:["1 mg elemental iron/kg/day"]},
-      {id:"iron_tx",label:"Treatment — Iron Deficiency (WHO)",ageBasedFn:true,freqLabel:"once daily",duration:"3 months",notes:["6mo-<2y: 10-12.5 mg/day = 1-1.25 mL/day","2-<5y: 30 mg/day = 3 mL/day","5-12y: 30-60 mg/day = 3-6 mL/day"]}
+      {id:"iron_prev",label:"Prevention — Breastfed Infants ≥4 months",isDayDose:true,dosePerKg:[2,3],freqPerDay:1,freqLabel:"once daily",maxDoseMg:null,duration:"Until complementary foods established",notes:["2-3 mg elemental iron/kg/day once daily","Take on empty stomach to maximize absorption"]},
+      {id:"iron_tx",label:"Treatment — Iron Deficiency",isDayDose:true,dosePerKg:[2,6],freqPerDay:1,freqLabel:"once daily",maxDoseMg:null,duration:"3-5 months",notes:["2-6 mg elemental iron/kg/day once daily","Single daily dose to maximize absorption and minimize side effects","Take on empty stomach or with vitamin C to enhance absorption","Max duration: 3-5 months; recheck Hb after 4 weeks"]}
     ]
   },
   "Dextromethorphan": {
