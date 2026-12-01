@@ -520,28 +520,67 @@
       <div><h3>Acute assessment</h3><div class="hint">Any red flag overrides the severity grading</div></div></div>
 
     <div class="flagbox">
-      <div class="fh">Red flags — immediate transfer</div>
-      <div class="qrow"><label class="qt">Cyanosis</label><span class="yn" data-f="cyan"></span></div>
-      <div class="qrow"><label class="qt">Drowsy, confused or agitated to the point of exhaustion</label><span class="yn" data-f="cons"></span></div>
+      <div class="fh">Red flags — immediate transfer, whatever the score</div>
+      <div class="qrow"><label class="qt">Central cyanosis</label><span class="yn" data-f="cyan"></span></div>
+      <div class="qrow"><label class="qt">Drowsy, confused, or exhausted</label><span class="yn" data-f="cons"></span></div>
       <div class="qrow"><label class="qt">Unable to speak or drink</label><span class="yn" data-f="speak"></span></div>
-      <div class="qrow"><label class="qt">Silent chest on auscultation while breathless</label><span class="yn" data-f="silent"></span></div>
-      <div class="qrow"><label class="qt">Oxygen saturation below 92% on room air</label><span class="yn" data-f="spo2"></span></div>
-      <div class="qrow"><label class="qt" id="rrLabel">Respiratory rate above the age threshold</label><span class="yn" data-f="rr"></span></div>
     </div>
 
-    <div class="sev-grid">
-      <div class="field"><label>Speech</label>
-        <select id="sSpeech"><option value="0">Full sentences</option><option value="1">Phrases only</option><option value="2">Words only, or unable</option></select></div>
-      <div class="field"><label>Posture and agitation</label>
-        <select id="sPost"><option value="0">Calm, can lie down</option><option value="1">Prefers sitting, not agitated</option><option value="2">Unable to lie down, or agitated</option></select></div>
-      <div class="field"><label>Accessory muscle use</label>
-        <select id="sAcc"><option value="0">None or mild</option><option value="1">Present</option><option value="2">Marked, with scalene retraction</option></select></div>
-      <div class="field"><label>Wheeze and air entry</label>
-        <select id="sWhz"><option value="0">Normal air entry, mild expiratory wheeze</option><option value="1">Decreased air entry, expiratory ± inspiratory wheeze</option><option value="2">Markedly decreased air entry, or quiet chest</option></select></div>
-      <div class="field"><label>Oxygen saturation on room air</label>
-        <select id="sSat"><option value="0">94% or above</option><option value="1">92 – 93%</option><option value="2">Below 92%</option></select></div>
-      <div class="field"><label>Respiratory rate</label>
-        <select id="sRR"><option value="0">Normal or mildly increased</option><option value="1">Increased, below threshold</option><option value="2">Above the age threshold</option></select></div>
+    <div class="grid-2" style="margin-bottom:6px">
+      <div class="field">
+        <label for="vSat">Oxygen saturation on room air (%) <span class="req">*</span></label>
+        <input type="text" id="vSat" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="e.g. 94">
+        <div class="mode-note">Measured before oxygen. May read falsely high in children with darker skin.</div>
+      </div>
+      <div class="field">
+        <label for="vRR">Respiratory rate (breaths / min) <span class="req">*</span></label>
+        <input type="text" id="vRR" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="e.g. 32">
+        <div class="mode-note" id="rrLabel">Threshold applied automatically by age</div>
+      </div>
+    </div>
+
+    <!-- PRAM: 2 – 17 years -->
+    <div id="pramBlock">
+      <div class="step-head" style="margin:22px 0 14px">
+        <div class="step-num">P</div>
+        <div><h3>PRAM — Pediatric Respiratory Assessment Measure</h3>
+        <div class="hint">Validated for ages 2 – 17 years. Oxygen saturation is scored from the value entered above.</div></div>
+      </div>
+      <div class="sev-grid">
+        <div class="field"><label>Suprasternal retraction</label>
+          <select id="pSupra"><option value="">— select —</option><option value="0">Absent</option><option value="2">Present</option></select></div>
+        <div class="field"><label>Scalene muscle contraction</label>
+          <select id="pScal"><option value="">— select —</option><option value="0">Absent</option><option value="2">Present</option></select></div>
+        <div class="field"><label>Air entry</label>
+          <select id="pAir"><option value="">— select —</option><option value="0">Normal</option><option value="1">Decreased at the base</option><option value="2">Decreased at the apex and the base</option><option value="3">Minimal or absent</option></select>
+          <div class="mode-note">Where the two sides differ, score the worse lung field.</div></div>
+        <div class="field"><label>Wheezing</label>
+          <select id="pWhz"><option value="">— select —</option><option value="0">Absent</option><option value="1">Expiratory only</option><option value="2">Inspiratory, with or without expiratory</option><option value="3">Audible without a stethoscope, or silent chest</option></select>
+          <div class="mode-note">Where zones differ, score the two worst, wherever they are.</div></div>
+      </div>
+      <div class="alert a-info" style="margin-top:14px"><span class="ic">ℹ</span><span>
+        <b>PRAM — Pediatric Respiratory Assessment Measure</b>
+        © 2011 Francine Ducharme. Reproduced in the GINA 2026 strategy report with her permission.
+        Training module: enseignement.chusj.org/PRAM-En. Confirm permission with the rights holder before public deployment.</span></div>
+    </div>
+
+    <!-- Descriptive fallback: under 2 years -->
+    <div id="descBlock" style="display:none">
+      <div class="step-head" style="margin:22px 0 14px">
+        <div class="step-num">C</div>
+        <div><h3>Clinical severity features</h3>
+        <div class="hint">PRAM is not validated below 2 years, so GINA's descriptive criteria are used instead.</div></div>
+      </div>
+      <div class="sev-grid">
+        <div class="field"><label>Speech and feeding</label>
+          <select id="sSpeech"><option value="">— select —</option><option value="0">Feeding and vocalising normally</option><option value="1">Shortened phrases, feeding reduced</option><option value="2">Single words, or unable to feed</option></select></div>
+        <div class="field"><label>Behaviour</label>
+          <select id="sPost"><option value="">— select —</option><option value="0">Calm</option><option value="1">Irritable but consolable</option><option value="2">Agitated or exhausted</option></select></div>
+        <div class="field"><label>Accessory muscle use</label>
+          <select id="sAcc"><option value="">— select —</option><option value="0">None or mild</option><option value="1">Present</option><option value="2">Marked, with scalene retraction</option></select></div>
+        <div class="field"><label>Wheeze and air entry</label>
+          <select id="sWhz"><option value="">— select —</option><option value="0">Normal air entry, mild expiratory wheeze</option><option value="1">Decreased air entry, expiratory wheeze</option><option value="2">Markedly decreased air entry, or quiet chest</option></select></div>
+      </div>
     </div>
 
     <button class="btn-calc" onclick="aRunAcute()">
@@ -1299,9 +1338,7 @@ function aAgeChanged(){
   else if(mo<72) g.value='5 years and younger';
   else if(mo<144)g.value='6 – 11 years';
   else           g.value='12 years and over — see note';
-  $('rrLabel').textContent = mo<72
-    ? 'Respiratory rate above 40 per minute'
-    : 'Respiratory rate above 30 per minute';
+  $('rrLabel').textContent = 'Transfer threshold at this age: above '+(mo<72?40:30)+' breaths / min';
 }
 
 function aSetPath(p){
@@ -1311,12 +1348,22 @@ function aSetPath(p){
   $('acutePanel').style.display   = p==='acute'?'block':'none';
   $('routinePanel').style.display = p==='routine'?'block':'none';
   $('aResult').style.display='none';
-  if(p==='routine') buildCtrlQs();
+  if(p==='routine'){ buildCtrlQs(); buildCurStep(); }
+  $('pramBlock').style.display = (aMonths()!==null&&aMonths()<24)?'none':'block';
+  $('descBlock').style.display = (aMonths()!==null&&aMonths()<24)?'block':'none';
   buildYN();
   (p==='acute'?$('acutePanel'):$('routinePanel')).scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 /* ---------- control questions differ by age group ---------- */
+function buildCurStep(){
+  const mo=aMonths(), young=(mo!==null&&mo<72);
+  const opts = young
+    ? [[0,'None, or reliever only'],[2,'Daily low-dose ICS'],[3,'Doubled low-dose ICS']]
+    : [[0,'None, or reliever only'],[2,'Daily low-dose ICS'],[3,'Medium-dose ICS, or low-dose ICS-LABA'],[4,'Medium-dose ICS-LABA']];
+  $('curStep').innerHTML = opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
+}
+
 function buildCtrlQs(){
   const mo=aMonths(), young=(mo!==null&&mo<72);
   const qs = young ? [
@@ -1341,8 +1388,26 @@ function aCheck(){
   if(mo===null){alert('Please enter the age.');return null}
   if(!isFinite(wt)||wt<=0){alert('Please enter the weight in kilograms.');return null}
   if(wt>150){alert('Weight '+wt+' kg is outside the accepted range.');return null}
-  return {mo:mo,wt:wt,young:mo<72};
+  if(mo>=144){
+    aShow('<div class="verdict v-sev"><div class="vl">Outside this tool</div>'+
+      '<div class="vv">12 years and over</div><div class="vs">Use the adult and adolescent GINA pathway, not the 6–11 year pathway.</div></div>'+
+      '<div class="alert a-danger"><span class="ic">⛔</span><span><b>Different treatment tracks apply</b>'+
+      'From 12 years GINA moves to the adult and adolescent tracks: anti-inflammatory reliever and MART with ICS-formoterol become the preferred regimens, the ICS dose bands are higher, and Step 5 add-ons differ. '+
+      'Applying the 6–11 year plan to this patient would under-treat them. This tool covers children up to 11 years only.</span></div>',{mo:mo,wt:wt,young:false});
+    return null;
+  }
+  const warn=[];
+  if(mo<12) warn.push(['danger','Under 1 year',
+    'Asthma is rarely diagnosed below 1 year — bronchiolitis, a congenital airway problem or an inhaled foreign body are far more likely, and must be excluded first. '+
+    'Note also the licensing limits: the low nebulised budesonide dose in GINA applies from 1 year, and montelukast from 6 months. Any controller here is off-label and a specialist decision.']);
+  const exp = mo<12 ? 3.5+mo*0.6 : (mo<=60 ? 2*(mo/12)+8 : 3*(mo/12)+7);
+  const ratio=wt/exp;
+  if(ratio>1.9||ratio<0.5) warn.push(['danger','Check the weight',
+    'A weight of '+wt+' kg is well outside the expected range for '+fmtAge(mo)+' (approximately '+exp.toFixed(1)+' kg). '+
+    'Every steroid dose below is calculated from this weight — confirm it before prescribing.']);
+  return {mo:mo,wt:wt,young:mo<72,warn:warn};
 }
+
 const rx=(d,prod,val,note)=>
   '<div class="rx-i"><div class="rx-d">'+d+'</div>'+(prod?'<div class="rx-p">'+prod+'</div>':'')+
   '<div class="rx-v">'+val+'</div>'+(note?'<div class="rx-n">'+note+'</div>':'')+'</div>';
@@ -1363,10 +1428,36 @@ function ocs(wt,mo){
 /* ══════════════ ACUTE ══════════════ */
 function aRunAcute(){
   const P=aCheck(); if(!P) return;
-  const flags=['cyan','cons','speak','silent','spo2','rr'].filter(k=>YN[k]===true);
-  const sev=Math.max(+$('sSpeech').value,+$('sPost').value,+$('sAcc').value,
-                     +$('sWhz').value,+$('sSat').value,+$('sRR').value);
-  const grade = flags.length?2:sev;              // any red flag ⇒ severe
+  const sat=parseFloat($('vSat').value), rr=parseFloat($('vRR').value);
+  if(!isFinite(sat)||sat<50||sat>100){alert('Please enter the oxygen saturation as a percentage between 50 and 100.');return}
+  if(!isFinite(rr)||rr<5||rr>120){alert('Please enter the respiratory rate in breaths per minute.');return}
+  const red=['cyan','cons','speak'];
+  if(red.some(k=>YN[k]===undefined)){alert('Please answer all three red-flag questions — they decide whether the child is transferred.');return}
+
+  const usePram = P.mo>=24;
+  const ids = usePram ? ['pSupra','pScal','pAir','pWhz'] : ['sSpeech','sPost','sAcc','sWhz'];
+  if(ids.some(i=>$(i).value==='')){
+    alert('Please complete every item of the '+(usePram?'PRAM':'clinical severity')+' assessment — an unscored item is not the same as a normal one.');return}
+
+  const rrLimit = P.young?40:30;
+  const rrHigh  = rr>rrLimit;
+  const satPts  = sat>=95?0:(sat>=92?1:2);
+
+  let grade, score=null, band='';
+  if(usePram){
+    score = satPts + ids.reduce((a,i)=>a+(+$(i).value),0);
+    grade = score<=3?0:(score<=7?1:2);
+    band  = 'PRAM ' + score + ' / 12';
+  }else{
+    grade = Math.max(satPts, rrHigh?2:0, ...ids.map(i=>+$(i).value));
+  }
+
+  const flags=red.filter(k=>YN[k]===true);
+  if(sat<92)  flags.push('spo2');
+  if(rrHigh)  flags.push('rr');
+  if((usePram?+$('pWhz').value:+$('sWhz').value)===3 || (usePram && +$('pAir').value===3)) flags.push('silent');
+  if(flags.length) grade=2;
+
   const S=ocs(P.wt,P.mo);
   const satTarget = P.young?'at least 92%':'92 – 95%';
 
@@ -1378,14 +1469,21 @@ function aRunAcute(){
   else { cls='v-mild'; head='Mild';
     sub='Treat and reassess after 20 – 30 minutes.'; }
 
-  let H='<div class="verdict '+cls+'"><div class="vl">Severity</div><div class="vv">'+head+'</div><div class="vs">'+sub+'</div></div>';
+  let H='<div class="verdict '+cls+'"><div class="vl">Severity'+(band?' — '+band:' — clinical criteria')+'</div>'+
+        '<div class="vv">'+head+'</div><div class="vs">'+sub+'</div></div>';
+
+  (P.warn||[]).forEach(w=>{
+    H+='<div class="alert a-'+w[0]+'"><span class="ic">'+(w[0]==='danger'?'⛔':'⚠')+'</span><span><b>'+w[1]+'</b>'+w[2]+'</span></div>';});
 
   if(flags.length){
-    const names={cyan:'cyanosis',cons:'altered consciousness',speak:'unable to speak or drink',
-      silent:'silent chest',spo2:'saturation below 92%',rr:'respiratory rate above threshold'};
-    H+='<div class="alert a-danger"><span class="ic">⛔</span><span><b>Red flag present — this overrides the clinical grading</b>'+
-       flags.map(f=>names[f]).join(', ')+'. Transfer to acute care while treating.</span></div>';
+    const names={cyan:'central cyanosis',cons:'altered consciousness',speak:'unable to speak or drink',
+      silent:'minimal air entry or silent chest',spo2:'saturation '+sat+'%',rr:'respiratory rate '+rr+'/min, above the '+rrLimit+' threshold'};
+    H+='<div class="alert a-danger"><span class="ic">⛔</span><span><b>Red flag present — this overrides the severity grading</b>'+
+       flags.map(f=>names[f]).join('; ')+'. Transfer to acute care while treating.</span></div>';
   }
+  if(!usePram)
+    H+='<div class="alert a-info"><span class="ic">ℹ</span><span><b>Why no PRAM score</b>'+
+       'PRAM is validated from 2 years. At '+fmtAge(P.mo)+' the GINA descriptive criteria are used instead, taking the worst feature entered.</span></div>';
 
   /* ---- bronchodilator ---- */
   const puffs = grade===2 ? (P.young?'4 – 6 puffs':'6 – 10 puffs') : (grade===1?'4 – 6 puffs':'4 puffs');
@@ -1441,8 +1539,10 @@ function aRunAcute(){
   }
 
   H+='<div class="alert a-info"><span class="ic">ℹ</span><span><b>How this was graded</b>'+
-     'GINA grades an acute episode by its clinical features: mild needs <i>all</i> the mild features, while <i>any</i> single severe feature makes it severe. '+
-     'This tool takes the worst feature entered and applies the red flags over the top of it.</span></div>';
+     (band? 'PRAM scores five signs out of 12: 0–3 mild, 4–7 moderate, 8–12 severe. The saturation item was scored from the value entered. '
+          : 'The worst clinical feature entered sets the grade. ')+
+     'Red flags are applied over the top of the grade and always force a severe classification.<br>'+
+     '<span style="font-size:12px;opacity:.85">PRAM © 2011 Francine Ducharme, reproduced in GINA 2026 with permission.</span></span></div>';
 
   aShow(H,P);
 }
@@ -1488,7 +1588,7 @@ function aRunRoutine(){
   if(YN['rICU']===true)
     H+='<div class="alert a-danger"><span class="ic">⛔</span><span><b>Previous intensive care admission</b>This child is in the highest risk group for a fatal attack. Specialist review and a written action plan are needed regardless of how well controlled they look today.</span></div>';
 
-  if(target>cur && !gateDone){
+  if(target>=2 && target>cur && !gateDone){
     H+='<div class="alert a-danger"><span class="ic">⛔</span><span><b>Do not step up yet</b>'+
        'GINA requires inhaler technique, adherence, the diagnosis and exposures to be checked first. '+
        'Confirm all four above, then run the assessment again. Stepping up over a technique or adherence problem raises the dose without helping the child.</span></div>';
@@ -1583,10 +1683,21 @@ $('aAge').addEventListener('input',function(){
   if(v!=='') v=String(Math.min(parseInt(v,10),max));
   if(this.value!==v) this.value=v;
   aAgeChanged();
-  if(aPath==='routine') buildCtrlQs();
+  const mo=aMonths();
+  $('pramBlock').style.display = (mo!==null&&mo<24)?'none':'block';
+  $('descBlock').style.display = (mo!==null&&mo<24)?'block':'none';
+  if(aPath==='routine'){ buildCtrlQs(); buildCurStep(); }
+});
+['vSat','vRR'].forEach(id=>{
+  const el=$(id); if(!el) return;
+  el.addEventListener('input',function(){
+    const v=this.value.replace(/[^\d]/g,'');
+    if(this.value!==v) this.value=v;
+  });
 });
 buildYN();
 aAgeChanged();
+buildCurStep();
 
 </script>
 </body>
