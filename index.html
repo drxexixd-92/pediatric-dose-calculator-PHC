@@ -337,7 +337,7 @@
   .dcr-ico{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.15);
     display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .dcr-ico svg{width:17px;height:17px}
-  .dcr-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#F4F8FD}
+  .dcr-grid{display:grid;grid-template-columns:repeat(3,1fr);background:#F4F8FD}
   .dcr-c{padding:17px 18px;text-align:center;border-left:1px solid #DDE7F3}
   .dcr-c:first-child{border-left:none}
   .dcr-c .k{font-size:12.4px;color:var(--navy-600);font-weight:500;margin-bottom:7px;line-height:1.35}
@@ -346,7 +346,7 @@
   .dcr-c .s{font-size:12.2px;color:var(--ink-2);margin-top:5px;line-height:1.35}
   .dcr-c .v.word{font-family:'Inter',sans-serif;font-size:19px;font-weight:650}
   @media(max-width:720px){ .dcr-grid{grid-template-columns:1fr 1fr}
-    .dcr-c:nth-child(3){border-left:none} .dcr-c:nth-child(n+3){border-top:1px solid #DDE7F3} }
+    .dcr-c:nth-child(3){border-left:none;border-top:1px solid #DDE7F3} }
 
   .give-row b .gi{width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;
     vertical-align:-5px;margin-right:7px;color:#C9942B}
@@ -560,8 +560,6 @@
         <div class="dcr-grid">
           <div class="dcr-c"><div class="k">Dose per Administration</div>
             <div class="v" id="rDose"></div><div class="s" id="rDoseMl"></div></div>
-          <div class="dcr-c"><div class="k">Daily Total</div>
-            <div class="v" id="sDaily"></div><div class="s" id="sMgkg"></div></div>
           <div class="dcr-c"><div class="k">Frequency</div>
             <div class="v" id="rSched"></div><div class="s" id="rSchedAbbr"></div></div>
           <div class="dcr-c"><div class="k">Duration</div>
@@ -1061,11 +1059,8 @@
    ═══════════════════════════════════════════════════════════════════════ */
 const FORMULARY = [
 { drug:"Amoxicillin", abx:true,
-  forms:[{label:"125 mg / 5 mL suspension",mgPer5:125},{label:"250 mg / 5 mL suspension",mgPer5:250},{label:"500 mg capsule",solid:500}],
+  forms:[{label:"250 mg / 5 mL suspension",mgPer5:250}],
   indications:[
-    {src:{drug:"Amoxicillin", dx:"Otitis media, acute — high-dose regimen, preferred when activity against penicillin-nonsusceptible S. pneumoniae is desired (infants ≥3 months and children)", dose:"Oral: 80 to 90 mg/kg/day in divided doses every 12 hours. Maximum dose has not been established for AOM; however, 4,000 mg/day has been suggested. Duration: 10 days for severe or recurrent AOM, tympanic membrane perforation, or age &lt;2 years; 5 to 7 days may be sufficient at ≥2 years with mild to moderate, nonrecurrent disease and an intact drum"}, name:"Acute otitis media (AOM) — high dose", gated:"ent", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
-     days:"10 (under 2 years) · 5–7 (2 years and over)", minMo:3,
-     note:"High dose 90 mg/kg/day in two divided doses — the default where penicillin-non-susceptible S. pneumoniae is a concern. Give 10 days for children under 2 years or with severe disease, 5–7 days for older children."},
     {src:{drug:"Amoxicillin", dx:"Pneumonia, community acquired — empiric therapy for presumed bacterial pneumonia (infants ≥3 months, children and adolescents)", dose:"Oral: 90 mg/kg/day in divided doses every 12 hours; maximum daily dose 4,000 mg/day"}, name:"Community-acquired pneumonia — empiric", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
      days:"5", minMo:3,
      note:"Empiric first line for uncomplicated CAP in a previously healthy, fully immunised child. Pathogen-directed and step-down regimens are not part of primary-care empiric therapy."},
@@ -1117,7 +1112,7 @@ const FORMULARY = [
   ]},
 
 { drug:"Cefuroxime axetil", abx:true,
-  forms:[{label:"125 mg / 5 mL suspension",mgPer5:125},{label:"250 mg tablet",solid:250}],
+  forms:[{label:"125 mg / 5 mL suspension",mgPer5:125}],
   indications:[
     {src:{ref:"Amboss", drug:"Cefuroxime", dx:"Acute bacterial sinusitis, age 3 months \u2013 12 years", dose:"Oral: mild-to-moderate infection beyond the neonatal period \u2014 20 to 30 mg/kg/day orally, divided every 12 hours; maximum 1 g/day. Acute bacterial sinusitis, age 3 months to 12 years: 250 mg orally every 12 hours for 10 days", caveat:"The Saudi MOH rhinosinusitis protocol places cefuroxime in the penicillin-allergy branch at 30 mg/kg/day in 2 divided doses, maximum 500 mg per dose, for 10\u201314 days \u2014 with or without clindamycin, which is not on the Wasfaty formulary. Levofloxacin, listed there as initial therapy for that group, is deliberately not offered in this tool"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis", type:"mgkgday", perKgDay:30, freq:2, maxDose:500, maxDay:1000,
      days:"10\u201314", minMo:3,
@@ -1135,7 +1130,7 @@ const FORMULARY = [
   ]},
 
 { drug:"Co-Trimoxazole (Sulfamethoxazole–Trimethoprim)", abx:true,
-  forms:[{label:"240 mg / 5 mL (200/40)",mgPer5:40},{label:"480 mg tablet (400/80)",solid:80}],
+  forms:[{label:"240 mg / 5 mL (200/40)",mgPer5:40}],
   indications:[
     {src:{drug:"Trimethoprim-sulfamethoxazole (co-trimoxazole)", dx:"Urinary tract infection (UTI), treatment — infants ≥2 months, children and adolescents", dose:"Oral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose. For uncomplicated cystitis 3 to 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, name:"Urinary tract infection", type:"mgkgday", perKgDay:8, freq:2, maxDose:160, maxDay:320, days:"3–7", minMo:2,
      note:"Dose shown is the TRIMETHOPRIM component. Avoid under 6 weeks of age and in G6PD deficiency."}
@@ -1162,7 +1157,7 @@ const FORMULARY = [
   ]},
 
 { drug:"Ibuprofen",
-  forms:[{label:"100 mg / 5 mL suspension",mgPer5:100},{label:"200 mg / 5 mL suspension",mgPer5:200},{label:"200 mg tablet",solid:200}],
+  forms:[{label:"100 mg / 5 mL suspension",mgPer5:100}],
   indications:[
     {src:{ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss states this band from 6 months and permits up to 40 mg/kg/day."}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], name:"Fever / pain", type:"mgkgday", perKgDay:30, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:30, days:"as required", minMo:6,
      note:"Minimum age 6 months. Give with food. Avoid in dehydration, varicella, renal impairment, or active wheeze."}
@@ -1208,7 +1203,7 @@ const FORMULARY = [
   ]},
 
 { drug:"Mebendazole",
-  forms:[{label:"100 mg / 5 mL suspension",mgPer5:100},{label:"100 mg chewable tablet",solid:100}],
+  forms:[{label:"100 mg / 5 mL suspension",mgPer5:100}],
   indications:[
     {src:{drug:"Mebendazole", dx:"Enterobiasis (Enterobius vermicularis; pinworm) — children and adolescents; limited data in children &lt;2 years", dose:"Oral: 100 mg as a single dose; repeat in 2 weeks"}, name:"Threadworm (pinworm)", type:"fixedAge", days:"single dose, repeat in 2 weeks", minMo:24,
      bands:[{maxMo:999,mg:100,freq:1,label:"All ages over 2 years"}],
@@ -1637,8 +1632,6 @@ function render(med,ind,perDose,unit,freq,daily,mgkgday,band,vols,alerts,steps,w
   (function(){ const v=(vols&&vols.length)?vols[0]:null;
     $('rDoseMl').textContent = (isText||!v||!/mL/.test(String(v.val))) ? (isText?'':unit+' per dose') : '\u2248 '+v.val;
   })();
-  $('sDaily').innerHTML = isText ? '<span class="word">\u2014</span>' : (daily!==null?daily:'\u2014')+' <small>'+unit+'/day</small>';
-  $('sMgkg').textContent = (mgkgday && mgkgday!=='\u2014') ? String(mgkgday) : '';
   (function(){ const d=splitDays(ind.days);
     $('sDur').innerHTML = d.n ? d.n+' <small>days</small>' : '<span class="word">'+(d.word||'\u2014')+'</span>';
     $('sDurSub').textContent = d.rest ? '('+d.rest+')' : '';
@@ -1647,17 +1640,17 @@ function render(med,ind,perDose,unit,freq,daily,mgkgday,band,vols,alerts,steps,w
   // volumes
   let vh='';
   if(vols.length){
-    vh='<table class="vol-table"><caption>Volume / units by available preparation</caption>'+
+    vh='<table class="vol-table"><caption>Dispensing preparation</caption>'+
        '<tr><th>Preparation</th><th>Give per dose</th><th>Delivers</th></tr>';
-    vols.forEach((v,i)=>{
+    [vols[0]].forEach((v,i)=>{
       vh+='<tr class="'+(v.chosen?'pick':'')+'"><td>'+v.label+(v.chosen?'<span class="pill-pick">dispensing</span>':'')+
           '</td><td class="vol">'+v.val+'</td><td>'+(v.actual!==null?v.actual+' mg':'—')+'</td></tr>';
     });
     vh+='</table>';
     vols.forEach(v=>{
       /* warn only about the preparation actually being dispensed */
+      if(!v.chosen) return;
       if(v.actual===null||!(v.target>0)) return;
-      if(v.isSupp&&!v.chosen) return;
       const off=Math.abs(v.actual-v.target)/v.target;
       if(v.isSupp){
         const perKg=Math.round((v.actual/wt)*10)/10;
@@ -2191,8 +2184,8 @@ function plan(step,P){
 function aShow(H,P){
   const dis='<div class="alert a-warn" style="margin-top:18px"><span class="ic">⚠</span><span>'+
     '<b>This is a draft plan, not a prescription</b>'+
-    'Built from GINA 2026 and limited to what the Wasfaty formulary stocks. It does not diagnose asthma — in children 5 years and younger the diagnosis is clinical and other causes such as bronchiolitis, croup and inhaled foreign body must be excluded first. '+
-    'Review every item against the child in front of you before prescribing.</span></div>';
+    'Built from the GINA 2026 assessment and stepwise management for children, with doses calculated for the weight entered. '+
+    'Check every dose and decision against the child in front of you before prescribing.</span></div>';
   $('aResult').innerHTML='<div class="res-body" style="border-radius:14px">'+H+dis+'</div>';
   $('aResult').style.display='block';
   $('aResult').scrollIntoView({behavior:'smooth',block:'start'});
@@ -2900,9 +2893,8 @@ function aomFollowUp(){
 function eShow(H,w){
   const dis='<div class="alert a-warn" style="margin-top:18px"><span class="ic">⚠</span><span>'+
     '<b>This is a draft plan, not a prescription</b>'+
-    'The sore-throat pathway uses the Modified Centor (McIsaac) score, adapted because no rapid antigen test is available here. '+
-    'The ear pathway follows the published AOM management algorithm, limited to what the Wasfaty formulary stocks — where a listed drug is missing, that is stated rather than substituted silently. '+
-    'There is no approved local protocol loaded into this tool. Check every dose and decision against the child in front of you before prescribing.</span></div>';
+    'The ear pathway follows the published AOM management algorithm (from UpToDate). '+
+    'Check every dose and decision against the child in front of you before prescribing.</span></div>';
   const id = (w==='p') ? 'pResult' : 'oResult';
   $(id).innerHTML='<div class="res-body" style="border-radius:14px">'+H+dis+'</div>';
   $(id).style.display='block';
