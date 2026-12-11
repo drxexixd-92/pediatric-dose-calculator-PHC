@@ -1061,10 +1061,10 @@ const FORMULARY = [
 { drug:"Amoxicillin", abx:true,
   forms:[{label:"250 mg / 5 mL suspension",mgPer5:250}],
   indications:[
-    {src:{drug:"Amoxicillin", dx:"Pneumonia, community acquired — empiric therapy for presumed bacterial pneumonia (infants ≥3 months, children and adolescents)", dose:"Oral: 90 mg/kg/day in divided doses every 12 hours; maximum daily dose 4,000 mg/day"}, name:"Community-acquired pneumonia — empiric", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
+    {src:{topic:"Pediatric Community-Acquired Pneumonia", drug:"Amoxicillin", dx:"Pneumonia, community acquired — empiric therapy for presumed bacterial pneumonia (infants ≥3 months, children and adolescents)", dose:"Oral: 90 mg/kg/day in divided doses every 12 hours; maximum daily dose 4,000 mg/day"}, name:"Community-acquired pneumonia — empiric", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
      days:"5", minMo:3,
      note:"Empiric first line for uncomplicated CAP in a previously healthy, fully immunised child. Pathogen-directed and step-down regimens are not part of primary-care empiric therapy."},
-    {src:{drug:"Amoxicillin", dx:"Rhinosinusitis, acute bacterial; uncomplicated — standard-dose regimen, for areas where &lt;10% of S. pneumoniae are penicillin-nonsusceptible", dose:"Oral: 45 mg/kg/day in divided doses every 12 hours; maximum dose 875 mg/dose"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis — standard dose", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
+    {src:{topic:"Pediatric Acute Bacterial Rhinosinusitis", drug:"Amoxicillin", dx:"Rhinosinusitis, acute bacterial; uncomplicated — standard-dose regimen, for areas where &lt;10% of S. pneumoniae are penicillin-nonsusceptible", dose:"Oral: 45 mg/kg/day in divided doses every 12 hours; maximum dose 875 mg/dose"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis — standard dose", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
      days:"10–14", minMo:12,
      note:"Standard dose 45 mg/kg/day in two divided doses. Reserve antibiotics for symptoms persisting beyond 10 days, severe presentation, or worsening after initial improvement."}
   ]},
@@ -1072,22 +1072,22 @@ const FORMULARY = [
 { drug:"Co-Amoxiclav (Amoxicillin–Clavulanate)", abx:true,
   forms:[{label:"25 mg amoxicillin / mL suspension — Wasfaty",mgPerMl:25}],
   indications:[
-    {src:{drug:"Amoxicillin and clavulanate", dx:"Otitis media, acute \u2014 high-dose regimen, preferred when activity against penicillin-nonsusceptible S. pneumoniae is desired (infants \u22653 months, children and adolescents)", dose:"Oral: 80 to 90 mg amoxicillin/kg/day divided every 12 hours. Maximum dose has not been established for AOM; however, 4,000 mg/day has been suggested. Duration: 10 days if severe or recurrent, perforated drum, or age &lt;2 years; 5 to 7 days may suffice at \u22652 years with mild to moderate, nonrecurrent disease"}, name:"Acute otitis media \u2014 high dose", gated:"ent", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
+    {src:{topic:"Pediatric Acute Otitis Media", drug:"Amoxicillin and clavulanate", dx:"Otitis media, acute \u2014 high-dose regimen, preferred when activity against penicillin-nonsusceptible S. pneumoniae is desired (infants \u22653 months, children and adolescents)", dose:"Oral: 80 to 90 mg amoxicillin/kg/day divided every 12 hours. Maximum dose has not been established for AOM; however, 4,000 mg/day has been suggested. Duration: 10 days if severe or recurrent, perforated drum, or age &lt;2 years; 5 to 7 days may suffice at \u22652 years with mild to moderate, nonrecurrent disease"}, name:"Acute otitis media \u2014 high dose", gated:"ent", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
      days:"10 (under 2 years) \u00b7 5\u20137 (2 years and over)", minMo:3,
      note:"Dose is the AMOXICILLIN component. High dose 90 mg/kg/day in two divided doses, chosen over plain amoxicillin when there has been a beta-lactam in the past 30 days, recurrent AOM unresponsive to amoxicillin, or concurrent purulent conjunctivitis \u2014 the clavulanate covers beta-lactamase-producing H. influenzae and M. catarrhalis. Diarrhoea is the usual dose-limiting effect; give it with food."},
-    {src:{drug:"Amoxicillin and clavulanate", dx:"Pneumonia, community acquired \u2014 empiric therapy (infants \u22653 months, children and adolescents)", dose:"Oral: 90 mg amoxicillin/kg/day in divided doses every 12 hours; maximum daily dose 4,000 mg amoxicillin/day. Duration: for outpatient treatment of uncomplicated disease in patients who respond, 5 days is likely adequate; a total course of 7 to 10 days may be necessary in patients who do not respond quickly or who have underlying comorbidities"}, name:"Community-acquired pneumonia \u2014 empiric", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
+    {src:{topic:"Pediatric Community-Acquired Pneumonia", drug:"Amoxicillin and clavulanate", dx:"Pneumonia, community acquired \u2014 empiric therapy (infants \u22653 months, children and adolescents)", dose:"Oral: 90 mg amoxicillin/kg/day in divided doses every 12 hours; maximum daily dose 4,000 mg amoxicillin/day. Duration: for outpatient treatment of uncomplicated disease in patients who respond, 5 days is likely adequate; a total course of 7 to 10 days may be necessary in patients who do not respond quickly or who have underlying comorbidities"}, name:"Community-acquired pneumonia \u2014 empiric", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
      days:"5 \u00b7 7\u201310 if slow response", minMo:3,
      note:"Dose is the AMOXICILLIN component, 90 mg/kg/day in two divided doses. Give with food. Diarrhoea is the usual dose-limiting effect."},
-    {src:{ref:"Saudi MOH protocol", drug:"Amoxicillin-clavulanate", dx:"Rhinosinusitis in children \u2014 mild / moderate disease, initial therapy", dose:"Amoxicillin-clavulanate 45 mg/kg per day orally divided in 2 doses (maximum 1.75 g/day) for 10\u201314 days", caveat:"Saudi MOH protocol. Second-line therapy for a child who worsens within three days or fails to improve after three days, and in whom no pathogen is identified, is amoxicillin-clavulanate 90 mg/kg per day divided in 2 doses (maximum 4 g/day) for 10\u201314 days"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
+    {src:{topic:"Rhinosinusitis in Children", ref:"Saudi MOH protocol", drug:"Amoxicillin-clavulanate", dx:"Rhinosinusitis in children \u2014 mild / moderate disease, initial therapy", dose:"Amoxicillin-clavulanate 45 mg/kg per day orally divided in 2 doses (maximum 1.75 g/day) for 10\u201314 days", caveat:"Saudi MOH protocol. Second-line therapy for a child who worsens within three days or fails to improve after three days, and in whom no pathogen is identified, is amoxicillin-clavulanate 90 mg/kg per day divided in 2 doses (maximum 4 g/day) for 10\u201314 days"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
      days:"10\u201314", minMo:12,
      note:"Dose is the amoxicillin component, 45 mg/kg/day in two divided doses. Give with food. If the child worsens within 3 days, or has not improved after 3 days, the protocol steps up to 90 mg/kg/day in two divided doses for 10\u201314 days."},
-    {src:{drug:"Amoxicillin and clavulanate", dx:"Urinary tract infection (infants ≥2 months, children and adolescents)", dose:"Oral: 20 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours; maximum daily dose 1,750 mg/day. Typical duration 7 to 14 days, though it may be as short as 3 to 5 days for uncomplicated cystitis in patients ≥2 years"}, name:"Urinary tract infection", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
+    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Amoxicillin and clavulanate", dx:"Urinary tract infection (infants ≥2 months, children and adolescents)", dose:"Oral: 20 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours; maximum daily dose 1,750 mg/day. Typical duration 7 to 14 days, though it may be as short as 3 to 5 days for uncomplicated cystitis in patients ≥2 years"}, name:"Urinary tract infection", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
      days:"7–14 · may be 3–5", minMo:2,
      note:"Amoxicillin component. Source range is 20–50 mg/kg/day; 45 is used as the standard working dose."},
-    {src:{drug:"Amoxicillin and clavulanate", dx:"Bite wound infection, prophylaxis or treatment — animal or human bite (infants, children and adolescents)", dose:"Oral: 40 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours. Maximum dose: every-12-hour dosing 875 mg amoxicillin/dose. For prophylaxis, duration is 3 to 5 days; for treatment of established infection, typically 5 to 14 days"}, name:"Animal or human bite", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
+    {src:{topic:"Pediatric Bite Wound Infections", drug:"Amoxicillin and clavulanate", dx:"Bite wound infection, prophylaxis or treatment — animal or human bite (infants, children and adolescents)", dose:"Oral: 40 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours. Maximum dose: every-12-hour dosing 875 mg amoxicillin/dose. For prophylaxis, duration is 3 to 5 days; for treatment of established infection, typically 5 to 14 days"}, name:"Animal or human bite", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
      days:"3–5 prophylaxis · 5–14 treatment", minMo:3,
      note:"Covers Pasteurella and oral anaerobes. Assess tetanus and rabies risk separately."},
-    {src:{drug:"Amoxicillin and clavulanate", dx:"Impetigo (infants, children and adolescents)", dose:"Oral: 25 to 45 mg amoxicillin/kg/day in divided doses every 8 to 12 hours for 7 days. Maximum dose: every-12-hour dosing 875 mg amoxicillin/dose"}, name:"Impetigo", type:"mgkgday", perKgDay:40, freq:2, maxDose:875, maxDay:1750,
+    {src:{topic:"Pediatric Impetigo", drug:"Amoxicillin and clavulanate", dx:"Impetigo (infants, children and adolescents)", dose:"Oral: 25 to 45 mg amoxicillin/kg/day in divided doses every 8 to 12 hours for 7 days. Maximum dose: every-12-hour dosing 875 mg amoxicillin/dose"}, name:"Impetigo", type:"mgkgday", perKgDay:40, freq:2, maxDose:875, maxDay:1750,
      days:"7", minMo:3,
      note:"Amoxicillin component. Topical therapy is preferred for limited lesions."}
   ]},
@@ -1095,7 +1095,7 @@ const FORMULARY = [
 { drug:"Azithromycin", abx:true,
   forms:[{label:"200 mg / 5 mL powder for suspension — Wasfaty",mgPer5:200}],
   indications:[
-    {src:{drug:"Azithromycin (systemic)", dx:"Pneumonia, community acquired — presumed atypical pneumonia or proven C. pneumoniae or M. pneumoniae infection; three-day regimen (infants, children and adolescents)", dose:"Oral: 10 mg/kg/dose once daily for 3 days; maximum dose 500 mg/dose. Longer durations have also been reported, eg 5 to 7 days, typically in more severe or refractory cases"}, name:"Atypical pneumonia — 3-day course", type:"mgkgday", perKgDay:10, freq:1, maxDose:500, maxDay:500,
+    {src:{topic:"Pediatric Community-Acquired Pneumonia — Atypical Pathogens", drug:"Azithromycin (systemic)", dx:"Pneumonia, community acquired — presumed atypical pneumonia or proven C. pneumoniae or M. pneumoniae infection; three-day regimen (infants, children and adolescents)", dose:"Oral: 10 mg/kg/dose once daily for 3 days; maximum dose 500 mg/dose. Longer durations have also been reported, eg 5 to 7 days, typically in more severe or refractory cases"}, name:"Atypical pneumonia — 3-day course", type:"mgkgday", perKgDay:10, freq:1, maxDose:500, maxDay:500,
      days:"3", minMo:6,
      note:"10 mg/kg once daily for 3 days — one fixed number each day. The 5-day alternative uses 10 mg/kg on day 1 then 5 mg/kg on days 2–5, which is two different doses and a common dispensing error."}
   ]},
@@ -1103,10 +1103,10 @@ const FORMULARY = [
 { drug:"Cefalexin", abx:true,
   forms:[{label:"25 mg / mL powder for suspension — Wasfaty",mgPerMl:25}],
   indications:[
-    {src:{ref:"Amboss", drug:"Cephalexin", dx:"Afebrile lower urinary tract infection", dose:"Oral: 25 to 50 mg/kg/day, divided every 6 to 8 hours. Typical duration 5 to 10 days in preadolescent children"}, name:"Urinary tract infection \u2014 cystitis", type:"mgkgday", perKgDay:50, freq:3, maxDose:500, maxDay:2000,
+    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Afebrile lower urinary tract infection", dose:"Oral: 25 to 50 mg/kg/day, divided every 6 to 8 hours. Typical duration 5 to 10 days in preadolescent children"}, name:"Urinary tract infection \u2014 cystitis", type:"mgkgday", perKgDay:50, freq:3, maxDose:500, maxDay:2000,
      days:"5\u201310", minMo:1,
      note:"50 mg/kg/day in three divided doses, every 8 hours. Take on an empty stomach where tolerated. Send a urine culture before starting and review the choice against the sensitivities."},
-    {src:{ref:"Amboss", drug:"Cephalexin", dx:"Febrile urinary tract infection or suspected pyelonephritis", dose:"Oral: 50 to 100 mg/kg/day, divided into 4 doses. Typical duration 7 to 10 days"}, name:"Pyelonephritis", type:"mgkgday", perKgDay:75, freq:4, maxDose:1000, maxDay:4000,
+    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Febrile urinary tract infection or suspected pyelonephritis", dose:"Oral: 50 to 100 mg/kg/day, divided into 4 doses. Typical duration 7 to 10 days"}, name:"Pyelonephritis", type:"mgkgday", perKgDay:75, freq:4, maxDose:1000, maxDay:4000,
      days:"7\u201310", minMo:1,
      note:"75 mg/kg/day in FOUR divided doses, every 6 hours. A child who is toxic, vomiting, or under 3 months needs admission and intravenous treatment, not an oral cephalosporin. Send a urine culture before the first dose."}
   ]},
@@ -1114,17 +1114,17 @@ const FORMULARY = [
 { drug:"Cefuroxime axetil", abx:true,
   forms:[{label:"125 mg / 5 mL suspension",mgPer5:125}],
   indications:[
-    {src:{ref:"Amboss", drug:"Cefuroxime", dx:"Acute bacterial sinusitis, age 3 months \u2013 12 years", dose:"Oral: mild-to-moderate infection beyond the neonatal period \u2014 20 to 30 mg/kg/day orally, divided every 12 hours; maximum 1 g/day. Acute bacterial sinusitis, age 3 months to 12 years: 250 mg orally every 12 hours for 10 days", caveat:"The Saudi MOH rhinosinusitis protocol places cefuroxime in the penicillin-allergy branch at 30 mg/kg/day in 2 divided doses, maximum 500 mg per dose, for 10\u201314 days \u2014 with or without clindamycin, which is not on the Wasfaty formulary. Levofloxacin, listed there as initial therapy for that group, is deliberately not offered in this tool"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis", type:"mgkgday", perKgDay:30, freq:2, maxDose:500, maxDay:1000,
+    {src:{topic:"Pediatric Acute Bacterial Sinusitis", ref:"Amboss", drug:"Cefuroxime", dx:"Acute bacterial sinusitis, age 3 months \u2013 12 years", dose:"Oral: mild-to-moderate infection beyond the neonatal period \u2014 20 to 30 mg/kg/day orally, divided every 12 hours; maximum 1 g/day. Acute bacterial sinusitis, age 3 months to 12 years: 250 mg orally every 12 hours for 10 days", caveat:"The Saudi MOH rhinosinusitis protocol places cefuroxime in the penicillin-allergy branch at 30 mg/kg/day in 2 divided doses, maximum 500 mg per dose, for 10\u201314 days \u2014 with or without clindamycin, which is not on the Wasfaty formulary. Levofloxacin, listed there as initial therapy for that group, is deliberately not offered in this tool"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis", type:"mgkgday", perKgDay:30, freq:2, maxDose:500, maxDay:1000,
      days:"10\u201314", minMo:3,
      note:"For a child with penicillin allergy. Take with food to improve absorption. The suspension tastes bitter \u2014 a common reason a course is not finished."},
-    {src:{ref:"Amboss", drug:"Cefuroxime", dx:"Acute otitis media, age 3 months \u2013 12 years", dose:"Oral: 250 mg every 12 hours for 10 days (tablets, for children able to swallow tablets whole). Mild-to-moderate infection beyond the neonatal period: 20 to 30 mg/kg/day orally, divided every 12 hours; maximum 1 g/day. A 5-day regimen has been given, but the AAP does not recommend oral anti-infective regimens of under 10 days in children under 2 years or in patients with severe symptoms"}, name:"Acute otitis media", gated:"ent", type:"mgkgday", perKgDay:30, freq:2, maxDose:500, maxDay:1000, days:"10", minMo:3,
+    {src:{topic:"Pediatric Acute Otitis Media", ref:"Amboss", drug:"Cefuroxime", dx:"Acute otitis media, age 3 months \u2013 12 years", dose:"Oral: 250 mg every 12 hours for 10 days (tablets, for children able to swallow tablets whole). Mild-to-moderate infection beyond the neonatal period: 20 to 30 mg/kg/day orally, divided every 12 hours; maximum 1 g/day. A 5-day regimen has been given, but the AAP does not recommend oral anti-infective regimens of under 10 days in children under 2 years or in patients with severe symptoms"}, name:"Acute otitis media", gated:"ent", type:"mgkgday", perKgDay:30, freq:2, maxDose:500, maxDay:1000, days:"10", minMo:3,
      note:"Chosen through the Throat & Ear pathway, which checks the allergy history first."}
   ]},
 
 { drug:"Cefixime", abx:true,
   forms:[{label:"100 mg / 5 mL suspension — Wasfaty",mgPer5:100}],
   indications:[
-    {src:{drug:"Cefixime", dx:"Urinary tract infection (UTI), acute — infants ≥2 months, children and adolescents; limited data in infants &lt;6 months", dose:"Oral: 8 mg/kg/day once daily or in divided doses every 12 hours. For uncomplicated cystitis 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, name:"Urinary tract infection — acute", type:"mgkgday", perKgDay:8, freq:1, maxDose:400, maxDay:400,
+    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Cefixime", dx:"Urinary tract infection (UTI), acute — infants ≥2 months, children and adolescents; limited data in infants &lt;6 months", dose:"Oral: 8 mg/kg/day once daily or in divided doses every 12 hours. For uncomplicated cystitis 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, name:"Urinary tract infection — acute", type:"mgkgday", perKgDay:8, freq:1, maxDose:400, maxDay:400,
      days:"5 (cystitis) · 7–10 (complicated)", minMo:2,
      note:"8 mg/kg once daily from 2 months of age. Once-daily dosing is preferred over the divided alternative for adherence."}
   ]},
@@ -1132,14 +1132,14 @@ const FORMULARY = [
 { drug:"Co-Trimoxazole (Sulfamethoxazole–Trimethoprim)", abx:true,
   forms:[{label:"240 mg / 5 mL (200/40)",mgPer5:40}],
   indications:[
-    {src:{drug:"Trimethoprim-sulfamethoxazole (co-trimoxazole)", dx:"Urinary tract infection (UTI), treatment — infants ≥2 months, children and adolescents", dose:"Oral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose. For uncomplicated cystitis 3 to 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, name:"Urinary tract infection", type:"mgkgday", perKgDay:8, freq:2, maxDose:160, maxDay:320, days:"3–7", minMo:2,
+    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Trimethoprim-sulfamethoxazole (co-trimoxazole)", dx:"Urinary tract infection (UTI), treatment — infants ≥2 months, children and adolescents", dose:"Oral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose. For uncomplicated cystitis 3 to 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, name:"Urinary tract infection", type:"mgkgday", perKgDay:8, freq:2, maxDose:160, maxDay:320, days:"3–7", minMo:2,
      note:"Dose shown is the TRIMETHOPRIM component. Avoid under 6 weeks of age and in G6PD deficiency."}
   ]},
 
 { drug:"Metronidazole", abx:true,
   forms:[{label:"125 mg / 5 mL suspension — Wasfaty",mgPer5:125}],
   indications:[
-    {src:{drug:"Metronidazole (systemic)", dx:"Giardiasis (infants, children and adolescents)", dose:"Oral: 5 mg/kg/dose every 8 hours for 5 to 7 days; maximum dose 250 mg/dose"}, name:"Giardiasis", type:"mgkgday", perKgDay:15, freq:3, maxDose:250, maxDay:750,
+    {src:{topic:"Pediatric Giardiasis", drug:"Metronidazole (systemic)", dx:"Giardiasis (infants, children and adolescents)", dose:"Oral: 5 mg/kg/dose every 8 hours for 5 to 7 days; maximum dose 250 mg/dose"}, name:"Giardiasis", type:"mgkgday", perKgDay:15, freq:3, maxDose:250, maxDay:750,
      days:"5–7", minMo:1,
      note:"5 mg/kg per dose every 8 hours, maximum 250 mg per dose. Treat symptomatic household contacts. Warn about a metallic taste and nausea."}
   ]},
@@ -1151,7 +1151,7 @@ const FORMULARY = [
          {label:"100 mg rectal suppository",supp:100},
          {label:"125 mg rectal suppository",supp:125}],
   indications:[
-    {src:{ref:"Amboss", drug:"Acetaminophen (paracetamol)", dx:"Fever and pain \u2014 antipyresis and analgesia", dose:"Oral: infants 29 days up to 2 years \u2014 15 mg/kg every 6 hours; maximum daily dosage 60 mg/kg per 24-hour period. Children 2 to 12 years \u2014 15 mg/kg every 6 hours or 12.5 mg/kg every 4 hours; maximum single dose 15 mg/kg, minimum dosing interval 4 hours", caveat:"Maximum 60 mg/kg/day at every age, as specified for this tool; Amboss permits up to 75 mg/kg/day from 2 years. The maximum counts ALL routes and ALL paracetamol-containing preparations, including fixed combinations"}, name:"Fever / mild to moderate pain", type:"mgkgday", perKgDay:60, freq:4,
+    {src:{topic:"Fever and Pain in Children — Antipyresis and Analgesia", ref:"Amboss", drug:"Acetaminophen (paracetamol)", dx:"Fever and pain \u2014 antipyresis and analgesia", dose:"Oral: infants 29 days up to 2 years \u2014 15 mg/kg every 6 hours; maximum daily dosage 60 mg/kg per 24-hour period. Children 2 to 12 years \u2014 15 mg/kg every 6 hours or 12.5 mg/kg every 4 hours; maximum single dose 15 mg/kg, minimum dosing interval 4 hours", caveat:"Maximum 60 mg/kg/day at every age, as specified for this tool; Amboss permits up to 75 mg/kg/day from 2 years. The maximum counts ALL routes and ALL paracetamol-containing preparations, including fixed combinations"}, name:"Fever / mild to moderate pain", type:"mgkgday", perKgDay:60, freq:4,
      maxDose:1000, maxDay:4000, maxDayPerKg:60, days:"as required", minMo:2,
      note:"15 mg/kg per dose every 4–6 hours; 10 mg/kg per dose is adequate for mild pain or low-grade fever. Never more than 4 doses in 24 hours and never above 60 mg/kg/day. Check every combination cold preparation the family is already giving — paracetamol is hidden in most of them, and that is the usual route to an overdose."}
   ]},
@@ -1159,14 +1159,14 @@ const FORMULARY = [
 { drug:"Ibuprofen",
   forms:[{label:"100 mg / 5 mL suspension",mgPer5:100}],
   indications:[
-    {src:{ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss states this band from 6 months and permits up to 40 mg/kg/day."}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], name:"Fever / pain", type:"mgkgday", perKgDay:30, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:30, days:"as required", minMo:6,
+    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss states this band from 6 months and permits up to 40 mg/kg/day."}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], name:"Fever / pain", type:"mgkgday", perKgDay:30, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:30, days:"as required", minMo:6,
      note:"Minimum age 6 months. Give with food. Avoid in dehydration, varicella, renal impairment, or active wheeze."}
   ]},
 
 { drug:"Cetirizine",
   forms:[{label:"1 mg / mL oral solution — Wasfaty",mgPerMl:1}],
   indications:[
-    {src:{drug:"Cetirizine (systemic)", dx:"Allergic rhinitis or conjunctivitis or rhinoconjunctivitis, including upper respiratory allergies or hay fever", dose:"Oral: infants ≥6 months 2.5 mg once daily · children &lt;2 years initial 2.5 mg once daily, may be increased to 2.5 mg twice daily · children 2 to &lt;6 years 2.5 to 5 mg once daily · children ≥6 years and adolescents 5 to 10 mg once daily"}, name:"Allergic rhinitis / conjunctivitis", type:"fixedAge", days:"as required", minMo:6,
+    {src:{topic:"Pediatric Allergic Rhinitis and Rhinoconjunctivitis", drug:"Cetirizine (systemic)", dx:"Allergic rhinitis or conjunctivitis or rhinoconjunctivitis, including upper respiratory allergies or hay fever", dose:"Oral: infants ≥6 months 2.5 mg once daily · children &lt;2 years initial 2.5 mg once daily, may be increased to 2.5 mg twice daily · children 2 to &lt;6 years 2.5 to 5 mg once daily · children ≥6 years and adolescents 5 to 10 mg once daily"}, name:"Allergic rhinitis / conjunctivitis", type:"fixedAge", days:"as required", minMo:6,
      bands:[{maxMo:23,mg:2.5,freq:1,label:"6 – 23 months"},
             {maxMo:71,mg:5,freq:1,label:"2 – 5 years"},
             {maxMo:143,mg:5,freq:1,label:"6 – 11 years"},
@@ -1186,7 +1186,7 @@ const FORMULARY = [
 { drug:"Ondansetron",
   forms:[{label:"4 mg / 5 mL oral solution — Wasfaty",mgPer5:4}],
   indications:[
-    {src:{ref:"Micromedex", drug:"Ondansetron", dx:"Gastroenteritis \u2014 vomiting", dose:"Orally disintegrating tablet \u2014 8 to 15 kg: 2 mg dissolved orally as a single dose. 15 to 30 kg: 4 mg dissolved orally as a single dose. Greater than 30 kg: 8 mg dissolved orally as a single dose (study doses)", caveat:"Micromedex gives these as orally disintegrating tablet doses. The product stocked here is the 4 mg/5 mL oral solution, so the same milligrams are given as a measured volume"}, name:"Nausea / vomiting due to gastroenteritis", type:"fixedAge", minKg:8,
+    {src:{topic:"Pediatric Gastroenteritis — Vomiting", ref:"Micromedex", drug:"Ondansetron", dx:"Gastroenteritis \u2014 vomiting", dose:"Orally disintegrating tablet \u2014 8 to 15 kg: 2 mg dissolved orally as a single dose. 15 to 30 kg: 4 mg dissolved orally as a single dose. Greater than 30 kg: 8 mg dissolved orally as a single dose (study doses)", caveat:"Micromedex gives these as orally disintegrating tablet doses. The product stocked here is the 4 mg/5 mL oral solution, so the same milligrams are given as a measured volume"}, name:"Nausea / vomiting due to gastroenteritis", type:"fixedAge", minKg:8,
      bands:[{label:"8 \u2013 15 kg", maxMo:999, minKg:8, maxKg:15, mg:2, freq:1},
             {label:"15 \u2013 30 kg", maxMo:999, minKg:15, maxKg:30, mg:4, freq:1},
             {label:"Over 30 kg", maxMo:999, minKg:30, mg:8, freq:1}],
@@ -1197,7 +1197,7 @@ const FORMULARY = [
 { drug:"Lactulose",
   forms:[{label:"0.67 g / mL syrup — Wasfaty"}],
   indications:[
-    {src:{drug:"Lactulose", dx:"Constipation (limited data available; infants, children and adolescents)", dose:"Oral solution, 10 g per 15 mL: 0.667 to 2 g/kg/day (1 to 3 mL/kg/day) divided once or twice daily; maximum daily dose 40 g/day (60 mL/day)"}, name:"Constipation", type:"mlkgday", mlPerKgDay:1.5, freq:2, maxDayMl:60,
+    {src:{topic:"Pediatric Constipation", drug:"Lactulose", dx:"Constipation (limited data available; infants, children and adolescents)", dose:"Oral solution, 10 g per 15 mL: 0.667 to 2 g/kg/day (1 to 3 mL/kg/day) divided once or twice daily; maximum daily dose 40 g/day (60 mL/day)"}, name:"Constipation", type:"mlkgday", mlPerKgDay:1.5, freq:2, maxDayMl:60,
      days:"review at 2 weeks", minMo:12,
      note:"1.5 mL/kg/day in two divided doses, from the source range of 1–3 mL/kg/day; maximum 60 mL/day. Titrate to a soft, comfortable stool. May take 48 hours to work."}
   ]},
@@ -1205,7 +1205,7 @@ const FORMULARY = [
 { drug:"Mebendazole",
   forms:[{label:"100 mg / 5 mL suspension",mgPer5:100}],
   indications:[
-    {src:{drug:"Mebendazole", dx:"Enterobiasis (Enterobius vermicularis; pinworm) — children and adolescents; limited data in children &lt;2 years", dose:"Oral: 100 mg as a single dose; repeat in 2 weeks"}, name:"Threadworm (pinworm)", type:"fixedAge", days:"single dose, repeat in 2 weeks", minMo:24,
+    {src:{topic:"Pediatric Enterobiasis (Pinworm)", drug:"Mebendazole", dx:"Enterobiasis (Enterobius vermicularis; pinworm) — children and adolescents; limited data in children &lt;2 years", dose:"Oral: 100 mg as a single dose; repeat in 2 weeks"}, name:"Threadworm (pinworm)", type:"fixedAge", days:"single dose, repeat in 2 weeks", minMo:24,
      bands:[{maxMo:999,mg:100,freq:1,label:"All ages over 2 years"}],
      note:"Fixed 100 mg dose regardless of weight. Treat the whole household at the same time and repeat after 2 weeks."}
   ]},
@@ -1213,10 +1213,10 @@ const FORMULARY = [
 { drug:"Iron (as ferric hydroxide polymaltose)",
   forms:[{label:"10 mg elemental iron / mL syrup — Wasfaty",mgPerMl:10}],
   indications:[
-    {src:{ref:"Amboss", drug:"Iron \u2014 oral", dx:"Term breastfed infant prophylaxis", dose:"1 mg/kg/day of ELEMENTAL iron. Begin at approximately 4 months and continue until adequate iron-rich complementary foods are consumed", caveat:"Calculate doses using elemental iron, not the total iron salt dose. Elemental content varies by preparation \u2014 about 20% for ferrous sulfate, 33% for ferrous fumarate, 12% for ferrous gluconate"}, name:"Iron deficiency \u2014 prevention", type:"mgkgday", perKgDay:1, freq:1, maxDose:15, maxDay:15,
+    {src:{topic:"Iron Prophylaxis in Term Breastfed Infants", ref:"Amboss", drug:"Iron \u2014 oral", dx:"Term breastfed infant prophylaxis", dose:"1 mg/kg/day of ELEMENTAL iron. Begin at approximately 4 months and continue until adequate iron-rich complementary foods are consumed", caveat:"Calculate doses using elemental iron, not the total iron salt dose. Elemental content varies by preparation \u2014 about 20% for ferrous sulfate, 33% for ferrous fumarate, 12% for ferrous gluconate"}, name:"Iron deficiency \u2014 prevention", type:"mgkgday", perKgDay:1, freq:1, maxDose:15, maxDay:15,
      days:"ongoing", minMo:4,
      note:"1 mg elemental iron/kg/day for breastfed infants from 4 months (AAP). All doses are expressed as ELEMENTAL iron."},
-    {src:{ref:"Amboss", drug:"Iron \u2014 oral", dx:"Treatment of iron deficiency anaemia", dose:"3 to 6 mg/kg/day of ELEMENTAL iron orally. Give between meals, ideally 1 hour before or 2 hours after food; if gastrointestinal intolerance occurs, use a lower initial dose, increase gradually, or give with or after meals. A haemoglobin increase of at least 1 g/dL after 1 month supports an appropriate response; lack of response should prompt assessment of adherence, ongoing blood loss, additional disease, or an incorrect diagnosis. Continue treatment for approximately 3 to 6 months after correction to replenish iron stores", caveat:"Amboss gives the daily dose usually divided into 2 to 3 doses; this tool divides it into 2."}, name:"Iron deficiency anaemia — treatment", type:"mgkgday", perKgDay:3, freq:2,
+    {src:{topic:"Iron Deficiency Anaemia in Children", ref:"Amboss", drug:"Iron \u2014 oral", dx:"Treatment of iron deficiency anaemia", dose:"3 to 6 mg/kg/day of ELEMENTAL iron orally. Give between meals, ideally 1 hour before or 2 hours after food; if gastrointestinal intolerance occurs, use a lower initial dose, increase gradually, or give with or after meals. A haemoglobin increase of at least 1 g/dL after 1 month supports an appropriate response; lack of response should prompt assessment of adherence, ongoing blood loss, additional disease, or an incorrect diagnosis. Continue treatment for approximately 3 to 6 months after correction to replenish iron stores", caveat:"Amboss gives the daily dose usually divided into 2 to 3 doses; this tool divides it into 2."}, name:"Iron deficiency anaemia — treatment", type:"mgkgday", perKgDay:3, freq:2,
      maxDose:100, maxDay:200, days:"3 months", minMo:6,
      note:"3 mg/kg/day of ELEMENTAL iron in two divided doses — the starting point of the 3–6 mg/kg/day treatment range. Go to 6 mg/kg/day in severe anaemia. Ceiling 200 mg elemental iron a day in adolescents. Give with vitamin C, away from milk, tea and calcium. Stools turn black — this is harmless. Recheck the haemoglobin at 4 weeks and expect a rise of at least 1 g/dL; if it has not risen, the cause is poor adherence, poor absorption, ongoing blood loss, or a different diagnosis. Continue for 2–3 months AFTER the haemoglobin normalises to refill stores. The Wasfaty product is ferric hydroxide polymaltose, not a ferrous salt: trials show a slower, weaker haemoglobin response than ferrous sulfate or fumarate in treating anaemia, so if there is no response at 4 weeks on a correct dose, consider switching to a ferrous salt before concluding the treatment has failed."}
   ]},
@@ -1224,7 +1224,7 @@ const FORMULARY = [
 { drug:"Nystatin",
   forms:[{label:"100,000 IU / mL suspension — Wasfaty",mgPerMl:100000}],
   indications:[
-    {route:"into the mouth", giveExtra:"Put half the amount against each cheek, hold it there as long as the child can, then let them swallow. Nothing to eat or drink for 20 minutes afterwards.", src:{drug:"Nystatin (oral)", dx:"Candidiasis, oropharyngeal (mild), treatment — treat for 7 to 14 days", dose:"Oral suspension: infants 200,000 units 4 times daily, administer half of dose to each side of mouth · children and adolescents 400,000 to 600,000 units 4 times daily, half of dose to each side of mouth; swish and retain in the mouth for as long as possible before swallowing"}, name:"Oral thrush (oral candidiasis)", type:"iu", days:"7–14", minMo:0,
+    {route:"into the mouth", giveExtra:"Put half the amount against each cheek, hold it there as long as the child can, then let them swallow. Nothing to eat or drink for 20 minutes afterwards.", src:{topic:"Pediatric Oropharyngeal Candidiasis", drug:"Nystatin (oral)", dx:"Candidiasis, oropharyngeal (mild), treatment — treat for 7 to 14 days", dose:"Oral suspension: infants 200,000 units 4 times daily, administer half of dose to each side of mouth · children and adolescents 400,000 to 600,000 units 4 times daily, half of dose to each side of mouth; swish and retain in the mouth for as long as possible before swallowing"}, name:"Oral thrush (oral candidiasis)", type:"iu", days:"7–14", minMo:0,
      bands:[{maxMo:11,iu:200000,freq:4,label:"Infants — under 1 year"},
             {maxMo:999,iu:400000,freq:4,label:"Children and adolescents"}],
      note:"Infants: give half the dose to each side of the mouth. Children and adolescents: swish and retain before swallowing. The source range for children is 400,000–600,000 units; the lower end is used. Continue for 48 hours after the lesions clear."}
@@ -1234,7 +1234,7 @@ const FORMULARY = [
 { drug:"Dimeticone 92%",
   forms:[{label:"92% topical solution"}],
   indications:[
-    {src:{ref:"Amboss", drug:"Dimeticone 92%", dx:"Head lice \u2014 topical", dose:"Apply enough product to thoroughly coat the hair and scalp; the amount depends on hair length. A precise volume or minimum age was not found in the available sources", caveat:"Do not apply to the eyes. Treat only the hair and scalp, and follow the product-specific instructions for contact time and repeat application"},
+    {src:{topic:"Head Lice (Pediculosis Capitis)", ref:"Amboss", drug:"Dimeticone 92%", dx:"Head lice \u2014 topical", dose:"Apply enough product to thoroughly coat the hair and scalp; the amount depends on hair length. A precise volume or minimum age was not found in the available sources", caveat:"Do not apply to the eyes. Treat only the hair and scalp, and follow the product-specific instructions for contact time and repeat application"},
      route:"apply to the dry hair and scalp", name:"Head lice", type:"label",
      text:"Apply enough to coat the hair and scalp thoroughly \u2014 the amount needed depends on hair length. Leave on for the contact time the pack specifies, then wash out",
      days:"repeat per the product instructions", minMo:0,
@@ -1244,7 +1244,7 @@ const FORMULARY = [
 { drug:"Permethrin 5% lotion",
   forms:[{label:"5% lotion — Wasfaty"}],
   indications:[
-    {src:{ref:"Amboss", drug:"Permethrin 5%", dx:"Scabies \u2014 topical", dose:"5% cream: apply a thin, uniform layer and massage gently and thoroughly into ALL skin surfaces \u2014 entire trunk and extremities, from the neck to the toes, including the soles of the feet. Wash off by showering or bathing after 8 to 14 hours. One treatment is usually successful in eradicating scabies. There is no consensus on retreatment: some experts retreat if symptoms persist after 1 week, others only if live mites are seen, others retreat routinely, particularly in severe cases with diffuse cutaneous findings", caveat:"The infant and immunocompromised exception in the instruction above \u2014 covering the scalp, face, neck and ears \u2014 is standard practice and is not drawn from this source, which states neck to toes"}, route:"apply to the skin", name:"Scabies", type:"label", days:"single application, repeat in 7 days", minMo:2,
+    {src:{topic:"Scabies", ref:"Amboss", drug:"Permethrin 5%", dx:"Scabies \u2014 topical", dose:"5% cream: apply a thin, uniform layer and massage gently and thoroughly into ALL skin surfaces \u2014 entire trunk and extremities, from the neck to the toes, including the soles of the feet. Wash off by showering or bathing after 8 to 14 hours. One treatment is usually successful in eradicating scabies. There is no consensus on retreatment: some experts retreat if symptoms persist after 1 week, others only if live mites are seen, others retreat routinely, particularly in severe cases with diffuse cutaneous findings", caveat:"The infant and immunocompromised exception in the instruction above \u2014 covering the scalp, face, neck and ears \u2014 is standard practice and is not drawn from this source, which states neck to toes"}, route:"apply to the skin", name:"Scabies", type:"label", days:"single application, repeat in 7 days", minMo:2,
      text:"Apply to the whole body from the neck down in a child over 2 years. Under 2 years, and in anyone who is immunocompromised or has crusted scabies, cover the scalp, face (keeping clear of the eyes and mouth), neck and ears as well. Wash off after 8–14 hours",
      note:"In infants and young children include the scalp, face (avoiding eyes and mouth), neck and ears. Treat all household contacts at the same time and launder bedding and clothing."}
   ]},
@@ -1252,7 +1252,7 @@ const FORMULARY = [
 { drug:"Simethicone",
   forms:[{label:"40 mg / mL drops — Wasfaty",mgPerMl:40}],
   indications:[
-    {src:{drug:"Simethicone", dx:"Gas pain / GI discomfort", dose:"Oral: infants and children &lt;2 years weighing &lt;10.9 kg 20 mg 4 times daily as needed after meals and at bedtime, maximum 240 mg/24 hours · children &lt;2 years weighing ≥10.9 kg and children ≥2 to &lt;12 years 40 mg 4 times daily, maximum 480 mg/24 hours · children ≥12 years and adolescents 40 to 125 mg 4 times daily, maximum 500 mg/24 hours"}, name:"Infant colic / flatulence", type:"fixedAge", days:"as required", minMo:0,
+    {src:{topic:"Pediatric Gas Pain and Gastrointestinal Discomfort", drug:"Simethicone", dx:"Gas pain / GI discomfort", dose:"Oral: infants and children &lt;2 years weighing &lt;10.9 kg 20 mg 4 times daily as needed after meals and at bedtime, maximum 240 mg/24 hours · children &lt;2 years weighing ≥10.9 kg and children ≥2 to &lt;12 years 40 mg 4 times daily, maximum 480 mg/24 hours · children ≥12 years and adolescents 40 to 125 mg 4 times daily, maximum 500 mg/24 hours"}, name:"Infant colic / flatulence", type:"fixedAge", days:"as required", minMo:0,
      bands:[{maxMo:23,maxKg:10.9,mg:20,freq:4,label:"Under 2 years and under 10.9 kg (max 240 mg/day)"},
             {maxMo:143,mg:40,freq:4,label:"Under 2 years at 10.9 kg or more, or 2 – 11 years (max 480 mg/day)"},
             {maxMo:999,mg:40,freq:4,label:"12 years and over (max 500 mg/day)"}],
@@ -1262,7 +1262,7 @@ const FORMULARY = [
 { drug:"Dextromethorphan",
   forms:[{label:"3 mg / mL syrup — Wasfaty",mgPerMl:3}],
   indications:[
-    {src:{drug:"Dextromethorphan", dx:"Cough (children ≥12 years and adolescents)", dose:"Oral: 20 mg every 4 hours as needed; do not exceed 6 doses in 24 hours"}, name:"Cough — 12 years and over only", type:"fixedAge", days:"as required", minMo:144,
+    {src:{topic:"Cough in Children and Adolescents", drug:"Dextromethorphan", dx:"Cough (children ≥12 years and adolescents)", dose:"Oral: 20 mg every 4 hours as needed; do not exceed 6 doses in 24 hours"}, name:"Cough — 12 years and over only", type:"fixedAge", days:"as required", minMo:144,
      bands:[{maxMo:999,mg:20,freq:6,label:"12 years and over"}],
      note:"⚠ 20 mg every 4 hours as required, no more than 6 doses in 24 hours. The source gives no dosing below 12 years, and FDA/AAP advise against over-the-counter cough and cold products under 4 years."}
   ]},
@@ -1270,7 +1270,7 @@ const FORMULARY = [
 { drug:"Guaifenesin + Dextromethorphan",
   forms:[{label:"Guaifenesin 100 mg + DM 10 mg per 5 mL syrup — Wasfaty"}],
   indications:[
-    {src:{drug:"Guaifenesin and dextromethorphan", dx:"Cough (children ≥12 years and adolescents)", dose:"Oral: dextromethorphan 10 to 20 mg with guaifenesin 200 to 400 mg every 4 hours as needed"}, name:"Cough — 12 years and over only", type:"fixedMl", days:"as required", minMo:144,
+    {src:{topic:"Cough in Children and Adolescents", drug:"Guaifenesin and dextromethorphan", dx:"Cough (children ≥12 years and adolescents)", dose:"Oral: dextromethorphan 10 to 20 mg with guaifenesin 200 to 400 mg every 4 hours as needed"}, name:"Cough — 12 years and over only", type:"fixedMl", days:"as required", minMo:144,
      bands:[{maxMo:999,ml:10,freq:6,label:"12 years and over"}],
      note:"⚠ 10 mL every 4 hours as required (delivers dextromethorphan 20 mg and guaifenesin 200 mg), no more than 6 doses in 24 hours. No dosing below 12 years in the source. Do not combine with the single-agent dextromethorphan syrup."}
   ]},
@@ -1278,11 +1278,11 @@ const FORMULARY = [
 { drug:"Vitamin D3 (Colecalciferol)",
   forms:[{label:"2800 IU / mL drops — Wasfaty"}],
   indications:[
-    {src:{drug:"Vitamin D3 (cholecalciferol)", dx:"Vitamin D deficiency, prevention (eg, rickets prevention)", dose:"Oral: breastfed infants, fully or partially, 400 units (10 mcg) daily beginning in the first few days of life · children and adolescents without adequate intake 600 units (15 mcg) daily"}, name:"Prevention", type:"iu", days:"ongoing", minMo:0,
+    {src:{topic:"Prevention of Vitamin D Deficiency (Rickets Prevention)", drug:"Vitamin D3 (cholecalciferol)", dx:"Vitamin D deficiency, prevention (eg, rickets prevention)", dose:"Oral: breastfed infants, fully or partially, 400 units (10 mcg) daily beginning in the first few days of life · children and adolescents without adequate intake 600 units (15 mcg) daily"}, name:"Prevention", type:"iu", days:"ongoing", minMo:0,
      bands:[{maxMo:11,iu:400,label:"Breastfed infants, under 1 year"},
             {maxMo:999,iu:600,label:"Children and adolescents without adequate intake"}],
      note:"Fixed prophylactic dose, not weight based. Start in the first days of life for fully or partially breastfed infants."},
-    {src:{drug:"Vitamin D3 (cholecalciferol)", dx:"Vitamin D deficiency (severe, symptomatic), treatment", dose:"Oral: infants 2,000 units (50 mcg) daily for 6 weeks, then maintenance 400 to 1,000 units (10 to 25 mcg) daily · children and adolescents 2,000 units (50 mcg) daily for 6 to 8 weeks, then maintenance 600 to 1,000 units (15 to 25 mcg) daily"}, name:"Deficiency — treatment", type:"iu", days:"6–8 weeks, then maintenance", minMo:0,
+    {src:{topic:"Treatment of Vitamin D Deficiency", drug:"Vitamin D3 (cholecalciferol)", dx:"Vitamin D deficiency (severe, symptomatic), treatment", dose:"Oral: infants 2,000 units (50 mcg) daily for 6 weeks, then maintenance 400 to 1,000 units (10 to 25 mcg) daily · children and adolescents 2,000 units (50 mcg) daily for 6 to 8 weeks, then maintenance 600 to 1,000 units (15 to 25 mcg) daily"}, name:"Deficiency — treatment", type:"iu", days:"6–8 weeks, then maintenance", minMo:0,
      bands:[{maxMo:11,iu:2000,label:"Infants — severe or symptomatic"},
             {maxMo:999,iu:2000,label:"Children and adolescents"}],
      note:"2000 IU daily for 6 weeks in infants or 6–8 weeks in children, then maintenance of 400–1000 IU daily in infants and 600–1000 IU daily in children."}
@@ -1553,14 +1553,39 @@ function refBlock(src){
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
     '<path d="M3 4.8A2 2 0 0 1 5 3h4.2A2.8 2.8 0 0 1 12 5.8V20a2.4 2.4 0 0 0-2.4-2.4H3z"/>'+
     '<path d="M21 4.8A2 2 0 0 0 19 3h-4.2A2.8 2.8 0 0 0 12 5.8V20a2.4 2.4 0 0 1 2.4-2.4H21z"/></svg></span>'+
-    'Reference<span class="rsum">'+src.drug+' \u2014 '+(src.ref||'UpToDate')+'</span>'+
+    'Reference<span class="rsum">'+src.drug+' \u2014 '+(src.ref||'UpToDate')+((src.ref==='Saudi MOH protocol')?'':'\u00ae')+'</span>'+
     '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'+
     '</summary><div class="ref-body">'+
-    '<p><b>'+src.drug+':</b> '+src.dose+'</p>'+
-    '<p class="dxline">Indication: '+src.dx+'</p>'+
-    (src.caveat?'<p class="cav">'+src.caveat+'</p>':'')+
-    '<p class="srcline"><i>Source: '+(src.ref||'UpToDate')+'.</i></p>'+
+    refBody(src)+
     '</div></details>';
+}
+
+/* Splits the quoted source text into the dosing sentence and the detail that
+   follows it (duration, maxima, age bands), so the reference reads the way the
+   source reads instead of as one dense paragraph. */
+function refSplit(t,drug){
+  let d=String(t||'').trim();
+  if(drug){ /* the quote sometimes repeats the drug name already shown in bold */
+    const esc=String(drug).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    d=d.replace(new RegExp('^'+esc+'[\\s:\\u2013\\u2014-]+','i'),'');
+  }
+  d=d.replace(/^Oral[,:]\s*/,'').trim();
+  const m=d.replace(/\.\s+(?=[A-Z0-9])/,'.\u0001').split('\u0001');
+  return [m[0]||'', m.length>1?m.slice(1).join(' '):''];
+}
+function refSrcLine(src){
+  const ref=src.ref||'UpToDate';
+  const reg=(ref==='Saudi MOH protocol')?'':'®';
+  return 'Source: '+ref+reg+(src.topic?' – '+src.topic:'')+'.';
+}
+function refBody(src){
+  const parts=refSplit(src.dose,src.drug);
+  let h='<p><b>'+src.drug+':</b> '+parts[0]+'</p>';
+  if(parts[1]) h+='<p>'+parts[1]+'</p>';
+  h+='<p class="dxline">Indication: '+src.dx+'</p>';
+  if(src.caveat) h+='<p class="cav">'+src.caveat+'</p>';
+  h+='<p class="srcline"><i>'+refSrcLine(src)+'</i></p>';
+  return h;
 }
 
 /* "5 (cystitis) · 7–10 (complicated)" → {n:"5", rest:"cystitis · 7–10 (complicated)"} */
