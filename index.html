@@ -352,15 +352,11 @@
     vertical-align:-5px;margin-right:7px;color:#C9942B}
   .give-row b .gi svg{width:17px;height:17px}
   .ref-row{margin-top:12px;border:1px solid #DCE5F2;border-radius:11px;background:#F4F7FC;overflow:hidden}
-  .ref-row summary{list-style:none;cursor:pointer;padding:13px 17px;display:flex;align-items:center;gap:9px;
-    font-weight:700;color:var(--navy-800);font-size:14.4px;user-select:none}
-  .ref-row summary::-webkit-details-marker{display:none}
+  .ref-row .ref-head{padding:13px 17px 9px;display:flex;align-items:center;gap:9px;
+    font-weight:700;color:var(--navy-800);font-size:14.4px}
   .ref-row .ri{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--navy-600);flex-shrink:0}
   .ref-row .ri svg{width:19px;height:19px}
-  .ref-row .rsum{margin-left:9px;font-weight:450;color:var(--ink-2);font-size:12.9px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-  .ref-row .chev{width:17px;height:17px;color:var(--navy-600);flex-shrink:0;transition:transform .18s ease}
-  .ref-row[open] .chev{transform:rotate(180deg)}
+  .ref-row .rsum{margin-left:9px;font-weight:450;color:var(--ink-2);font-size:12.9px;flex:1}
   .ref-row .ref-body{padding:0 17px 15px 48px;font-size:13.4px;color:var(--ink-1);line-height:1.62}
   .ref-row .ref-body p{margin-bottom:7px}
   .ref-row .ref-body p:last-child{margin-bottom:0}
@@ -509,7 +505,7 @@
           <button type="button" class="seg-btn active" id="segY" onclick="setAgeUnit('years')">Years</button>
           <button type="button" class="seg-btn" id="segM" onclick="setAgeUnit('months')">Months</button>
         </div>
-        <input type="text" id="ageVal" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="e.g. 4">
+        <input type="text" id="ageVal" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="e.g. 4">
       </div>
       <div class="field" id="prepField" style="display:none">
         <label for="prep">Preparation <span class="req">*</span></label>
@@ -588,7 +584,7 @@
           <button type="button" class="seg-btn active" id="aSegY" onclick="aSetUnit('years')">Years</button>
           <button type="button" class="seg-btn" id="aSegM" onclick="aSetUnit('months')">Months</button>
         </div>
-        <input type="text" id="aAge" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="e.g. 4">
+        <input type="text" id="aAge" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="e.g. 4">
       </div>
       <div class="field">
         <label>Weight (kg) <span class="req">*</span></label>
@@ -753,7 +749,7 @@
           <button type="button" class="seg-btn active" id="dSegY" onclick="dSetUnit('years')">Years</button>
           <button type="button" class="seg-btn" id="dSegM" onclick="dSetUnit('months')">Months</button>
         </div>
-        <input type="text" id="dAge" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="e.g. 2">
+        <input type="text" id="dAge" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="e.g. 2">
       </div>
       <div class="field">
         <label>Current weight (kg) <span class="req">*</span></label>
@@ -859,7 +855,7 @@
           <button type="button" class="seg-btn active" id="pSegY" onclick="eSetUnit('years','p')">Years</button>
           <button type="button" class="seg-btn" id="pSegM" onclick="eSetUnit('months','p')">Months</button>
         </div>
-        <input type="text" id="pAge" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="e.g. 6">
+        <input type="text" id="pAge" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="e.g. 6">
       </div>
       <div class="field">
         <label>Weight (kg) <span class="req">*</span></label>
@@ -918,7 +914,7 @@
           <button type="button" class="seg-btn active" id="oSegY" onclick="eSetUnit('years','o')">Years</button>
           <button type="button" class="seg-btn" id="oSegM" onclick="eSetUnit('months','o')">Months</button>
         </div>
-        <input type="text" id="oAge" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="e.g. 4">
+        <input type="text" id="oAge" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="e.g. 4">
       </div>
       <div class="field">
         <label>Weight (kg) <span class="req">*</span></label>
@@ -1064,7 +1060,7 @@ const FORMULARY = [
     {src:{topic:"Pediatric Community-Acquired Pneumonia", drug:"Amoxicillin", dx:"Pneumonia, community acquired — empiric therapy for presumed bacterial pneumonia (infants ≥3 months, children and adolescents)", dose:"Oral: 90 mg/kg/day in divided doses every 12 hours; maximum daily dose 4,000 mg/day"}, name:"Community-acquired pneumonia — empiric", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
      days:"5", minMo:3,
      note:"Empiric first line for uncomplicated CAP in a previously healthy, fully immunised child. Pathogen-directed and step-down regimens are not part of primary-care empiric therapy."},
-    {src:{topic:"Pediatric Acute Bacterial Rhinosinusitis", drug:"Amoxicillin", dx:"Rhinosinusitis, acute bacterial; uncomplicated — standard-dose regimen, for areas where &lt;10% of S. pneumoniae are penicillin-nonsusceptible", dose:"Oral: 45 mg/kg/day in divided doses every 12 hours; maximum dose 875 mg/dose"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis — standard dose", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
+    {src:{topic:"Pediatric Acute Bacterial Rhinosinusitis", drug:"Amoxicillin", dx:"Rhinosinusitis, acute bacterial; uncomplicated — standard-dose regimen, for areas where &lt;10% of S. pneumoniae are penicillin-nonsusceptible", dose:"Oral: 45 mg/kg/day in divided doses every 12 hours; maximum dose 875 mg/dose", caveat:"The 12-month minimum age is set by this tool, not by the source. Acute bacterial rhinosinusitis cannot be diagnosed reliably in infancy, where the 10-day symptom rule that defines it is hard to apply."}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis — standard dose", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
      days:"10–14", minMo:12,
      note:"Standard dose 45 mg/kg/day in two divided doses. Reserve antibiotics for symptoms persisting beyond 10 days, severe presentation, or worsening after initial improvement."}
   ]},
@@ -1087,7 +1083,7 @@ const FORMULARY = [
     {src:{topic:"Pediatric Bite Wound Infections", drug:"Amoxicillin and clavulanate", dx:"Bite wound infection, prophylaxis or treatment — animal or human bite (infants, children and adolescents)", dose:"Oral: 40 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours. Maximum dose: every-12-hour dosing 875 mg amoxicillin/dose. For prophylaxis, duration is 3 to 5 days; for treatment of established infection, typically 5 to 14 days"}, name:"Animal or human bite", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
      days:"3–5 prophylaxis · 5–14 treatment", minMo:3,
      note:"Covers Pasteurella and oral anaerobes. Assess tetanus and rabies risk separately."},
-    {src:{topic:"Pediatric Impetigo", drug:"Amoxicillin and clavulanate", dx:"Impetigo (infants, children and adolescents)", dose:"Oral: 25 to 45 mg amoxicillin/kg/day in divided doses every 8 to 12 hours for 7 days. Maximum dose: every-12-hour dosing 875 mg amoxicillin/dose"}, name:"Impetigo", type:"mgkgday", perKgDay:40, freq:2, maxDose:875, maxDay:1750,
+    {lead:["danger","Topical treatment is the first line \u2014 not this","Impetigo that is limited to a few lesions is treated topically, and an oral antibiotic adds nothing to it. Clean off the crusts with soap and water, then apply a topical antibacterial \u2014 mupirocin or fusidic acid \u2014 three times a day for five days, and keep the child off nursery or school until the lesions have crusted over or 48 hours of treatment have passed.<br><br><b>Give the oral course below only where one of these applies:</b><ul style=\"margin:6px 0 0 16px;padding:0\"><li style=\"margin-bottom:4px\">The lesions are numerous or spreading widely</li><li style=\"margin-bottom:4px\">There is bullous impetigo, or fever and systemic upset</li><li style=\"margin-bottom:4px\">There are several affected people in one household or classroom</li><li style=\"margin-bottom:4px\">Topical treatment has been used properly and the lesions have not improved</li></ul><br>Neither mupirocin nor fusidic acid is on the Wasfaty list loaded into this tool, so the topical agent has to be sourced separately. That is a stock gap, not a reason to start with the oral drug."], src:{topic:"Pediatric Impetigo", drug:"Amoxicillin and clavulanate", dx:"Impetigo (infants, children and adolescents)", dose:"Oral: 25 to 45 mg amoxicillin/kg/day in divided doses every 8 to 12 hours for 7 days. Maximum dose: every-12-hour dosing 875 mg amoxicillin/dose"}, name:"Impetigo", type:"mgkgday", perKgDay:40, freq:2, maxDose:875, maxDay:1750,
      days:"7", minMo:3,
      note:"Amoxicillin component. Topical therapy is preferred for limited lesions."}
   ]},
@@ -1095,7 +1091,7 @@ const FORMULARY = [
 { drug:"Azithromycin", abx:true,
   forms:[{label:"200 mg / 5 mL powder for suspension — Wasfaty",mgPer5:200}],
   indications:[
-    {src:{topic:"Pediatric Community-Acquired Pneumonia — Atypical Pathogens", drug:"Azithromycin (systemic)", dx:"Pneumonia, community acquired — presumed atypical pneumonia or proven C. pneumoniae or M. pneumoniae infection; three-day regimen (infants, children and adolescents)", dose:"Oral: 10 mg/kg/dose once daily for 3 days; maximum dose 500 mg/dose. Longer durations have also been reported, eg 5 to 7 days, typically in more severe or refractory cases"}, name:"Atypical pneumonia — 3-day course", type:"mgkgday", perKgDay:10, freq:1, maxDose:500, maxDay:500,
+    {src:{topic:"Pediatric Community-Acquired Pneumonia — Atypical Pathogens", drug:"Azithromycin (systemic)", dx:"Pneumonia, community acquired — presumed atypical pneumonia or proven C. pneumoniae or M. pneumoniae infection; three-day regimen (infants, children and adolescents)", dose:"Oral: 10 mg/kg/dose once daily for 3 days; maximum dose 500 mg/dose. Longer durations have also been reported, eg 5 to 7 days, typically in more severe or refractory cases", caveat:"The 6-month minimum age is set by this tool, not by the source, which states infants, children and adolescents without a floor."}, name:"Atypical pneumonia — 3-day course", type:"mgkgday", perKgDay:10, freq:1, maxDose:500, maxDay:500,
      days:"3", minMo:6,
      note:"10 mg/kg once daily for 3 days — one fixed number each day. The 5-day alternative uses 10 mg/kg on day 1 then 5 mg/kg on days 2–5, which is two different doses and a common dispensing error."}
   ]},
@@ -1103,7 +1099,7 @@ const FORMULARY = [
 { drug:"Cefalexin", abx:true,
   forms:[{label:"25 mg / mL powder for suspension — Wasfaty",mgPerMl:25}],
   indications:[
-    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Afebrile lower urinary tract infection", dose:"Oral: 25 to 50 mg/kg/day, divided every 6 to 8 hours. Typical duration 5 to 10 days in preadolescent children"}, name:"Urinary tract infection \u2014 cystitis", type:"mgkgday", perKgDay:50, freq:3, maxDose:500, maxDay:2000,
+    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Afebrile lower urinary tract infection", dose:"Oral: 25 to 50 mg/kg/day, divided every 6 to 8 hours. Typical duration 5 to 10 days in preadolescent children"}, name:"Urinary tract infection \u2014 cystitis", type:"mgkgday", perKgDay:50, freq:3, maxDose:500, maxDay:1500,
      days:"5\u201310", minMo:1,
      note:"50 mg/kg/day in three divided doses, every 8 hours. Take on an empty stomach where tolerated. Send a urine culture before starting and review the choice against the sensitivities."},
     {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Febrile urinary tract infection or suspected pyelonephritis", dose:"Oral: 50 to 100 mg/kg/day, divided into 4 doses. Typical duration 7 to 10 days"}, name:"Pyelonephritis", type:"mgkgday", perKgDay:75, freq:4, maxDose:1000, maxDay:4000,
@@ -1132,7 +1128,7 @@ const FORMULARY = [
 { drug:"Co-Trimoxazole (Sulfamethoxazole–Trimethoprim)", abx:true,
   forms:[{label:"240 mg / 5 mL (200/40)",mgPer5:40}],
   indications:[
-    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Trimethoprim-sulfamethoxazole (co-trimoxazole)", dx:"Urinary tract infection (UTI), treatment — infants ≥2 months, children and adolescents", dose:"Oral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose. For uncomplicated cystitis 3 to 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, name:"Urinary tract infection", type:"mgkgday", perKgDay:8, freq:2, maxDose:160, maxDay:320, days:"3–7", minMo:2,
+    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Trimethoprim-sulfamethoxazole (co-trimoxazole)", dx:"Urinary tract infection (UTI), treatment — infants ≥2 months, children and adolescents", dose:"Oral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose. For uncomplicated cystitis 3 to 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, name:"Urinary tract infection", type:"mgkgday", perKgDay:8, freq:2, maxDose:160, maxDay:320, days:"3–5 (cystitis) · 7–10 (complicated)", minMo:2,
      note:"Dose shown is the TRIMETHOPRIM component. Avoid under 6 weeks of age and in G6PD deficiency."}
   ]},
 
@@ -1151,15 +1147,15 @@ const FORMULARY = [
          {label:"100 mg rectal suppository",supp:100},
          {label:"125 mg rectal suppository",supp:125}],
   indications:[
-    {src:{topic:"Fever and Pain in Children — Antipyresis and Analgesia", ref:"Amboss", drug:"Acetaminophen (paracetamol)", dx:"Fever and pain \u2014 antipyresis and analgesia", dose:"Oral: infants 29 days up to 2 years \u2014 15 mg/kg every 6 hours; maximum daily dosage 60 mg/kg per 24-hour period. Children 2 to 12 years \u2014 15 mg/kg every 6 hours or 12.5 mg/kg every 4 hours; maximum single dose 15 mg/kg, minimum dosing interval 4 hours", caveat:"Maximum 60 mg/kg/day at every age, as specified for this tool; Amboss permits up to 75 mg/kg/day from 2 years. The maximum counts ALL routes and ALL paracetamol-containing preparations, including fixed combinations"}, name:"Fever / mild to moderate pain", type:"mgkgday", perKgDay:60, freq:4,
+    {src:{topic:"Fever and Pain in Children — Antipyresis and Analgesia", ref:"Amboss", drug:"Acetaminophen (paracetamol)", dx:"Fever and pain \u2014 antipyresis and analgesia", dose:"Oral: infants 29 days up to 2 years \u2014 15 mg/kg every 6 hours; maximum daily dosage 60 mg/kg per 24-hour period. Children 2 to 12 years \u2014 15 mg/kg every 6 hours or 12.5 mg/kg every 4 hours; maximum single dose 15 mg/kg, minimum dosing interval 4 hours", caveat:"Maximum 60 mg/kg/day at every age, as specified for this tool; Amboss permits up to 75 mg/kg/day from 2 years. The 2-month minimum age is also set by this tool; the source begins at 29 days. The maximum counts ALL routes and ALL paracetamol-containing preparations, including fixed combinations"}, name:"Fever / mild to moderate pain", type:"mgkgday", perKgDay:60, freq:4,
      maxDose:1000, maxDay:4000, maxDayPerKg:60, days:"as required", minMo:2,
      note:"15 mg/kg per dose every 4–6 hours; 10 mg/kg per dose is adequate for mild pain or low-grade fever. Never more than 4 doses in 24 hours and never above 60 mg/kg/day. Check every combination cold preparation the family is already giving — paracetamol is hidden in most of them, and that is the usual route to an overdose."}
   ]},
 
-{ drug:"Ibuprofen",
+{ drug:"Ibuprofen", nsaid:true,
   forms:[{label:"100 mg / 5 mL suspension",mgPer5:100}],
   indications:[
-    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss states this band from 6 months and permits up to 40 mg/kg/day."}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], name:"Fever / pain", type:"mgkgday", perKgDay:30, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:30, days:"as required", minMo:6,
+    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss states this band from 6 months and permits up to 40 mg/kg/day. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same 10 mg/kg per dose every 8 hours, which is standard paediatric practice but is not carried by the sentence quoted here."}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], name:"Fever / pain", type:"mgkgday", perKgDay:30, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:30, days:"as required", minMo:6,
      note:"Minimum age 6 months. Give with food. Avoid in dehydration, varicella, renal impairment, or active wheeze."}
   ]},
 
@@ -1178,7 +1174,7 @@ const FORMULARY = [
 { drug:"Domperidone",
   forms:[{label:"1 mg / mL suspension — Wasfaty",mgPerMl:1}],
   indications:[
-    {name:"Nausea and vomiting", type:"mgkgday", perKgDay:0.9, freq:3, maxDose:10, maxDay:30,
+    { hardBlock:{minMo:144,minKg:35}, name:"Nausea and vomiting", type:"mgkgday", perKgDay:0.9, freq:3, maxDose:10, maxDay:30,
      days:"maximum 7", minMo:144,
      note:"NOT FOR CHILDREN UNDER 12 YEARS — use ondansetron instead. Ondansetron is the preferred antiemetic in children, is stocked on Wasfaty as 4 mg/5 mL, and is dosed in this tool under its own entry. Domperidone is kept here only for adolescents 12 years and over. 0.3 mg/kg per dose three times daily before meals — the lowest point of the 0.3–0.6 mg/kg range, chosen because of the QT-prolongation risk. The 10 mg per-dose ceiling means a patient over roughly 33 kg receives the adult 10 mg three times daily. NASPGHAN and ESPGHAN do not recommend its routine use in children because of adverse events and uncertain efficacy."}
   ]},
@@ -1213,10 +1209,10 @@ const FORMULARY = [
 { drug:"Iron (as ferric hydroxide polymaltose)",
   forms:[{label:"10 mg elemental iron / mL syrup — Wasfaty",mgPerMl:10}],
   indications:[
-    {src:{topic:"Iron Prophylaxis in Term Breastfed Infants", ref:"Amboss", drug:"Iron \u2014 oral", dx:"Term breastfed infant prophylaxis", dose:"1 mg/kg/day of ELEMENTAL iron. Begin at approximately 4 months and continue until adequate iron-rich complementary foods are consumed", caveat:"Calculate doses using elemental iron, not the total iron salt dose. Elemental content varies by preparation \u2014 about 20% for ferrous sulfate, 33% for ferrous fumarate, 12% for ferrous gluconate"}, name:"Iron deficiency \u2014 prevention", type:"mgkgday", perKgDay:1, freq:1, maxDose:15, maxDay:15,
+    {src:{topic:"Iron Prophylaxis in Term Breastfed Infants", ref:"Amboss", drug:"Iron \u2014 oral", dx:"Term breastfed infant prophylaxis", dose:"1 mg/kg/day of ELEMENTAL iron. Begin at approximately 4 months and continue until adequate iron-rich complementary foods are consumed", caveat:"The 15 mg daily ceiling is set by this tool, not by the source, which states no maximum for prophylaxis. Calculate doses using elemental iron, not the total iron salt dose. Elemental content varies by preparation \u2014 about 20% for ferrous sulfate, 33% for ferrous fumarate, 12% for ferrous gluconate"}, name:"Iron deficiency \u2014 prevention", type:"mgkgday", perKgDay:1, freq:1, maxDose:15, maxDay:15,
      days:"ongoing", minMo:4,
      note:"1 mg elemental iron/kg/day for breastfed infants from 4 months (AAP). All doses are expressed as ELEMENTAL iron."},
-    {src:{topic:"Iron Deficiency Anaemia in Children", ref:"Amboss", drug:"Iron \u2014 oral", dx:"Treatment of iron deficiency anaemia", dose:"3 to 6 mg/kg/day of ELEMENTAL iron orally. Give between meals, ideally 1 hour before or 2 hours after food; if gastrointestinal intolerance occurs, use a lower initial dose, increase gradually, or give with or after meals. A haemoglobin increase of at least 1 g/dL after 1 month supports an appropriate response; lack of response should prompt assessment of adherence, ongoing blood loss, additional disease, or an incorrect diagnosis. Continue treatment for approximately 3 to 6 months after correction to replenish iron stores", caveat:"Amboss gives the daily dose usually divided into 2 to 3 doses; this tool divides it into 2."}, name:"Iron deficiency anaemia — treatment", type:"mgkgday", perKgDay:3, freq:2,
+    {src:{topic:"Iron Deficiency Anaemia in Children", ref:"Amboss", drug:"Iron \u2014 oral", dx:"Treatment of iron deficiency anaemia", dose:"3 to 6 mg/kg/day of ELEMENTAL iron orally. Give between meals, ideally 1 hour before or 2 hours after food; if gastrointestinal intolerance occurs, use a lower initial dose, increase gradually, or give with or after meals. A haemoglobin increase of at least 1 g/dL after 1 month supports an appropriate response; lack of response should prompt assessment of adherence, ongoing blood loss, additional disease, or an incorrect diagnosis. Continue treatment for approximately 3 to 6 months after correction to replenish iron stores", caveat:"Amboss gives the daily dose usually divided into 2 to 3 doses; this tool divides it into 2. Note that more frequent dosing raises hepcidin and lowers the fraction of each dose absorbed: once-daily, or alternate-day, dosing of the same milligrams per kilogram is now widely preferred for that reason. Splitting into two remains acceptable and is what this tool follows, but a child who cannot tolerate twice-daily iron loses little by taking it once a day."}, name:"Iron deficiency anaemia — treatment", type:"mgkgday", perKgDay:3, freq:2,
      maxDose:100, maxDay:200, days:"3 months", minMo:6,
      note:"3 mg/kg/day of ELEMENTAL iron in two divided doses — the starting point of the 3–6 mg/kg/day treatment range. Go to 6 mg/kg/day in severe anaemia. Ceiling 200 mg elemental iron a day in adolescents. Give with vitamin C, away from milk, tea and calcium. Stools turn black — this is harmless. Recheck the haemoglobin at 4 weeks and expect a rise of at least 1 g/dL; if it has not risen, the cause is poor adherence, poor absorption, ongoing blood loss, or a different diagnosis. Continue for 2–3 months AFTER the haemoglobin normalises to refill stores. The Wasfaty product is ferric hydroxide polymaltose, not a ferrous salt: trials show a slower, weaker haemoglobin response than ferrous sulfate or fumarate in treating anaemia, so if there is no response at 4 weeks on a correct dose, consider switching to a ferrous salt before concluding the treatment has failed."}
   ]},
@@ -1344,14 +1340,37 @@ function setAgeUnit(u){
   el.focus();
 }
 /* digits only — typed input works normally, no spinner arrows */
+/* Age fields accept one decimal point. Stripping it silently turned
+   "1.5 years" into "15 years"; digits must never be allowed to concatenate. */
+function sanitizeAge(el,max){
+  let v=el.value.replace(/[^\d.]/g,'');
+  const i=v.indexOf('.');
+  if(i>=0) v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'');   // keep only the first point
+  if(v!=='' && v!=='.'){
+    const f=parseFloat(v);
+    if(!isNaN(f) && f>max) v=String(max);
+  }
+  if(el.value!==v) el.value=v;
+}
 $('ageVal').addEventListener('input',function(){
   const max = ageUnit==='years' ? 18 : 216;
-  let v=this.value.replace(/[^\d]/g,'');
-  if(v!=='') v=String(Math.min(parseInt(v,10),max));
-  if(this.value!==v) this.value=v;
+  sanitizeAge(this,max);
 });
 
 /* ═══════════════════ CALCULATE ═══════════════════ */
+
+/* Moves the calculator to another drug, used by the domperidone refusal. */
+function jumpToDrug(rx){
+  const i=FORMULARY.findIndex(m=>rx.test(m.drug));
+  if(i<0) return;
+  $('med').value=String(i);
+  $('med').dispatchEvent(new Event('change'));
+  $('dx').value='0';
+  $('dx').dispatchEvent(new Event('change'));
+  $('gateRedirect').style.display='none';
+  $('med').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
 function calculate(){
   const mi=$('med').value, ii=$('dx').value;
   if(mi===''){alert('Please select a medication.');return}
@@ -1387,6 +1406,37 @@ function calculate(){
     $('gateRedirect').scrollIntoView({behavior:'smooth',block:'nearest'});
     return;
   }
+  /* A hard block refuses the dose outright. Unlike an alert, nothing is
+     calculated and no number reaches the screen. */
+  if(ind.hardBlock){
+    const hb=ind.hardBlock, why=[];
+    if(hb.minMo && ageMo<hb.minMo) why.push('aged '+fmtAge(ageMo)+', under the '+(hb.minMo/12)+'-year limit');
+    if(hb.minKg && !(wt>=hb.minKg)) why.push('weighs '+wt+' kg, under the '+hb.minKg+' kg limit');
+    if(why.length){
+      $('result').style.display='none';
+      $('gateRedirect').innerHTML =
+        '<div class="chk" style="border-left-color:#B3453B;background:#FDF4F3">'+
+        '<h4 style="color:#8E2F26">Not dispensed \u2014 this child '+why.join(', and ')+'</h4>'+
+        '<div style="font-size:13.3px;color:var(--ink-2);line-height:1.65;margin-bottom:11px">'+
+        '<b>'+med.drug+' is restricted to patients 12 years and over weighing 35 kg or more.</b> '+
+        'The European Medicines Agency reviewed it in 2014 and set that limit because below it no benefit has been '+
+        'established, while the risk of QT prolongation and serious ventricular arrhythmia is real \u2014 so the '+
+        'balance of benefit and harm is against using it. The same review cut the maximum to 10 mg three times daily '+
+        'for no more than 7 days, and ruled it out altogether in cardiac conduction disease, in severe liver '+
+        'impairment, and alongside any other QT-prolonging drug.'+
+        '<br><br><b>Ondansetron is the better choice and it is stocked.</b> It is the preferred antiemetic in '+
+        'children, is supported by trial evidence in gastroenteritis, and carries its own entry in this calculator '+
+        'from 6 months and 8 kg upward.</div>'+
+        '<button class="fig-btn" onclick="jumpToDrug(/Ondansetron/i)">'+
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+
+        '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'+
+        'Open ondansetron instead</button></div>';
+      $('gateRedirect').style.display='block';
+      $('gateRedirect').scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+  }
+
   $('gateRedirect').style.display='none';
   const alerts=[], steps=[];
 
@@ -1402,6 +1452,14 @@ function calculate(){
   const ratio=wt/exp;
   if(ratio>1.9||ratio<0.5)
     alerts.push(['danger','Check the weight','A weight of '+wt+' kg is well outside the expected range for '+fmtAge(ageMo)+' (approximately '+exp.toFixed(1)+' kg). Confirm the weight before dispensing.']);
+  if(ind.lead) alerts.push([ind.lead[0],ind.lead[1],ind.lead[2]]);
+  if(med.nsaid && DEHYD.cls>=1) alerts.push(['danger','This child was just classified as dehydrated',
+    'The dehydration module graded this child as <b>'+(DEHYD.cls===2?'severe dehydration (WHO Plan C)':'some dehydration (WHO Plan B)')+'</b> in this session. '+
+    'A non-steroidal anti-inflammatory reduces renal perfusion exactly when renal perfusion is already low, and NSAID use during '+
+    'gastroenteritis or any dehydrating illness is a recognised trigger of acute kidney injury in children. '+
+    'Use paracetamol instead until the child is rehydrated and passing urine normally.']);
+  const belowKg = !!(ind.minKg && wt < ind.minKg);
+  doseSuppressed = belowKg;
   if(ind.minKg && wt < ind.minKg) alerts.push(['danger','Below the weight range of this dosing',
     'The source gives no dose below '+ind.minKg+' kg, and this child weighs '+wt+' kg. The band shown is the lowest one published — it is not a dose for this weight. Check another source, or weigh the dose against the child individually.']);
   if(med.abx) alerts.push(['warn','Ask about drug allergy before you prescribe',
@@ -1473,7 +1531,7 @@ function calculate(){
     perDose=b.mg; freq=b.freq||ind.freq||1; bandLabel=b.label;
     daily=r2(perDose*freq);
     steps.push('Age '+fmtAge(ageMo)+' → band "'+b.label+'" = '+perDose+' mg × '+freq+'/day');
-    alerts.push(['info','Fixed dose by age','This medicine is dosed by age band, not by weight. The weight entered was used only for the safety checks.']);
+    alerts.push(['info','Dosed by age band \u2014 check the age','This medicine is dosed by age band, not by weight; the weight entered was used only for the safety checks.<br><br>'+'<b>The age you entered chose this dose.</b> You entered <b>'+fmtAge(ageMo)+'</b>, which selects the band \u201c'+b.label+'\u201d. If that is not this child\u2019s age, the dose above is the wrong one \u2014 correct the age and calculate again.']);
     volRows=buildVols(med.forms,perDose);
   }
 
@@ -1523,7 +1581,7 @@ function calculate(){
     freq=b.freq||ind.freq||1;
     perDose=b.iu; unit='units'; bandLabel=b.label; daily=b.iu*freq;
     steps.push('Age '+fmtAge(ageMo)+' → band "'+b.label+'" = '+fmtNum(b.iu)+' units × '+freq+'/day');
-    alerts.push(['info','Fixed dose by age','Dosed by age band in units, not by weight.']);
+    alerts.push(['info','Dosed by age band \u2014 check the age','Dosed by age band in units, not by weight.<br><br>'+'<b>The age you entered chose this dose.</b> You entered <b>'+fmtAge(ageMo)+'</b>, which selects the band \u201c'+b.label+'\u201d. If that is not this child\u2019s age, the dose above is the wrong one \u2014 correct the age and calculate again.']);
     perDose=fmtNum(b.iu); daily=fmtNum(b.iu*freq);
   }
 
@@ -1549,15 +1607,14 @@ function fmtNum(n){ return typeof n==='number' ? n.toLocaleString('en-US') : n; 
 
 /* the reference, as a panel that opens */
 function refBlock(src){
-  return '<details class="ref-row"><summary><span class="ri">'+
+  return '<div class="ref-row"><div class="ref-head"><span class="ri">'+
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
     '<path d="M3 4.8A2 2 0 0 1 5 3h4.2A2.8 2.8 0 0 1 12 5.8V20a2.4 2.4 0 0 0-2.4-2.4H3z"/>'+
     '<path d="M21 4.8A2 2 0 0 0 19 3h-4.2A2.8 2.8 0 0 0 12 5.8V20a2.4 2.4 0 0 1 2.4-2.4H21z"/></svg></span>'+
     'Reference<span class="rsum">'+src.drug+' \u2014 '+(src.ref||'UpToDate')+((src.ref==='Saudi MOH protocol')?'':'\u00ae')+'</span>'+
-    '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'+
-    '</summary><div class="ref-body">'+
+    '</div><div class="ref-body">'+
     refBody(src)+
-    '</div></details>';
+    '</div></div>';
 }
 
 /* Splits the quoted source text into the dosing sentence and the detail that
@@ -1639,14 +1696,25 @@ function fmtAge(mo){
   return y+' year'+(y>1?'s':'')+(m?' '+m+' month'+(m>1?'s':''):'');
 }
 
+/* Set by calculate() when the child falls outside the published range: the
+   warning stays, the number does not, so there is nothing to copy by mistake. */
+let doseSuppressed=false;
+
 function render(med,ind,perDose,unit,freq,daily,mgkgday,band,vols,alerts,steps,wt,ageMo){
   const isText = (ind.type==='label');     // topical: an instruction, not a number
   $('rDrug').textContent=med.drug;
   $('rInd').textContent=ind.name+(band?'  ·  '+band:'');
-  $('rDose').innerHTML = isText ? perDose : perDose+' <small>'+unit+'</small>';
-  $('rDose').style.fontSize = isText ? '19px' : '';
-  $('rDose').style.lineHeight = isText ? '1.45' : '';
-  $('rDose').classList.toggle('word', isText);
+  if(doseSuppressed){
+    $('rDose').innerHTML = 'No dose';
+    $('rDose').style.fontSize = '19px';
+    $('rDose').style.lineHeight = '1.45';
+    $('rDose').classList.add('word');
+  } else {
+    $('rDose').innerHTML = isText ? perDose : perDose+' <small>'+unit+'</small>';
+    $('rDose').style.fontSize = isText ? '19px' : '';
+    $('rDose').style.lineHeight = isText ? '1.45' : '';
+    $('rDose').classList.toggle('word', isText);
+  }
   const SCH={1:['Once daily','(OD)'],2:['Twice daily','(BD)'],3:['Three times daily','(TDS)'],
              4:['Four times daily','(QDS)'],6:['Every 4 hours','(6 doses/day)']};
   const sc = isText ? ['Topical',''] : (SCH[freq]||[freq+' times daily','']);
@@ -2169,7 +2237,7 @@ function plan(step,P){
     }
     if(step>=2) H+=rx('Montelukast — alternative or add-on','montelukast 4 mg',
       '4 mg once daily in the evening',
-      'Less effective than ICS. Counsel the carer about the reported neuropsychiatric effects. ⚠ Wasfaty stocks the 5 mg chewable; the 4 mg paediatric granule strength for this age group was not found on the formulary.');
+      'Less effective than ICS. ⚠ Wasfaty stocks the 5 mg chewable; the 4 mg paediatric granule strength for this age group was not found on the formulary.<br><br><b style="color:#8E2F26">\u26a0 Boxed warning \u2014 neuropsychiatric effects.</b> The FDA placed a boxed warning on montelukast in 2020 after reports of agitation, aggression, depression, sleep disturbance, nightmares and suicidal thinking, including in children with no psychiatric history. Tell the family in plain words what to watch for, ask about mood, sleep and behaviour at every review, and stop the drug if any of it appears. Weigh this against the benefit before starting it, and do not continue it out of habit in a child who is not clearly better on it.');
   } else {
     if(step<=1){
       H+=rx('No daily controller','','As-needed reliever only',
@@ -2193,7 +2261,7 @@ function plan(step,P){
     }
     if(step>=3) H+=rx('Montelukast — add-on option','montelukast 5 mg Chewable tablet',
       '5 mg once daily in the evening',
-      'An add-on where ICS-LABA is not tolerated or not enough. Less effective than ICS-LABA for preventing flare-ups. Counsel about the reported neuropsychiatric effects.');
+      'An add-on where ICS-LABA is not tolerated or not enough. Less effective than ICS-LABA for preventing flare-ups.<br><br><b style="color:#8E2F26">\u26a0 Boxed warning \u2014 neuropsychiatric effects.</b> The FDA placed a boxed warning on montelukast in 2020 after reports of agitation, aggression, depression, sleep disturbance, nightmares and suicidal thinking, including in children with no psychiatric history. Tell the family in plain words what to watch for, ask about mood, sleep and behaviour at every review, and stop the drug if any of it appears. Weigh this against the benefit before starting it, and do not continue it out of habit in a child who is not clearly better on it.');
   }
   H+=reliever+'</div>';
 
@@ -2265,6 +2333,10 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeFig(); });
    Only 0.9% sodium chloride is stocked locally — it carries no glucose,
    which is handled explicitly below.
    ══════════════════════════════════════════════════════════════════════ */
+/* Shared between the dehydration module and the calculator, so that a child
+   classified as dehydrated cannot then be given an NSAID without a warning. */
+const DEHYD={cls:null,wt:null};
+
 let dUnit='years';
 
 function dSetUnit(u){
@@ -2291,6 +2363,13 @@ function maintenance(wt){
   return {day:Math.round(d), hr:Math.round(d/24*10)/10};
 }
 function fmtVol(v){ return Math.round(v); }
+
+/* Shown on any plan above Plan A, and mirrored by the calculator. */
+const NSAIDWARN='<div class="alert a-warn"><span class="ic">\u26a0</span><span>'+
+  '<b>Do not give ibuprofen or any other NSAID while this child is dehydrated</b>'+
+  'Renal perfusion is already reduced, and an NSAID reduces it further \u2014 this combination is a recognised cause of '+
+  'acute kidney injury in children with gastroenteritis. Use paracetamol for fever or pain, and hold the NSAID until the '+
+  'child is rehydrated and passing urine normally.</span></div>';
 
 function dRun(){
   const mo=dMonths(), wt=parseFloat($('dWt').value);
@@ -2343,6 +2422,7 @@ function dRun(){
 
   const ivReasons=['dVomit','dFail','dIleus','dCons'].filter(k=>YN[k]===true);
   const route = cls===2 ? 'iv' : (ivReasons.length ? 'iv' : 'oral');
+  DEHYD.cls=cls; DEHYD.wt=wt;
 
   let H='';
   const cssCls = cls===2?'v-sev':(cls===1?'v-mod':'v-mild');
@@ -2373,6 +2453,7 @@ function dRun(){
     H+='<div class="alert a-danger"><span class="ic">⛔</span><span><b>Start IV now and arrange transfer</b>'+
        'Severe dehydration needs intravenous rehydration started immediately. Begin Plan C here and transfer to a facility '+
        'that can continue it with electrolyte monitoring.</span></div>';
+    H+=NSAIDWARN;
 
     H+='<div class="rx"><div class="rx-h">WHO Plan C — 100 mL/kg of 0.9% sodium chloride · '+(infant?'under 12 months':'12 months and over')+'</div>';
     H+=rx('Step 1 — first 30 mL/kg','0.9% sodium chloride (Ringer’s lactate is WHO first choice where available)',
@@ -2411,6 +2492,7 @@ function dRun(){
   else if(cls===1){
     const vol=Math.round(wt*75), perHr=Math.round(vol/4);
     if(route==='oral'){
+      H+=NSAIDWARN;
       H+='<div class="rx"><div class="rx-h">WHO Plan B — oral rehydration over 4 hours</div>';
       H+=rx('ORS','ORS — standard low-osmolarity sachet',
         '<b>'+vol+' mL</b> over 4 hours &nbsp;≈&nbsp; '+perHr+' mL/hour',
@@ -2478,7 +2560,11 @@ function ivPlan(wt,deficitMl,pct,M,mo,measured){
     'Calculated as percentage × weight × 10.');
   H+=rx('Maintenance','0.9% sodium chloride',
     '<b>'+M.day+' mL/day</b> &nbsp;·&nbsp; '+M.hr+' mL/hour',
-    'Holliday-Segar: 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10, then 20 mL/kg for each kilogram above 20.');
+    'Holliday-Segar: 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10, then 20 mL/kg for each kilogram above 20.'+
+    (M.day>2400?' <b style="color:#8E2F26">\u26a0 '+M.day+' mL/day is above the 2,400 mL/day that most paediatric protocols treat as '+
+     'the practical ceiling for maintenance.</b> Holliday-Segar itself sets no maximum, but in an adolescent of this size the '+
+     'formula overestimates need. Cap it and reassess against urine output, electrolytes and ongoing losses rather than '+
+     'running the calculated figure.':''));
   H+=rx('Combined infusion rate','0.9% sodium chloride',
     '<b>'+rate+' mL/hour</b> for 24 hours &nbsp;·&nbsp; total '+total+' mL',
     'Deficit and maintenance spread evenly across 24 hours. Subtract any resuscitation bolus already given from the deficit before setting the rate. Reassess at least every 4 hours and recalculate as the child improves and starts drinking.');
@@ -2513,9 +2599,7 @@ function dShow(H){
 
 $('dAge').addEventListener('input',function(){
   const max=(dUnit==='years'?18:216);
-  let v=this.value.replace(/[^\d]/g,'');
-  if(v!=='') v=String(Math.min(parseInt(v,10),max));
-  if(this.value!==v) this.value=v;
+  sanitizeAge(this,max);
 });
 buildYN();
 
@@ -2678,10 +2762,10 @@ function pharRx(P){
   let H='<div class="rx"><div class="rx-h">Antibiotic — group A streptococcal pharyngitis</div>';
   if(a==='none'){
     const d=dose(P.wt,50,1,1000);
-    H+=rx('Amoxicillin','amoxicillin 125 mg/5 mL or 250 mg/5 mL suspension',
+    H+=rx('Amoxicillin','amoxicillin 250 mg / 5 mL suspension',
       '<b>'+d.per+' mg once daily</b> for 10 days'+(d.capped?' (capped at the 1 g adult maximum)':''),
       '50 mg/kg once daily. A single daily dose works as well as divided dosing here and is far easier to complete. '+
-      'Volume: '+mlOf(d.per,125)+' mL of the 125 mg/5 mL, or '+mlOf(d.per,250)+' mL of the 250 mg/5 mL.', ESRC.amox_gas);
+      'Volume: '+mlOf(d.per,250)+' mL of the 250 mg/5 mL suspension per dose.', ESRC.amox_gas);
   }else if(a==='mild'){
     const d=dose(P.wt,30,2,1000);
     H+=rx('Cefuroxime axetil','cefuroxime axetil 125 mg/5 mL suspension',
@@ -2836,14 +2920,14 @@ function aomRx(P,allergy,yrs){
   if(allergy==='none'){
     if(needClav){
       const d=dose(P.wt,90,2,4000);
-      H+=rx('Co-amoxiclav — high dose','co-amoxiclav suspension',
-        '<b>'+d.per+' mg twice daily</b> (amoxicillin component) for '+days+(d.capped?' (capped at 4,000 mg/day)':''),
+      H+=rx('Co-amoxiclav — high dose','co-amoxiclav 25 mg amoxicillin / mL suspension — Wasfaty',
+        '<b>'+d.per+' mg twice daily</b> (amoxicillin component) &nbsp;=&nbsp; <b>'+mlOf(d.per,125)+' mL</b> per dose, for '+days+(d.capped?' (capped at 4,000 mg/day)':''),
         'Indicated because of '+clavWhy.join(' and ')+' — the clavulanate covers beta-lactamase-producing H. influenzae and M. catarrhalis. '+daysWhy+
         ' Give with food; diarrhoea is the usual dose-limiting effect.', ESRC.clav_aom);
     }else{
       const d=dose(P.wt,90,2,4000);
       H+=rx('Amoxicillin — high dose','amoxicillin 250 mg/5 mL suspension',
-        '<b>'+d.per+' mg twice daily</b> for '+days+(d.capped?' (capped at the 3 g/day adult maximum)':''),
+        '<b>'+d.per+' mg twice daily</b> for '+days+(d.capped?' (capped at 4,000 mg/day)':''),
         '90 mg/kg/day in two divided doses — the high-dose regimen for communities where penicillin-non-susceptible pneumococcus is a concern. '+daysWhy+
         ' Volume: '+mlOf(d.per,250)+' mL twice daily of the 250 mg/5 mL.', ESRC.amox_aom);
     }
@@ -2929,9 +3013,7 @@ function eShow(H,w){
 ['p','o'].forEach(function(w){
   $(w+'Age').addEventListener('input',function(){
     const max=(eUnit[w]==='years'?18:216);
-    let v=this.value.replace(/[^\d]/g,'');
-    if(v!=='') v=String(Math.min(parseInt(v,10),max));
-    if(this.value!==v) this.value=v;
+    sanitizeAge(this,max);
   });
 });
 buildYN();
@@ -2939,9 +3021,7 @@ buildYN();
 /* ---------- wiring ---------- */
 $('aAge').addEventListener('input',function(){
   const max=(aUnit==='years'?18:216);
-  let v=this.value.replace(/[^\d]/g,'');
-  if(v!=='') v=String(Math.min(parseInt(v,10),max));
-  if(this.value!==v) this.value=v;
+  sanitizeAge(this,max);
   aAgeChanged();
   const mo=aMonths();
   $('pramBlock').style.display = (mo!==null&&mo<24)?'none':'block';
