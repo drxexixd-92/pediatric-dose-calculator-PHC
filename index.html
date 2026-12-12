@@ -325,6 +325,23 @@
     vertical-align:-5px;margin-right:7px;color:#C9942B}
   .give-row b .gi svg{width:17px;height:17px}
   .ref-row{margin-top:12px;border:1px solid #DCE5F2;border-radius:11px;background:#F4F7FC;overflow:hidden}
+  /* ───────── SIDE PANEL ───────── */
+  .side-note{
+    float:right;width:290px;margin:0 0 15px 20px;padding:15px 17px;
+    background:#F7FAFD;border:1px solid #D6E3F2;border-left:3px solid var(--gold);
+    border-radius:11px;font-size:13.1px;line-height:1.6;color:var(--ink-2);
+  }
+  .side-note .sn-h{display:flex;align-items:center;gap:8px;margin-bottom:9px;
+    font-weight:700;color:var(--navy-800);font-size:13.3px;line-height:1.35}
+  .side-note .sn-tag{flex-shrink:0;background:var(--navy-800);color:#fff;border-radius:5px;
+    padding:2px 7px;font-size:10.4px;font-weight:700;letter-spacing:.07em}
+  .side-note ul{margin:8px 0 0 0;padding:0;list-style:none}
+  .side-note li{padding:6px 0 6px 17px;position:relative;color:var(--ink);font-weight:600}
+  .side-note li+li{border-top:1px solid #E6EEF8}
+  .side-note li::before{content:'';position:absolute;left:3px;top:13px;
+    width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  @media(max-width:820px){ .side-note{float:none;width:auto;margin:0 0 15px 0} }
+
   .ref-row .ref-head{padding:13px 17px 9px;display:flex;align-items:center;gap:9px;
     font-weight:700;color:var(--navy-800);font-size:14.4px}
   .ref-row .ri{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--navy-600);flex-shrink:0}
@@ -1011,6 +1028,14 @@
            'mlkg'     → mL/kg (fluids)
            'iu'       → international units by age band
    ═══════════════════════════════════════════════════════════════════════ */
+/* Shown beside the dose on every urinary-tract indication. */
+const UTI_SIDE =
+  '<aside class="side-note"><div class="sn-h"><span class="sn-tag">BMJ</span>'+
+  'Primary options for treating UTI in the paediatric group</div>'+
+  'According to BMJ, the primary options are:'+
+  '<ul><li>Cefixime</li><li>Amoxicillin\u2013clavulanate</li><li>Trimethoprim / sulfamethoxazole</li></ul>'+
+  '</aside>';
+
 const FORMULARY = [
 { drug:"Amoxicillin", abx:true,
   forms:[{label:"250 mg / 5 mL suspension",mgPer5:250}],
@@ -1035,7 +1060,7 @@ const FORMULARY = [
     {src:{topic:"Rhinosinusitis in Children", ref:"Saudi MOH protocol", drug:"Amoxicillin-clavulanate", dx:"Rhinosinusitis in children \u2014 mild / moderate disease, initial therapy", dose:"Amoxicillin-clavulanate 45 mg/kg per day orally divided in 2 doses (maximum 1.75 g/day) for 10\u201314 days", caveat:"Saudi MOH protocol. Second-line therapy for a child who worsens within three days or fails to improve after three days, and in whom no pathogen is identified, is amoxicillin-clavulanate 90 mg/kg per day divided in 2 doses (maximum 4 g/day) for 10\u201314 days"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
      days:"10\u201314", minMo:12,
      note:"Dose is the amoxicillin component, 45 mg/kg/day in two divided doses. Give with food. If the child worsens within 3 days, or has not improved after 3 days, the protocol steps up to 90 mg/kg/day in two divided doses for 10\u201314 days."},
-    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Amoxicillin and clavulanate", dx:"Urinary tract infection (infants ≥2 months, children and adolescents)", dose:"Oral: 20 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours; maximum daily dose 1,750 mg/day. Typical duration 7 to 14 days, though it may be as short as 3 to 5 days for uncomplicated cystitis in patients ≥2 years"}, name:"Urinary tract infection", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
+    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Amoxicillin and clavulanate", dx:"Urinary tract infection (infants ≥2 months, children and adolescents)", dose:"Oral: 20 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours; maximum daily dose 1,750 mg/day. Typical duration 7 to 14 days, though it may be as short as 3 to 5 days for uncomplicated cystitis in patients ≥2 years"}, side:UTI_SIDE, name:"Urinary tract infection", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
      days:"7–14 · may be 3–5", minMo:2,
      note:"Amoxicillin component. Source range is 20–50 mg/kg/day; 45 is used as the standard working dose."},
     {src:{topic:"Pediatric Bite Wound Infections", drug:"Amoxicillin and clavulanate", dx:"Bite wound infection, prophylaxis or treatment — animal or human bite (infants, children and adolescents)", dose:"Oral: 40 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours. Maximum dose: every-12-hour dosing 875 mg amoxicillin/dose. For prophylaxis, duration is 3 to 5 days; for treatment of established infection, typically 5 to 14 days"}, name:"Animal or human bite", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
@@ -1057,10 +1082,10 @@ const FORMULARY = [
 { drug:"Cefalexin", abx:true,
   forms:[{label:"25 mg / mL powder for suspension — Wasfaty",mgPerMl:25}],
   indications:[
-    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Afebrile lower urinary tract infection", dose:"Oral: 25 to 50 mg/kg/day, divided every 6 to 8 hours. Typical duration 5 to 10 days in preadolescent children"}, name:"Urinary tract infection \u2014 cystitis", type:"mgkgday", perKgDay:50, freq:3, maxDose:500, maxDay:1500,
+    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Afebrile lower urinary tract infection", dose:"Oral: 25 to 50 mg/kg/day, divided every 6 to 8 hours. Typical duration 5 to 10 days in preadolescent children"}, side:UTI_SIDE, name:"Urinary tract infection \u2014 cystitis", type:"mgkgday", perKgDay:50, freq:3, maxDose:500, maxDay:1500,
      days:"5\u201310", minMo:1,
      note:"50 mg/kg/day in three divided doses, every 8 hours. Take on an empty stomach where tolerated. Send a urine culture before starting and review the choice against the sensitivities."},
-    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Febrile urinary tract infection or suspected pyelonephritis", dose:"Oral: 50 to 100 mg/kg/day, divided into 4 doses. Typical duration 7 to 10 days"}, name:"Pyelonephritis", type:"mgkgday", perKgDay:75, freq:4, maxDose:1000, maxDay:4000,
+    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Febrile urinary tract infection or suspected pyelonephritis", dose:"Oral: 50 to 100 mg/kg/day, divided into 4 doses. Typical duration 7 to 10 days"}, side:UTI_SIDE, name:"Pyelonephritis", type:"mgkgday", perKgDay:75, freq:4, maxDose:1000, maxDay:4000,
      days:"7\u201310", minMo:1,
      note:"75 mg/kg/day in FOUR divided doses, every 6 hours. A child who is toxic, vomiting, or under 3 months needs admission and intravenous treatment, not an oral cephalosporin. Send a urine culture before the first dose."}
   ]},
@@ -1078,7 +1103,7 @@ const FORMULARY = [
 { drug:"Cefixime", abx:true,
   forms:[{label:"100 mg / 5 mL suspension — Wasfaty",mgPer5:100}],
   indications:[
-    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Cefixime", dx:"Urinary tract infection (UTI), acute — infants ≥2 months, children and adolescents; limited data in infants &lt;6 months", dose:"Oral: 8 mg/kg/day once daily or in divided doses every 12 hours. For uncomplicated cystitis 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, name:"Urinary tract infection — acute", type:"mgkgday", perKgDay:8, freq:1, maxDose:400, maxDay:400,
+    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Cefixime", dx:"Urinary tract infection (UTI), acute — infants ≥2 months, children and adolescents; limited data in infants &lt;6 months", dose:"Oral: 8 mg/kg/day once daily or in divided doses every 12 hours. For uncomplicated cystitis 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, side:UTI_SIDE, name:"Urinary tract infection — acute", type:"mgkgday", perKgDay:8, freq:1, maxDose:400, maxDay:400,
      days:"5 (cystitis) · 7–10 (complicated)", minMo:2,
      note:"8 mg/kg once daily from 2 months of age. Once-daily dosing is preferred over the divided alternative for adherence."}
   ]},
@@ -1086,7 +1111,7 @@ const FORMULARY = [
 { drug:"Co-Trimoxazole (Sulfamethoxazole–Trimethoprim)", abx:true,
   forms:[{label:"240 mg / 5 mL (200/40)",mgPer5:40}],
   indications:[
-    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Trimethoprim-sulfamethoxazole (co-trimoxazole)", dx:"Urinary tract infection (UTI), treatment — infants ≥2 months, children and adolescents", dose:"Oral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose. For uncomplicated cystitis 3 to 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, name:"Urinary tract infection", type:"mgkgday", perKgDay:8, freq:2, maxDose:160, maxDay:320, days:"3–5 (cystitis) · 7–10 (complicated)", minMo:2,
+    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Trimethoprim-sulfamethoxazole (co-trimoxazole)", dx:"Urinary tract infection (UTI), treatment — infants ≥2 months, children and adolescents", dose:"Oral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose. For uncomplicated cystitis 3 to 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, side:UTI_SIDE, name:"Urinary tract infection", type:"mgkgday", perKgDay:8, freq:2, maxDose:160, maxDay:320, days:"3–5 (cystitis) · 7–10 (complicated)", minMo:2,
      note:"Dose shown is the TRIMETHOPRIM component. Avoid under 6 weeks of age and in G6PD deficiency."}
   ]},
 
@@ -1105,16 +1130,21 @@ const FORMULARY = [
          {label:"100 mg rectal suppository",supp:100},
          {label:"125 mg rectal suppository",supp:125}],
   indications:[
-    {src:{topic:"Fever and Pain in Children — Antipyresis and Analgesia", ref:"Amboss", drug:"Acetaminophen (paracetamol)", dx:"Fever and pain \u2014 antipyresis and analgesia", dose:"Oral: infants 29 days up to 2 years \u2014 15 mg/kg every 6 hours; maximum daily dosage 60 mg/kg per 24-hour period. Children 2 to 12 years \u2014 15 mg/kg every 6 hours or 12.5 mg/kg every 4 hours; maximum single dose 15 mg/kg, minimum dosing interval 4 hours", caveat:"Maximum 60 mg/kg/day at every age, as specified for this tool; Amboss permits up to 75 mg/kg/day from 2 years. The 2-month minimum age is also set by this tool; the source begins at 29 days. The maximum counts ALL routes and ALL paracetamol-containing preparations, including fixed combinations"}, name:"Fever / mild to moderate pain", type:"mgkgday", perKgDay:60, freq:4,
+    {src:{topic:"Medication Errors with Paracetamol Use in Pediatrics", ref:"SFDA", drug:"Paracetamol", dx:"Fever 39 \u00b0C or above, or moderate pain", dose:"The usual recommended dose of paracetamol for pediatrics is 10 to 15 mg per kg. SFDA Safety Communication of 26 October 2025, issued to remind healthcare professionals and the public of the risk of medication errors \u2014 overdose, wrong dose and improper administration technique \u2014 with paracetamol in children", caveat:"The 10 to 15 mg/kg per dose figure is the SFDA's. The 6-hourly and 4-hourly schedules and the 60 mg/kg/day ceiling are from the Amboss paediatric monograph as specified for this tool; Amboss permits up to 75 mg/kg/day from 2 years, and sets 4 hours as the shortest interval between doses. The 2-month minimum age is set by this tool. The daily maximum counts ALL routes and ALL paracetamol-containing preparations, including fixed combinations. This branch takes the upper end of the SFDA range, 15 mg/kg, six-hourly \u2014 four doses reaching the 60 mg/kg/day ceiling exactly"}, name:"Fever 39 \u00b0C or above, or moderate pain", type:"mgkgday", perKgDay:60, freq:4,
      maxDose:1000, maxDay:4000, maxDayPerKg:60, days:"as required", minMo:2,
-     note:"15 mg/kg per dose every 4–6 hours; 10 mg/kg per dose is adequate for mild pain or low-grade fever. Never more than 4 doses in 24 hours and never above 60 mg/kg/day. Check every combination cold preparation the family is already giving — paracetamol is hidden in most of them, and that is the usual route to an overdose."}
+     note:"15 mg/kg per dose every 6 hours. Never more than 4 doses in 24 hours and never above 60 mg/kg/day. Check every combination cold preparation the family is already giving — paracetamol is hidden in most of them, and that is the usual route to an overdose."},
+    {src:{topic:"Medication Errors with Paracetamol Use in Pediatrics", ref:"SFDA", drug:"Paracetamol", dx:"Fever below 39 \u00b0C, or mild pain", dose:"The usual recommended dose of paracetamol for pediatrics is 10 to 15 mg per kg. SFDA Safety Communication of 26 October 2025, issued to remind healthcare professionals and the public of the risk of medication errors \u2014 overdose, wrong dose and improper administration technique \u2014 with paracetamol in children", caveat:"The 10 to 15 mg/kg per dose figure is the SFDA's. The 6-hourly and 4-hourly schedules and the 60 mg/kg/day ceiling are from the Amboss paediatric monograph as specified for this tool; Amboss permits up to 75 mg/kg/day from 2 years, and sets 4 hours as the shortest interval between doses. The 2-month minimum age is set by this tool. The daily maximum counts ALL routes and ALL paracetamol-containing preparations, including fixed combinations. This branch takes the lower end of the SFDA range, 10 mg/kg, four-hourly. Six doses of 10 mg/kg also reach 60 mg/kg/day, the same ceiling as the six-hourly branch: what differs is the size of each dose and how soon it may be repeated, not the total paracetamol in a day"}, name:"Fever below 39 \u00b0C, or mild pain", type:"mgkgday", perKgDay:60, freq:6,
+     maxDose:1000, maxDay:4000, maxDayPerKg:60, days:"as required", minMo:2,
+     note:"10 mg/kg per dose, repeatable after 4 hours. The smaller dose may be given sooner, but never more than 6 doses in 24 hours and never above 60 mg/kg/day — the same daily ceiling as the higher-dose branch. Check every combination cold preparation the family is already giving — paracetamol is hidden in most of them, and that is the usual route to an overdose."}
   ]},
 
 { drug:"Ibuprofen", nsaid:true,
   forms:[{label:"100 mg / 5 mL suspension",mgPer5:100}],
   indications:[
-    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss states this band from 6 months and permits up to 40 mg/kg/day. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same 10 mg/kg per dose every 8 hours, which is standard paediatric practice but is not carried by the sentence quoted here."}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], name:"Fever / pain", type:"mgkgday", perKgDay:30, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:30, days:"as required", minMo:6,
-     note:"Minimum age 6 months. Give with food. Avoid in dehydration, varicella, renal impairment, or active wheeze."}
+    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever 39 \u00b0C or above, or pain the predominant symptom", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss permits up to 40 mg/kg/day. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same milligrams per kilogram every 8 hours, which is standard paediatric practice but is not carried by the sentence quoted here. The source sets the dose by temperature, so this tool carries the two branches separately rather than giving the higher dose to every child"}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], name:"Fever 39 \u00b0C or above, or pain the predominant symptom", type:"mgkgday", perKgDay:30, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:30, days:"as required", minMo:6,
+     note:"10 mg/kg per dose every 8 hours \u2014 the dose the source specifies for a temperature of 39 \u00b0C or above, and for fever below 39 \u00b0C where pain is the predominant symptom. Minimum age 6 months. Give with food. Avoid in dehydration, varicella, renal impairment, or active wheeze."},
+    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever below 39 \u00b0C", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss permits up to 40 mg/kg/day. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same milligrams per kilogram every 8 hours, which is standard paediatric practice but is not carried by the sentence quoted here. The source sets the dose by temperature, so this tool carries the two branches separately rather than giving the higher dose to every child"}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], name:"Fever below 39 \u00b0C", type:"mgkgday", perKgDay:15, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:15, days:"as required", minMo:6,
+     note:"5 mg/kg per dose every 8 hours \u2014 the dose the source specifies for a temperature below 39 \u00b0C. If pain rather than fever is the predominant symptom, use the higher-dose indication instead. Minimum age 6 months. Give with food. Avoid in dehydration, varicella, renal impairment, or active wheeze."}
   ]},
 
 { drug:"Cetirizine",
@@ -1623,12 +1653,32 @@ function refBody(src){
 function splitDays(raw){
   const parts=String(raw||'').split(' · ').map(x=>x.trim()).filter(Boolean);
   if(!parts.length) return {n:'',rest:''};
-  const m=parts[0].match(/^(\d+(?:\s*[\u2013-]\s*\d+)?)\s*(.*)$/);
-  const tail=parts.slice(1);
-  if(!m) return {n:'', word:parts[0], rest:tail.join(' · ')};
   const strip=x=>String(x).replace(/\(([^()]*)\)/g,'$1').trim();
-  const r=strip(m[2]||'');
-  return {n:m[1], rest:[r,...tail.map(strip)].filter(Boolean).join(' · ')};
+  const tail=parts.slice(1).map(strip);
+  const m=parts[0].match(/^(\d+(?:\s*[\u2013-]\s*\d+)?)\s*(.*)$/);
+  /* "3 months" and "6-8 weeks" carry their own unit. Splitting the number off
+     and relabelling it "days" turns three months of iron into three days. */
+  if(!m || /^(day|week|month|year|hour)/i.test((m[2]||'').trim()))
+    return {n:'', word:parts[0], rest:tail.join(' · ')};
+  return {n:m[1], rest:[strip(m[2]||''),...tail].filter(Boolean).join(' · ')};
+}
+
+/* The big figure belongs to the first segment, so that segment shows its label
+   alone; every later segment keeps its own number beside its label, otherwise
+   "3-5 days (prophylaxis - 5-14 treatment)" reads as if 5-14 were the
+   prophylactic course. */
+function durSub(raw){
+  const parts=String(raw||'').split(' · ').map(x=>x.replace(/[()]/g,'').trim()).filter(Boolean);
+  if(!parts.length) return '';
+  const out=[];
+  parts.forEach((seg,i)=>{
+    const m=seg.match(/^(\d+(?:\s*[\u2013-]\s*\d+)?)\s*(.*)$/);
+    if(!m){ if(i>0) out.push(seg); return; }   /* the first segment is already the big figure */
+    const num=m[1], lab=(m[2]||'').trim();
+    if(i===0){ if(lab && !/^(day|week|month|year|hour)/i.test(lab)) out.push(lab); }
+    else out.push(lab ? lab+' '+num+' days' : num+' days');
+  });
+  return out.join(' · ');
 }
 
 function buildVols(forms,mg){
@@ -1704,7 +1754,8 @@ function render(med,ind,perDose,unit,freq,daily,mgkgday,band,vols,alerts,steps,w
   })();
   (function(){ const d=splitDays(ind.days);
     $('sDur').innerHTML = d.n ? d.n+' <small>days</small>' : '<span class="word">'+(d.word||'\u2014')+'</span>';
-    $('sDurSub').textContent = d.rest ? '('+d.rest+')' : '';
+    const sub=durSub(ind.days);
+    $('sDurSub').textContent = sub ? '('+sub+')' : '';
   })();
 
   // volumes
@@ -1780,6 +1831,8 @@ function render(med,ind,perDose,unit,freq,daily,mgkgday,band,vols,alerts,steps,w
       else if(/^\d+\s*[\u2013-]?\s*\d*\s*(month|week)/i.test(first)) dur=' for '+first;
       else if(D.n)                                dur=' for '+D.n+' day'+(D.n==='1'?'':'s');
       else if(first)                              dur=' \u2014 '+first;
+      /* a second course length must carry its own label here too */
+      if(/ \u00b7 /.test(raw)){ const sb=durSub(raw); if(sb) dur+=' ('+sb+')'; }
       when = every + dur;
     }
     $('rGive').innerHTML='<div class="give-row"><b><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.5.4.8.9.9 1.5l.1.7h5.2l.1-.7c.1-.6.4-1.1.9-1.5A6 6 0 0 0 12 3z"/></svg></span>Administration Instructions</b>'+
@@ -1794,7 +1847,7 @@ function render(med,ind,perDose,unit,freq,daily,mgkgday,band,vols,alerts,steps,w
       (v.label?'<br><span style="color:var(--ink-2);font-size:12.6px">Preparation: '+v.label+'</span>':'')+'</div>';
   })();
 
-  $('rNote').innerHTML=(ind.note?'<div class="note-row">'+ind.note+'</div>':'')+
+  $('rNote').innerHTML=(ind.side||'')+(ind.note?'<div class="note-row">'+ind.note+'</div>':'')+
     (ind.src?refBlock(ind.src):'');
 
   const ic={danger:'⛔',warn:'⚠',info:'ℹ'};
