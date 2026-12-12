@@ -219,7 +219,8 @@
     margin-top:12px;padding:13px 17px;border-radius:9px;border-left-width:4px;
     border-left-style:solid;font-size:14px;line-height:1.6;display:flex;gap:11px;
   }
-  .alert b{display:block;margin-bottom:2px}
+  .alert>span>b:first-child{display:block;margin-bottom:2px}
+  .alert b{font-weight:700}
   .a-warn{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber-ink)}
   .a-danger{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger-ink)}
   .a-info{background:#EDF3FA;border-color:#9BBBDD;color:#1C4A7A}
@@ -1131,9 +1132,16 @@ const FORMULARY = [
 { drug:"Domperidone",
   forms:[{label:"1 mg / mL suspension — Wasfaty",mgPerMl:1}],
   indications:[
-    { hardBlock:{minMo:144,minKg:35}, name:"Nausea and vomiting", type:"mgkgday", perKgDay:0.9, freq:3, maxDose:10, maxDay:30,
-     days:"maximum 7", minMo:144,
-     note:"NOT FOR CHILDREN UNDER 12 YEARS — use ondansetron instead. Ondansetron is the preferred antiemetic in children, is stocked on Wasfaty as 4 mg/5 mL, and is dosed in this tool under its own entry. Domperidone is kept here only for adolescents 12 years and over. 0.3 mg/kg per dose three times daily before meals — the lowest point of the 0.3–0.6 mg/kg range, chosen because of the QT-prolongation risk. The 10 mg per-dose ceiling means a patient over roughly 33 kg receives the adult 10 mg three times daily. NASPGHAN and ESPGHAN do not recommend its routine use in children because of adverse events and uncertain efficacy."}
+    { hardBlock:{minMo:144,minKg:35},
+     src:{topic:"Nausea and Vomiting in Adolescents", ref:"SFDA", drug:"Domperidone",
+          dx:"Nausea and vomiting — adolescents 12 years and over weighing 35 kg or more",
+          dose:"10 mg up to three times daily. Maximum 30 mg/day. Treatment usually no longer than 1 week. Avoid in patients with QT prolongation, significant electrolyte disturbances or relevant cardiac disease",
+          caveat:"The Saudi FDA advises that domperidone is not indicated in children younger than 12 years or weighing less than 35 kg because of insufficient efficacy evidence."},
+     name:"Nausea and vomiting", type:"fixedAge",
+     bands:[{label:"12 years and over, 35 kg and over", mg:10, freq:3, maxMo:999, minKg:35}],
+     days:"7 (maximum)", minMo:144,
+     giveExtra:"Stop after a week unless there is a clear reason to continue.",
+     note:"Dispensed only to adolescents 12 years and over weighing 35 kg or more, on the Saudi FDA restriction. Ondansetron remains the preferred antiemetic in children, is stocked on Wasfaty as 4 mg/5 mL, and is dosed in this tool under its own entry. NASPGHAN and ESPGHAN do not recommend routine domperidone in children because of adverse events and uncertain efficacy."}
   ]},
 
 { drug:"Ondansetron",
@@ -1576,7 +1584,7 @@ function refBlock(src){
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
     '<path d="M3 4.8A2 2 0 0 1 5 3h4.2A2.8 2.8 0 0 1 12 5.8V20a2.4 2.4 0 0 0-2.4-2.4H3z"/>'+
     '<path d="M21 4.8A2 2 0 0 0 19 3h-4.2A2.8 2.8 0 0 0 12 5.8V20a2.4 2.4 0 0 1 2.4-2.4H21z"/></svg></span>'+
-    'Reference<span class="rsum">'+src.drug+' \u2014 '+(src.ref||'UpToDate')+((src.ref==='Saudi MOH protocol')?'':'\u00ae')+'</span>'+
+    'Reference<span class="rsum">'+src.drug+' \u2014 '+(src.ref||'UpToDate')+(/^(UpToDate|Amboss|Micromedex)$/i.test(src.ref||'UpToDate')?'\u00ae':'')+'</span>'+
     '</div><div class="ref-body">'+
     refBody(src)+
     '</div></div>';
@@ -1597,7 +1605,8 @@ function refSplit(t,drug){
 }
 function refSrcLine(src){
   const ref=src.ref||'UpToDate';
-  const reg=(ref==='Saudi MOH protocol')?'':'®';
+  /* ® marks the commercial publishers; a national authority carries none. */
+  const reg=/^(UpToDate|Amboss|Micromedex)$/i.test(ref)?'®':'';
   return 'Source: '+ref+reg+(src.topic?' – '+src.topic:'')+'.';
 }
 function refBody(src){
