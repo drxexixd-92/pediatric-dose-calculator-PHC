@@ -731,7 +731,7 @@
   <!-- 1. CHILD -->
   <div class="card">
     <div class="step-head"><div class="step-num">1</div>
-      <div><h3>Child details</h3><div class="hint">Age sets the Plan C infusion schedule; weight drives every volume</div></div></div>
+      <div><h3>Child details</h3><div class="hint">Age decides which percentage band applies; weight drives every volume</div></div></div>
     <div class="grid-3">
       <div class="field">
         <label>Age <span class="req">*</span></label>
@@ -772,10 +772,10 @@
     </div>
   </div>
 
-  <!-- 3. WHO ASSESSMENT -->
+  <!-- 3. CLINICAL ASSESSMENT (Nelson) -->
   <div class="card">
     <div class="step-head"><div class="step-num">3</div>
-      <div><h3>WHO / IMCI assessment</h3><div class="hint">Two or more signs in a column classify the child in that column. Read from the most severe column first.</div></div></div>
+      <div><h3>Clinical assessment</h3><div class="hint">Nelson Table 387.9. Two or more signs in a column place the child in that column; read from the most severe first. The percentage band that follows differs between an infant and an older child.</div></div></div>
     <div class="sev-grid">
       <div class="field"><label>General condition</label>
         <select id="dGen"><option value="">— select —</option>
@@ -800,7 +800,7 @@
     </div>
 
     <div class="step-head" style="margin:24px 0 12px"><div class="step-num">+</div>
-      <div><h3>Supporting signs</h3><div class="hint">Recorded as context — they do not change the WHO classification</div></div></div>
+      <div><h3>Supporting signs</h3><div class="hint">Recorded as context — they do not change the grade</div></div></div>
     <div class="grid-3">
       <div class="field"><label>Capillary refill</label>
         <select id="dCap"><option value="">— not recorded —</option>
@@ -1165,8 +1165,8 @@ const FORMULARY = [
     { hardBlock:{minMo:144,minKg:35},
      src:{topic:"Nausea and Vomiting in Adolescents", ref:"SFDA", drug:"Domperidone",
           dx:"Nausea and vomiting — adolescents 12 years and over weighing 35 kg or more",
-          dose:"10 mg up to three times daily. Maximum 30 mg/day. Treatment usually no longer than 1 week. Avoid in patients with QT prolongation, significant electrolyte disturbances or relevant cardiac disease",
-          caveat:"The Saudi FDA advises that domperidone is not indicated in children younger than 12 years or weighing less than 35 kg because of insufficient efficacy evidence."},
+          dose:"10 mg up to three times daily. Maximum 30 mg/day. Treatment usually no longer than 1 week. Avoid in patients with QT prolongation, significant electrolyte disturbances or relevant cardiac disease. Saudi FDA recommendation issued September 2026",
+          caveat:"The Saudi FDA advises that domperidone is not indicated in children younger than 12 years or weighing less than 35 kg because of insufficient efficacy evidence. Recommendation issued September 2026."},
      name:"Nausea and vomiting", type:"fixedAge",
      bands:[{label:"12 years and over, 35 kg and over", mg:10, freq:3, maxMo:999, minKg:35}],
      days:"7 (maximum)", minMo:144,
@@ -1285,6 +1285,9 @@ const FORMULARY = [
 const $=id=>document.getElementById(id);
 const r1=n=>Math.round(n*10)/10;
 const r2=n=>Math.round(n*100)/100;
+/* A milligram dose is printed at a precision a prescriber can act on:
+   whole milligrams from 10 mg up, one decimal below that. */
+const rMg=n=>n>=10?Math.round(n):Math.round(n*10)/10;
 const SCHED={1:"Once daily (OD)",2:"Twice daily (BD)",3:"Three times daily (TDS)",4:"Four times daily (QDS)",6:"Every 4 hours"};
 
 /* ═══════════════════ POPULATE ═══════════════════ */
@@ -1413,6 +1416,7 @@ function calculate(){
         '<div style="font-size:13.3px;color:var(--ink-2);line-height:1.65;margin-bottom:11px">'+
         '<b>The Saudi FDA advises that domperidone is not indicated in children younger than 12 years or '+
         'weighing less than 35 kg because of insufficient efficacy evidence.</b>'+
+        '<div style="margin-top:7px;font-size:12.4px;color:var(--ink-3)">Saudi FDA recommendation issued September 2026.</div>'+
         '<div style="margin:11px 0 0;padding:11px 13px;background:#FFF;border:1px solid #F0DAD7;border-radius:9px">'+
         '<div style="font-weight:700;color:var(--navy-800);font-size:12.2px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px">'+
         'For eligible adolescents</div>'+
@@ -1472,7 +1476,12 @@ function calculate(){
     'Any one of the following means this child needs urgent referral rather than an outpatient antibiotic:'+
     '<ul style="margin:6px 0 0 16px;padding:0">'+
     ind.refer.map(q=>'<li style="margin-bottom:4px">'+q+'</li>').join('')+'</ul>']);
-  if(wt>60) alerts.push(['warn','Adult weight range','Do not exceed standard adult dosing.']);
+  /* Above 60 kg the weight-based calculation stops being the right instrument.
+     No adult figure is quoted here: the sources loaded into this tool are paediatric. */
+  if(wt>60) alerts.push(['warn','Adult weight range',
+    'At '+wt+' kg this child is in the adult weight range. The dose shown is still the weight-based '+
+    'paediatric calculation and may be shaved by the daily ceiling rather than set by it. '+
+    'Dose from the adult labelling for this medicine, and do not exceed standard adult dosing.']);
 
   let perDose=null,unit='mg',freq=ind.freq||1,daily=null,mgkgday='—',bandLabel=null,volRows=[];
 
@@ -1483,7 +1492,7 @@ function calculate(){
       steps.push('Fixed dose regimen: '+perDose+' mg × '+freq+'/day');
     }else{
       perDose=(wt*ind.perKgDay)/freq;
-      steps.push('('+wt+' kg × '+ind.perKgDay+' mg/kg/day) ÷ '+freq+' doses = '+r2(perDose)+' mg/dose');
+      steps.push('('+wt+' kg × '+ind.perKgDay+' mg/kg/day) ÷ '+freq+' doses = '+rMg(perDose)+' mg/dose');
 
       /* age-banded ceiling (e.g. prednisolone) takes precedence when lower */
       let ceiling=ind.maxDose, ceilingLabel=null;
@@ -1507,7 +1516,7 @@ function calculate(){
         const lim=Math.min.apply(null,capDay);
         if(perDose*freq>lim){
           perDose=lim/freq;
-          steps.push('→ limited by maximum daily dose of '+r1(lim)+' mg/day = '+r2(perDose)+' mg/dose');
+          steps.push('→ limited by maximum daily dose of '+r1(lim)+' mg/day = '+rMg(perDose)+' mg/dose');
           alerts.push(['warn','Capped at the maximum daily dose','Total daily dose limited to '+r1(lim)+' mg.']);
         }
       }
@@ -1517,7 +1526,7 @@ function calculate(){
         alerts.push(['info','Raised to the minimum dose','The weight-based calculation gave less than the minimum of '+ind.minDose+' mg, so the minimum has been applied.']);
       }
     }
-    perDose=r2(perDose);
+    perDose=rMg(perDose);
     daily=r2(perDose*freq);
     mgkgday=r2(daily/wt)+' mg/kg';
     volRows=buildVols(med.forms,perDose);
@@ -1717,8 +1726,8 @@ function buildVols(forms,mg){
 }
 
 function fmtAge(mo){
-  if(mo<1) return Math.round(mo*30)+' days';
-  if(mo<24) return Math.round(mo)+' months';
+  if(mo<1){ const d=Math.round(mo*30); return d+' day'+(d===1?'':'s'); }
+  if(mo<24){ const n=Math.round(mo); return n+' month'+(n===1?'':'s'); }
   const y=Math.floor(mo/12), m=Math.round(mo%12);
   return y+' year'+(y>1?'s':'')+(m?' '+m+' month'+(m>1?'s':''):'');
 }
@@ -2415,17 +2424,30 @@ function dRun(){
     dShow(H); return;
   }
 
-  /* ---- WHO classification ---- */
+  /* ---- Nelson grading ---- */
   const core=['dGen','dEye','dThirst','dSkin'];
   if(core.some(i=>$(i).value==='')){
     alert('Please complete all four WHO assessment signs — an unscored sign is not the same as a normal one.');return}
   const v=core.map(i=>+$(i).value);
   const nSevere=v.filter(x=>x===2).length;
   const nAny   =v.filter(x=>x>=1).length;
-  let cls, pct, clsName;
-  if(nSevere>=2){ cls=2; clsName='Severe dehydration'; pct=10; }
-  else if(nAny>=2){ cls=1; clsName='Some dehydration';  pct=7.5; }
-  else            { cls=0; clsName='No dehydration';    pct=0; }
+  /* Nelson Table 75.1 grades by percentage of body weight lost, and the
+     cut-offs are not the same for an infant and an older child. */
+  const isInfant = mo<12;
+  let cls, pct, clsName, band;
+  if(nSevere>=2){
+    cls=2; clsName='Severe dehydration';
+    band = isInfant?'more than 10% in an infant':'more than 6% in a child of this age';
+    pct  = isInfant?10:7;
+  } else if(nAny>=2){
+    cls=1; clsName='Moderate dehydration';
+    band = isInfant?'5 – 10% in an infant':'3 – 6% in a child of this age';
+    pct  = isInfant?7.5:4.5;
+  } else {
+    cls=0; clsName='Mild or no dehydration';
+    band = isInfant?'under 5% in an infant':'under 3% in a child of this age';
+    pct  = 0;
+  }
 
   /* measured loss overrides the estimate for the deficit volume */
   let measured=null;
@@ -2443,14 +2465,16 @@ function dRun(){
 
   let H='';
   const cssCls = cls===2?'v-sev':(cls===1?'v-mod':'v-mild');
-  H+='<div class="verdict '+cssCls+'"><div class="vl">WHO classification</div><div class="vv">'+clsName+'</div>'+
+  H+='<div class="verdict '+cssCls+'"><div class="vl">Nelson grade \u2014 '+(isInfant?'infant':'child over 12 months')+'</div><div class="vv">'+clsName+'</div>'+
      '<div class="vs">'+nSevere+' severe sign'+(nSevere===1?'':'s')+' and '+nAny+' sign'+(nAny===1?'':'s')+' in total. '+
-     (cls===2?'Estimated deficit 10% or more of body weight.':
-      cls===1?'Estimated deficit around 5 – 10% of body weight.':
-              'Fewer than two signs — not enough to classify as dehydrated.')+'</div></div>';
+     (cls===0?'Fewer than two signs \u2014 not enough to grade as dehydrated.'
+             :'Nelson puts this at '+band+'.')+'</div></div>';
 
   if(measured!==null){
-    const agree = (cls===2&&measured>=9)||(cls===1&&measured>=4&&measured<10)||(cls===0&&measured<5);
+    const lo = isInfant?[0,5,10]:[0,3,6];
+    const agree = (cls===2&&measured>=lo[2]) ||
+                  (cls===1&&measured>=lo[1]&&measured<lo[2]) ||
+                  (cls===0&&measured<lo[1]);
     H+='<div class="alert a-'+(agree?'info':'warn')+'"><span class="ic">'+(agree?'ℹ':'⚠')+'</span><span>'+
        '<b>Measured weight loss '+measured+'%</b>'+
        'From '+prevRaw+' kg down to '+wt+' kg. This measured loss is used for the deficit volume below in place of the clinical estimate.'+
@@ -2458,30 +2482,39 @@ function dRun(){
        '</span></div>';
   }
 
-  /* ══════ SEVERE — WHO PLAN C ══════ */
+  /* ══════ SEVERE — resuscitate and transfer ══════ */
   if(cls===2){
-    const first=Math.round(wt*30), rest=Math.round(wt*70), total=first+rest;
-    const t1 = infant?'1 hour':'30 minutes';
-    const t2 = infant?'5 hours':'2½ hours';
-    const r1 = infant? Math.round(first) : Math.round(first*2);
-    const r2 = infant? Math.round(rest/5) : Math.round(rest/2.5);
-    const reassessAt = infant?'6 hours':'3 hours';
+    const bolus=Math.round(wt*20), bLo=Math.round(wt*20), bHi=Math.round(wt*30);
+    const cont=Math.round(wt*70);
+    const cLo=Math.round(cont/5), cHi=Math.round(cont/2.5);
 
-    H+='<div class="alert a-danger"><span class="ic">⛔</span><span><b>Start IV now and arrange transfer</b>'+
-       'Severe dehydration needs intravenous rehydration started immediately. Begin Plan C here and transfer to a facility '+
-       'that can continue it with electrolyte monitoring.</span></div>';
+    H+='<div class="alert a-danger"><span class="ic">⛔</span><span><b>Resuscitate here, then transfer</b>'+
+       'This is the initial treatment a primary care clinic gives. Restore the circulation, reassess, repeat if needed, '+
+       'and move the child to a facility that can continue rehydration with electrolytes and daily weights.</span></div>';
     H+=NSAIDWARN;
 
-    H+='<div class="rx"><div class="rx-h">WHO Plan C — 100 mL/kg of 0.9% sodium chloride · '+(infant?'under 12 months':'12 months and over')+'</div>';
-    H+=rx('Step 1 — first 30 mL/kg','0.9% sodium chloride (Ringer’s lactate is WHO first choice where available)',
-      '<b>'+first+' mL</b> over '+t1+' &nbsp;≈&nbsp; '+r1+' mL/hour',
-      'Repeat this same volume if the radial pulse is still weak or absent at the end of it.');
-    H+=rx('Step 2 — remaining 70 mL/kg','0.9% sodium chloride',
-      '<b>'+rest+' mL</b> over '+t2+' &nbsp;≈&nbsp; '+r2+' mL/hour',
-      'Total for the whole of Plan C: '+total+' mL over '+(infant?'6 hours':'3 hours')+'.');
-    H+=rx('Oral rehydration alongside the drip','ORS — standard low-osmolarity sachet',
-      '<b>'+Math.round(wt*5)+' mL per hour</b> ('+'5 mL/kg/hour)',
-      'Start as soon as the child is awake, alert and able to swallow safely — usually after 3 – 4 hours in an infant, 1 – 2 hours in an older child. Continue breastfeeding throughout. This also supplies the glucose that plain saline does not.');
+    H+='<div class="rx"><div class="rx-h">Step 1 — restore the circulating volume &nbsp;·&nbsp; Nelson Ch. 75, Table 75.2</div>';
+    H+=rx('Isotonic bolus','0.9% sodium chloride or Ringer lactate',
+      '<b>'+bolus+' mL</b> over 20 minutes &nbsp;·&nbsp; 20 mL/kg',
+      'Repeat as needed until the pulse, perfusion and conscious level improve. A severely dehydrated child may need several. '+
+      'Avoid Ringer lactate where vomiting suggests a metabolic alkalosis \u2014 the lactate would worsen it.');
+    H+=rx('If this child were severely malnourished','0.9% sodium chloride or Ringer lactate',
+      '<b>'+Math.round(wt*5)+' \u2013 '+Math.round(wt*10)+' mL</b> per bolus instead &nbsp;·&nbsp; 5 \u2013 10 mL/kg',
+      'Smaller and more frequent, because the malnourished heart cannot raise its output to meet a large volume. '+
+      'This tool halts before here if severe acute malnutrition is recorded; the figure is shown so the difference is visible.');
+    H+='</div>';
+
+    H+='<div class="rx"><div class="rx-h">Step 2 — continuation, for the receiving facility &nbsp;·&nbsp; Nelson Ch. 387</div>';
+    H+=rx('Boluses to restore perfusion','isotonic crystalloid',
+      '<b>'+bLo+' \u2013 '+bHi+' mL</b> over 30 \u2013 60 minutes &nbsp;·&nbsp; 20 \u2013 30 mL/kg',
+      'Repeated as necessary.');
+    H+=rx('Then the bulk of the replacement','isotonic crystalloid',
+      '<b>'+cont+' mL</b> over 2\u00bd \u2013 5 hours &nbsp;·&nbsp; '+cLo+' \u2013 '+cHi+' mL/hour',
+      '70 mL/kg. The slower end is for infants.');
+    H+=rx('Oral rehydration','ORS \u2014 low-osmolarity',
+      '<b>Start as soon as the child can drink</b>',
+      'Nelson gives no fixed rate alongside the drip: ORS begins the moment swallowing is safe, and feeding resumes as '+
+      'described for moderate dehydration. Continue breastfeeding throughout. This also supplies the glucose that plain saline does not.');
     H+=rx('Zinc','zinc sulfate',
       (mo<6?'<b>10 mg</b> once daily':'<b>20 mg</b> once daily')+' for 10 – 14 days',
       'Start once the child is drinking. Shortens the episode and reduces recurrence over the following months.');
@@ -2491,9 +2524,9 @@ function dRun(){
        'A child on plain saline who is not feeding can become hypoglycaemic, and infants fastest. Check capillary glucose at the start and at least every 2 – 3 hours, '+
        'start ORS as early as it is safe to do so, and do not run plain saline as a maintenance fluid beyond this resuscitation without adding dextrose.</span></div>';
 
-    H+=chk('Monitoring during Plan C',[
+    H+=chk('Monitoring while the child is still with you',[
       'Record pulse, respiratory rate, capillary refill and conscious level every 15 – 30 minutes until stable for a full hour',
-      'Recheck the hydration signs and reclassify at '+reassessAt,
+      'Reassess the hydration signs and re-grade after each bolus — Nelson states the clinical estimate is only an estimate',
       'Record urine output — the first urine passed is a useful marker of restored perfusion',
       'Capillary glucose at the start and every 2 – 3 hours',
       'Weigh the child again once stable; the weight gained is the fluid actually replaced']);
@@ -2505,29 +2538,38 @@ function dRun(){
       'Children with anaemia or malnutrition tolerate fluid far less well']);
   }
 
-  /* ══════ SOME — WHO PLAN B ══════ */
+  /* ══════ MODERATE — oral, NG, or continuation ══════ */
   else if(cls===1){
-    const vol=Math.round(wt*75), perHr=Math.round(vol/4);
+    const vol=Math.round(wt*75), hFast=Math.round(vol/3), hSlow=Math.round(vol/4);
+    const u2 = mo<24;                       /* Nelson bands the losses by age, not weight */
+    const lossLo=u2?50:100, lossHi=u2?100:200, lossCap=u2?'about 500 mL':'about 1 litre';
     if(route==='oral'){
       H+=NSAIDWARN;
-      H+='<div class="rx"><div class="rx-h">WHO Plan B — oral rehydration over 4 hours</div>';
-      H+=rx('ORS','ORS — standard low-osmolarity sachet',
-        '<b>'+vol+' mL</b> over 4 hours &nbsp;≈&nbsp; '+perHr+' mL/hour',
-        '75 mL/kg. Give small frequent amounts: about 5 mL every 5 minutes in an infant or young child, frequent sips from a cup in an older one. If the child vomits, wait 5 minutes and restart more slowly.');
+      H+='<div class="rx"><div class="rx-h">Oral rehydration &nbsp;·&nbsp; Nelson Ch. 387, Table 387.10</div>';
+      H+=rx('ORS','ORS \u2014 low-osmolarity (75 mEq sodium, 20 mEq potassium, 75 mmol glucose, 245 mOsm/L)',
+        '<b>'+vol+' mL</b> over 3 \u2013 4 hours &nbsp;·&nbsp; '+hSlow+' \u2013 '+hFast+' mL/hour',
+        '75 mL/kg. Where there is vomiting, start with as little as <b>5 mL at a time</b> by dropper, teaspoon or syringe and '+
+        'increase as tolerated. Continue breastfeeding. After 4 hours, give food every 3 \u2013 4 hours to a child who normally takes solids.');
       H+=rx('Replace ongoing losses','ORS',
-        '<b>'+Math.round(wt*10)+' mL</b> after every loose stool (10 mL/kg)',
-        'This is in addition to the 4-hour volume above.');
+        '<b>'+lossLo+' \u2013 '+lossHi+' mL</b> for each diarrhoeal stool or vomiting episode',
+        'Nelson bands this by age, not weight: '+(u2?'under 2 years':'2 years and over')+' \u2014 up to '+lossCap+' a day. '+
+        'This is in addition to the rehydration volume above, and continues as long as the diarrhoea or vomiting does.');
+      H+=rx('If the child will not drink','ORS by nasogastric tube',
+        '<b>'+Math.round(wt*20)+' mL per hour</b> for 6 hours &nbsp;·&nbsp; 20 mL/kg/hr',
+        'Total '+Math.round(wt*20*6)+' mL. Nelson gives this as the route when the oral one fails \u2014 before a cannula, not after it. '+
+        'Reassess frequently and adjust the rate.');
       H+=rx('Zinc','zinc sulfate',
         (mo<6?'<b>10 mg</b> once daily':'<b>20 mg</b> once daily')+' for 10 – 14 days','');
       H+='</div>';
       H+='<div class="alert a-info"><span class="ic">ℹ</span><span><b>Oral is the right route here</b>'+
          'No reason was recorded that the oral route would fail. Oral rehydration works as well as intravenous in this group, '+
          'avoids a cannula and the risks that come with it, and can be continued by the carer. No IV plan is shown for that reason.</span></div>';
-      H+=chk('During the 4 hours',[
-        'Breast milk only during this period; other food can wait until the 4 hours are finished',
-        'Reassess at 4 hours and reclassify — most children move to no dehydration and go home on Plan A',
+      H+=chk('During the rehydration period',[
+        'Continue breastfeeding throughout; other food resumes once the dehydration is corrected',
+        'Reassess at 3 – 4 hours and re-grade — most children improve and go home on replacement of losses alone',
         'Puffy eyelids mean too much fluid, not dehydration: stop the ORS, keep breastfeeding, and reassess',
-        'If the child is still in some dehydration at 4 hours, repeat Plan B and reconsider the route']);
+        'Still moderately dehydrated at 4 hours: repeat the rehydration volume and reconsider the route',
+        'The seven limits of the oral route — shock, depressed consciousness, ileus, intussusception, carbohydrate intolerance, severe emesis, stool output above 10 mL/kg/hr']);
     }else{
       const over24 = deficitMl + M.day;
       H+='<div class="alert a-warn"><span class="ic">⚠</span><span><b>Oral route not viable</b>'+
@@ -2537,13 +2579,15 @@ function dRun(){
     }
   }
 
-  /* ══════ NONE — WHO PLAN A ══════ */
+  /* ══════ MILD — treat at home ══════ */
   else {
-    const perStool = wt<5?50:(wt<10?100:(wt<=20?200:300));
-    H+='<div class="rx"><div class="rx-h">WHO Plan A — treat at home</div>';
-    H+=rx('ORS after each loose stool','ORS — standard low-osmolarity sachet',
-      '<b>'+perStool+' mL</b> after every loose stool',
-      'Roughly 10 mL/kg ('+Math.round(wt*10)+' mL for this child). Under 2 years give a teaspoon every 1 – 2 minutes; older children sip from a cup.');
+    const u2 = mo<24;
+    const lossLo=u2?50:100, lossHi=u2?100:200, lossCap=u2?'about 500 mL':'about 1 litre';
+    H+='<div class="rx"><div class="rx-h">Treat at home &nbsp;·&nbsp; Nelson Ch. 387, Table 387.10</div>';
+    H+=rx('ORS after each loss','ORS \u2014 low-osmolarity',
+      '<b>'+lossLo+' \u2013 '+lossHi+' mL</b> for each diarrhoeal stool or vomiting episode',
+      (u2?'Under 2 years':'2 years and over')+' \u2014 up to '+lossCap+' a day, for as long as the diarrhoea or vomiting continues. '+
+      'Under 2 years give a teaspoon every 1 \u2013 2 minutes; older children sip from a cup.');
     H+=rx('Zinc','zinc sulfate',
       (mo<6?'<b>10 mg</b> once daily':'<b>20 mg</b> once daily')+' for 10 – 14 days',
       'Reduces the duration of this episode and the chance of another in the next 2 – 3 months.');
@@ -2571,29 +2615,36 @@ function dRun(){
 /* continuing IV plan — deficit spread evenly across 24 hours with maintenance */
 function ivPlan(wt,deficitMl,pct,M,mo,measured){
   const total=deficitMl+M.day, rate=Math.round(total/24);
-  let H='<div class="rx"><div class="rx-h">Intravenous plan — deficit and maintenance over 24 hours</div>';
+  let H='<div class="rx"><div class="rx-h">Continuation plan for the receiving facility \u2014 deficit and maintenance over 24 hours &nbsp;·&nbsp; Nelson Ch. 75</div>';
   H+=rx('Deficit','0.9% sodium chloride',
     '<b>'+deficitMl+' mL</b> &nbsp;·&nbsp; '+pct+'% of '+wt+' kg'+(measured!==null?' (measured loss)':' (clinical estimate)'),
     'Calculated as percentage × weight × 10.');
   H+=rx('Maintenance','0.9% sodium chloride',
     '<b>'+M.day+' mL/day</b> &nbsp;·&nbsp; '+M.hr+' mL/hour',
     'Holliday-Segar: 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10, then 20 mL/kg for each kilogram above 20.'+
-    (M.day>2400?' <b style="color:#8E2F26">\u26a0 '+M.day+' mL/day is above the 2,400 mL/day that most paediatric protocols treat as '+
-     'the practical ceiling for maintenance.</b> Holliday-Segar itself sets no maximum, but in an adolescent of this size the '+
-     'formula overestimates need. Cap it and reassess against urine output, electrolytes and ongoing losses rather than '+
-     'running the calculated figure.':''));
+    (M.day>2400?' <b style="color:#8E2F26">\u26a0 '+M.day+' mL/day is above 2,400 mL/day.</b> '+
+     'Nelson\u2019s maintenance table carries the footnote that the maximum total fluid per day is normally 2,400 mL, '+
+     'so in an adolescent of this size the formula overestimates need. Cap it at 2,400 mL/day and reassess against '+
+     'urine output, electrolytes and ongoing losses rather than running the calculated figure.':''));
   H+=rx('Combined infusion rate','0.9% sodium chloride',
     '<b>'+rate+' mL/hour</b> for 24 hours &nbsp;·&nbsp; total '+total+' mL',
-    'Deficit and maintenance spread evenly across 24 hours. Subtract any resuscitation bolus already given from the deficit before setting the rate. Reassess at least every 4 hours and recalculate as the child improves and starts drinking.');
+    'Deficit and maintenance spread evenly across 24 hours. <b>Subtract any resuscitation bolus already given</b> \u2014 a 20 mL/kg bolus is '+
+    Math.round(wt*20)+' mL, which leaves '+(total-Math.round(wt*20))+' mL and '+Math.round((total-Math.round(wt*20))/24)+' mL/hour. '+
+    'Nelson gives this phase as 5% dextrose in normal saline with 20 mEq/L potassium chloride, potassium withheld until the child has passed urine. '+
+    'Reassess at least every 4 hours and recalculate as the child improves and starts drinking.');
   H+='</div>';
   H+='<div class="alert a-danger"><span class="ic">⛔</span><span><b>Plain 0.9% sodium chloride has no glucose and no potassium</b>'+
      'Running it as a 24-hour maintenance fluid risks hypoglycaemia, and infants are affected fastest. '+
      'Check capillary glucose at the start and every 2 – 3 hours, move the child onto ORS or feeds as early as is safe, and if intravenous fluid is still needed beyond the first few hours, '+
      'dextrose should be added — which means this child should be transferred rather than maintained on plain saline here.<br><br>'+
      'Potassium is added only once the child has passed urine, and only with a measured serum potassium.</span></div>';
-  H+='<div class="alert a-warn"><span class="ic">⚠</span><span><b>Check the sodium before committing to this rate</b>'+
-     'If serum sodium is above 150 mmol/L the deficit must be replaced over 48 hours, not 24, and the sodium lowered by no more than about 0.5 mmol/L per hour. '+
-     'Correcting hypernatraemic dehydration too quickly causes cerebral oedema. If sodium cannot be measured here, transfer rather than run a fast correction.</span></div>';
+  H+='<div class="alert a-danger"><span class="ic">⛔</span><span><b>This plan assumes the sodium can be measured and rechecked</b>'+
+     'A sodium that is high or low changes both the fluid and the speed, and correcting it without being able to recheck the '+
+     'result is more dangerous than not starting. <b>This tool carries no sodium-correction plan, by design \u2014 it is not '+
+     'something to run where the result cannot be followed.</b><br><br>'+
+     'Nelson asks for electrolytes in severe dehydration, in any child going on a drip, where frequent watery stools come with '+
+     'skin that feels doughy, where the child cannot drink, and where the wrong fluids were given at home. '+
+     'If any of those apply and sodium cannot be measured here, <b>transfer the child rather than run this plan.</b></span></div>';
   H+=chk('While the drip is running',[
     'Reassess hydration, pulse, respiratory rate and conscious level at least every 4 hours',
     'Capillary glucose at the start and every 2 – 3 hours on plain saline',
@@ -2603,13 +2654,39 @@ function ivPlan(wt,deficitMl,pct,M,mo,measured){
   return H;
 }
 
+/* The source of the dehydration pathway, shown with every result.
+   Every figure below is taken from the printed book: the edition statement,
+   ISBN and copyright year are the copyright page as it stands; the chapter
+   numbers and titles are the chapter openings. */
+function dRefBlock(){
+  return '<div class="ref-row" style="margin-top:0;margin-bottom:16px"><div class="ref-head"><span class="ri">'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
+    '<path d="M3 4.8A2 2 0 0 1 5 3h4.2A2.8 2.8 0 0 1 12 5.8V20a2.4 2.4 0 0 0-2.4-2.4H3z"/>'+
+    '<path d="M21 4.8A2 2 0 0 0 19 3h-4.2A2.8 2.8 0 0 0 12 5.8V20a2.4 2.4 0 0 1 2.4-2.4H21z"/></svg></span>'+
+    'Reference<span class="rsum">Nelson Textbook of Pediatrics — Twenty-Second Edition</span>'+
+    '</div><div class="ref-body">'+
+    '<p><b>Nelson Textbook of Pediatrics</b>, Twenty-Second Edition. '+
+      'Kliegman RM, St Geme JW III, editors. Elsevier; copyright © 2025. ISBN 978-0-323-88305-4.</p>'+
+    '<p class="dxline">Chapters used by this pathway:</p>'+
+    '<p class="dxline">• Chapter 74 — Maintenance and Replacement Therapy'+
+      '<br>• Chapter 75 — Deficit Therapy (Tables 75.1 and 75.2)'+
+      '<br>• Chapter 387 — Acute Gastroenteritis in Children (Tables 387.9 and 387.10)</p>'+
+    '<div class="cav">This pathway follows Nelson for grading, for the fluid volumes and for the oral and '+
+      'intravenous routes. Two things are deliberately narrower than the book: it carries no sodium-correction '+
+      'plan, and fluid type is limited to the 0.9% sodium chloride stocked here — both so that it stays '+
+      'inside what a primary care centre can do. Nothing else has been added to, or taken from, the source.</div>'+
+    '<div class="srcline">Source: Nelson Textbook of Pediatrics, 22nd edition (Elsevier, 2025) '+
+      '– Chapters 74, 75 and 387.</div>'+
+    '</div></div>';
+}
+
 function dShow(H){
   const dis='<div class="alert a-warn" style="margin-top:18px"><span class="ic">⚠</span><span>'+
     '<b>This is a draft plan, not a prescription</b>'+
-    'Built from the WHO / IMCI diarrhoea and dehydration plans and the Holliday-Segar maintenance formula, with volumes calculated for the weight entered. '+
-    'There is no approved local protocol loaded into this tool. Fluid type is limited to the 0.9% sodium chloride stocked here. '+
+    'Built for initial assessment and treatment in primary care, from the reference set out above. The maintenance figures are Holliday-Segar, with every volume calculated for the weight entered. '+
+    'There is no approved local protocol loaded into this tool. '+
     'Check every volume and rate against the child in front of you, and against your own protocol, before giving anything.</span></div>';
-  $('dResult').innerHTML='<div class="res-body" style="border-radius:14px">'+H+dis+'</div>';
+  $('dResult').innerHTML='<div class="res-body" style="border-radius:14px">'+dRefBlock()+H+dis+'</div>';
   $('dResult').style.display='block';
   $('dResult').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -2819,12 +2896,12 @@ function eRunAom(){
   /* the age box and the under-6-months answer have to agree, or the
      course length and the qualifier are decided from different children */
   if(YN['aU6']===true && P.mo>=6){
-    alert('The age entered is '+(P.mo>=24?Math.round(P.mo/12)+' years':Math.round(P.mo)+' months')+
+    alert('The age entered is '+fmtAge(P.mo)+
           ', but "under 6 months" is answered Yes.\n\nCorrect one of the two before continuing — the course length and the immediate-antibiotic decision are both taken from the age.');
     return;
   }
   if(YN['aU6']===false && P.mo<6){
-    alert('The age entered is '+Math.round(P.mo)+' months, but "under 6 months" is answered No.\n\nCorrect one of the two before continuing.');
+    alert('The age entered is '+fmtAge(P.mo)+', but "under 6 months" is answered No.\n\nCorrect one of the two before continuing.');
     return;
   }
   let H='';
