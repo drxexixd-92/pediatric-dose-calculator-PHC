@@ -256,13 +256,18 @@
   }
   .fig-btn:hover{background:#DCE8F6;border-color:var(--navy-600)}
   .fig-btn svg{width:15px;height:15px;flex-shrink:0}
-  .info-dot{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:17px;height:17px;border-radius:50%;margin-left:6px;
-    background:var(--blue-500);color:#fff;font-size:11.5px;font-weight:700;
-    cursor:pointer;border:none;font-family:inherit;vertical-align:middle;
+  /* A labelled link, not a bare "!" — the sign is hard to picture from words alone,
+     so the invitation to look at the photograph has to be legible. */
+  .fig-link{
+    display:inline-flex;align-items:center;gap:5px;margin-left:8px;
+    padding:3px 9px;border-radius:999px;
+    background:#EDF3FC;color:var(--navy-700);border:1px solid #CBDAF0;
+    font-size:11.6px;font-weight:600;font-family:inherit;line-height:1.3;
+    cursor:pointer;vertical-align:middle;white-space:nowrap;
   }
-  .info-dot:hover{background:var(--navy-700)}
+  .fig-link svg{width:12px;height:12px;flex-shrink:0}
+  .fig-link:hover{background:var(--navy-700);color:#fff;border-color:var(--navy-700)}
+  @media(max-width:560px){ .fig-link{margin-left:0;margin-top:4px} }
   .fig-overlay{
     position:fixed;inset:0;background:rgba(13,26,48,.72);z-index:80;
     display:none;align-items:center;justify-content:center;padding:18px;
@@ -641,9 +646,9 @@
         <div class="hint">Validated for ages 2 – 17 years. Oxygen saturation is scored from the value entered above.</div></div>
       </div>
       <div class="sev-grid">
-        <div class="field"><label>Suprasternal retraction<button type="button" class="info-dot" onclick="openFig('pram_supra')" title="How to recognise it" aria-label="How to recognise suprasternal retraction">!</button></label>
+        <div class="field"><label>Suprasternal retraction<button type="button" class="fig-link" onclick="openFig('pram_supra')" aria-label="See a picture of suprasternal retraction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5 16 10.5 6 19"/></svg>Click here to see the picture</button></label>
           <select id="pSupra"><option value="">— select —</option><option value="0">Absent</option><option value="2">Present</option></select></div>
-        <div class="field"><label>Scalene muscle contraction<button type="button" class="info-dot" onclick="openFig('pram_scalene')" title="How to recognise it" aria-label="How to recognise scalene muscle contraction">!</button></label>
+        <div class="field"><label>Scalene muscle contraction<button type="button" class="fig-link" onclick="openFig('pram_scalene')" aria-label="See a picture of scalene muscle contraction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5 16 10.5 6 19"/></svg>Click here to see the picture</button></label>
           <select id="pScal"><option value="">— select —</option><option value="0">Absent</option><option value="2">Present</option></select></div>
         <div class="field"><label>Air entry</label>
           <select id="pAir"><option value="">— select —</option><option value="0">Normal</option><option value="1">Decreased at the base</option><option value="2">Decreased at the apex and the base</option><option value="3">Minimal or absent</option></select>
@@ -2005,6 +2010,27 @@ function aCheck(){
   return {mo:mo,wt:wt,young:mo<72,warn:warn};
 }
 
+/* Zinc, kept to what Nelson Ch. 387 actually says — one panel, used by all three
+   pathways so the wording cannot drift between them. The source sentence is:
+   "All children older than 6 months of age with acute diarrhea in at-risk areas
+   should receive oral zinc (20 mg/day is recommended by most guidelines, but
+   5 mg/day and 10 mg/day may be better tolerated and equally effective) in some
+   form for 10-14 days during and continued after diarrhea. The role of zinc in
+   well-nourished, zinc replete populations in developed countries is less certain." */
+function zincPanel(mo){
+  if(mo<6) return rx('Zinc','',
+    '<b>Not recommended under 6 months</b>',
+    'Nelson limits zinc to children older than 6 months. This child is '+fmtAge(mo)+
+    ', so no zinc dose is given here.');
+  return rx('Zinc','zinc sulfate',
+    '<b>20 mg</b> once daily for 10 – 14 days',
+    'Nelson: 20 mg/day is what most guidelines recommend, but 5 mg/day and 10 mg/day '+
+    'may be better tolerated and equally effective. Give it for 10 – 14 days, during the '+
+    'diarrhoea and continued after it stops. '+
+    '<b>Nelson confines this to children in at-risk areas, and states that the role of zinc '+
+    'in well-nourished, zinc-replete populations in developed countries is less certain</b> — '+
+    'judge this child against that before giving it.');
+}
 const rx=(d,prod,val,note,src)=>
   '<div class="rx-i"><div class="rx-d">'+d+'</div>'+(prod?'<div class="rx-p">'+prod+'</div>':'')+
   '<div class="rx-v">'+val+'</div>'+(note?'<div class="rx-n">'+note+'</div>':'')+
@@ -2515,9 +2541,7 @@ function dRun(){
       '<b>Start as soon as the child can drink</b>',
       'Nelson gives no fixed rate alongside the drip: ORS begins the moment swallowing is safe, and feeding resumes as '+
       'described for moderate dehydration. Continue breastfeeding throughout. This also supplies the glucose that plain saline does not.');
-    H+=rx('Zinc','zinc sulfate',
-      (mo<6?'<b>10 mg</b> once daily':'<b>20 mg</b> once daily')+' for 10 – 14 days',
-      'Start once the child is drinking. Shortens the episode and reduces recurrence over the following months.');
+    H+=zincPanel(mo);
     H+='</div>';
 
     H+='<div class="alert a-danger"><span class="ic">⛔</span><span><b>Only plain 0.9% sodium chloride is stocked — it contains no glucose</b>'+
@@ -2558,8 +2582,7 @@ function dRun(){
         '<b>'+Math.round(wt*20)+' mL per hour</b> for 6 hours &nbsp;·&nbsp; 20 mL/kg/hr',
         'Total '+Math.round(wt*20*6)+' mL. Nelson gives this as the route when the oral one fails \u2014 before a cannula, not after it. '+
         'Reassess frequently and adjust the rate.');
-      H+=rx('Zinc','zinc sulfate',
-        (mo<6?'<b>10 mg</b> once daily':'<b>20 mg</b> once daily')+' for 10 – 14 days','');
+      H+=zincPanel(mo);
       H+='</div>';
       H+='<div class="alert a-info"><span class="ic">ℹ</span><span><b>Oral is the right route here</b>'+
          'No reason was recorded that the oral route would fail. Oral rehydration works as well as intravenous in this group, '+
@@ -2588,9 +2611,7 @@ function dRun(){
       '<b>'+lossLo+' \u2013 '+lossHi+' mL</b> for each diarrhoeal stool or vomiting episode',
       (u2?'Under 2 years':'2 years and over')+' \u2014 up to '+lossCap+' a day, for as long as the diarrhoea or vomiting continues. '+
       'Under 2 years give a teaspoon every 1 \u2013 2 minutes; older children sip from a cup.');
-    H+=rx('Zinc','zinc sulfate',
-      (mo<6?'<b>10 mg</b> once daily':'<b>20 mg</b> once daily')+' for 10 – 14 days',
-      'Reduces the duration of this episode and the chance of another in the next 2 – 3 months.');
+    H+=zincPanel(mo);
     H+=rx('Feeding','',
       'Continue breastfeeding and normal food',
       'Stopping feeds prolongs the illness. Avoid sugary drinks and undiluted juice, which make diarrhoea worse.');
@@ -2659,7 +2680,7 @@ function ivPlan(wt,deficitMl,pct,M,mo,measured){
    ISBN and copyright year are the copyright page as it stands; the chapter
    numbers and titles are the chapter openings. */
 function dRefBlock(){
-  return '<div class="ref-row" style="margin-top:0;margin-bottom:16px"><div class="ref-head"><span class="ri">'+
+  return '<div class="ref-row" style="margin-top:18px"><div class="ref-head"><span class="ri">'+
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
     '<path d="M3 4.8A2 2 0 0 1 5 3h4.2A2.8 2.8 0 0 1 12 5.8V20a2.4 2.4 0 0 0-2.4-2.4H3z"/>'+
     '<path d="M21 4.8A2 2 0 0 0 19 3h-4.2A2.8 2.8 0 0 0 12 5.8V20a2.4 2.4 0 0 1 2.4-2.4H21z"/></svg></span>'+
@@ -2683,10 +2704,10 @@ function dRefBlock(){
 function dShow(H){
   const dis='<div class="alert a-warn" style="margin-top:18px"><span class="ic">⚠</span><span>'+
     '<b>This is a draft plan, not a prescription</b>'+
-    'Built for initial assessment and treatment in primary care, from the reference set out above. The maintenance figures are Holliday-Segar, with every volume calculated for the weight entered. '+
+    'Built for initial assessment and treatment in primary care, from the reference set out below. The maintenance figures are Holliday-Segar, with every volume calculated for the weight entered. '+
     'There is no approved local protocol loaded into this tool. '+
     'Check every volume and rate against the child in front of you, and against your own protocol, before giving anything.</span></div>';
-  $('dResult').innerHTML='<div class="res-body" style="border-radius:14px">'+dRefBlock()+H+dis+'</div>';
+  $('dResult').innerHTML='<div class="res-body" style="border-radius:14px">'+H+dis+dRefBlock()+'</div>';
   $('dResult').style.display='block';
   $('dResult').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -2855,11 +2876,20 @@ function pharRx(P){
   const a=$('pharAllergy').value;
   let H='<div class="rx"><div class="rx-h">Antibiotic — group A streptococcal pharyngitis</div>';
   if(a==='none'){
-    const d=dose(P.wt,50,1,1000);
+    /* The source gives both schedules for the same 50 mg/kg/day. Twelve-hourly is
+       the regimen offered; once daily is printed under it as the compliance option. */
+    const d  = dose(P.wt,50,2,1000);
+    const d1 = dose(P.wt,50,1,1000);
     H+=rx('Amoxicillin','amoxicillin 250 mg / 5 mL suspension',
-      '<b>'+d.per+' mg once daily</b> for 10 days'+(d.capped?' (capped at the 1 g adult maximum)':''),
-      '50 mg/kg once daily. A single daily dose works as well as divided dosing here and is far easier to complete. '+
-      'Volume: '+mlOf(d.per,250)+' mL of the 250 mg/5 mL suspension per dose.', ESRC.amox_gas);
+      '<b>'+d.per+' mg every 12 hours</b> for 10 days'+(d.capped?' (daily total capped at the 1 g maximum)':''),
+      '50 mg/kg/day divided into two doses — '+d.per+' mg twice daily, '+d.day+' mg in a day. '+
+      'Volume: '+mlOf(d.per,250)+' mL of the 250 mg/5 mL suspension per dose.'+
+      '<div style="margin-top:7px;padding:8px 11px;background:#F2F8F4;border-left:3px solid #2E7D52;border-radius:0 6px 6px 0">'+
+      '<b>It may also be given once every 24 hours, to make the course easier to complete</b><br>'+
+      '<b>'+d1.per+' mg once daily</b> for 10 days — '+mlOf(d1.per,250)+' mL in a single dose. '+
+      'The source gives both schedules for the same 50 mg/kg/day. Where a twice-daily course is likely to be missed, '+
+      'the single daily dose is the better one, because finishing all ten days is what prevents rheumatic fever.</div>',
+      ESRC.amox_gas);
   }else if(a==='mild'){
     const d=dose(P.wt,30,2,1000);
     H+=rx('Cefuroxime axetil','cefuroxime axetil 125 mg/5 mL suspension',
