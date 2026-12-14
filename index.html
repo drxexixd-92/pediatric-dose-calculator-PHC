@@ -11,7 +11,6 @@
   :root{
     --navy-900:#0E2246;
     --navy-800:#13294B;
-    --navy-700:#1B3B६B;
     --navy-700:#1B3B6B;
     --navy-600:#25518C;
     --navy-600:#24528C;
@@ -47,7 +46,6 @@
 
   /* ───────── HEADER ───────── */
   header{
-    background:linear-gradient(105deg,#0C1E3F 0%,#13294B 42%,#1C3C६E 70%,#234A80 100%);
     background:linear-gradient(105deg,#0C1E3F 0%,#13294B 42%,#1C3C6E 70%,#234A80 100%);
     border-bottom:3px solid var(--gold);
     padding:26px 24px;
@@ -214,6 +212,35 @@
     margin-top:20px;padding:14px 17px;background:#F6F8FC;
     border-left:3px solid var(--blue-500);border-radius:0 8px 8px 0;
     font-size:14px;color:var(--ink-2);line-height:1.6;
+  }
+  /* ── BNFC safety panel: the same five rows, labels and colours as the
+        printed companion reference, so the two read as one document ── */
+  .bnf{margin-top:18px;border:1px solid #DCE5F2;border-radius:11px;overflow:hidden;background:#fff}
+  .bnf .bh{background:var(--navy-800);color:#fff;padding:10px 16px;display:flex;
+    align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .bnf .bh .bt{font-family:'Source Serif 4',Georgia,serif;font-size:15.4px;font-weight:600;letter-spacing:.01em;color:#fff}
+  .bnf .bh .bp{font-size:11.8px;color:#C8D2E4;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .bnf .br{display:flex;border-top:1px solid #E4EAF3;font-size:13.4px;line-height:1.56}
+  .bnf .br:first-of-type{border-top:none}
+  .bnf .br .bl{flex:0 0 132px;padding:9px 12px;font-size:10.6px;font-weight:700;letter-spacing:.07em;
+    text-transform:uppercase;color:#fff;display:flex;align-items:flex-start;line-height:1.35}
+  .bnf .br .bv{flex:1;padding:9px 15px;color:var(--ink-1)}
+  .bnf .br .bv.none{color:var(--ink-3);font-style:italic}
+  .bnf .b1 .bl{background:#8E2F26}
+  .bnf .b2 .bl{background:#9A7520}
+  .bnf .b3 .bl{background:#2C4A7C}
+  .bnf .b4 .bl{background:#2E7D52}
+  .bnf .b5 .bl{background:#5B3E8E}
+  .bnf .ctag{display:inline-block;font-size:11.2px;background:#EEF2F8;border:1px solid #DCE5F2;
+    border-radius:4px;padding:1px 6px;color:var(--navy-600);font-weight:600;margin-right:6px;
+    white-space:nowrap;font-variant-numeric:tabular-nums}
+  .bnf .bsrc{padding:8px 15px;background:#F7F9FC;border-top:1px solid #E4EAF3;
+    font-size:11.8px;color:var(--ink-3);line-height:1.5}
+  .bnf .babs{padding:11px 15px;font-size:13.2px;color:var(--ink-2);line-height:1.58}
+  @media(max-width:620px){
+    .bnf .br{flex-direction:column}
+    .bnf .br .bl{flex:none;width:100%;padding:6px 14px}
+    .bnf .br .bv{padding:9px 14px}
   }
   .alert{
     margin-top:12px;padding:13px 17px;border-radius:9px;border-left-width:4px;
@@ -530,6 +557,7 @@
   </div>
 
   <div id="gateRedirect" style="display:none"></div>
+  <div id="preStep" style="display:none"></div>
 
   <div id="result">
     <div class="res-head">
@@ -1045,10 +1073,11 @@ const FORMULARY = [
 { drug:"Amoxicillin", abx:true,
   forms:[{label:"250 mg / 5 mL suspension",mgPer5:250}],
   indications:[
-    {src:{topic:"Pediatric Community-Acquired Pneumonia", drug:"Amoxicillin", dx:"Pneumonia, community acquired — empiric therapy for presumed bacterial pneumonia (infants ≥3 months, children and adolescents)", dose:"Oral: 90 mg/kg/day in divided doses every 12 hours; maximum daily dose 4,000 mg/day"}, name:"Community-acquired pneumonia — empiric", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
+    {src:{topic:"Group A Streptococcal Tonsillopharyngitis", drug:"Amoxicillin", dx:"Streptococcus, group A; pharyngitis / tonsillitis (children and adolescents)", dose:"Oral: 50 mg/kg/day once daily or in divided doses every 12 hours for 10 days; maximum daily dose 1,000 mg/day"}, name:"Group A streptococcal pharyngitis", gated:"phar", type:"mgkgday", perKgDay:50, freq:2, maxDay:1000, days:"10", note:"Decided in the Acute pharyngitis pathway, which scores the child before any dose is released."},
+        {src:{topic:"Pediatric Community-Acquired Pneumonia", drug:"Amoxicillin", dx:"Pneumonia, community acquired — empiric therapy for presumed bacterial pneumonia (infants ≥3 months, children and adolescents)", dose:"Oral: 90 mg/kg/day in divided doses every 12 hours; maximum daily dose 4,000 mg/day"}, name:"Community-acquired pneumonia — empiric", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
      days:"5", minMo:3,
      note:"Empiric first line for uncomplicated CAP in a previously healthy, fully immunised child. Pathogen-directed and step-down regimens are not part of primary-care empiric therapy."},
-    {src:{topic:"Pediatric Acute Bacterial Rhinosinusitis", drug:"Amoxicillin", dx:"Rhinosinusitis, acute bacterial; uncomplicated — standard-dose regimen, for areas where &lt;10% of S. pneumoniae are penicillin-nonsusceptible", dose:"Oral: 45 mg/kg/day in divided doses every 12 hours; maximum dose 875 mg/dose", caveat:"The 12-month minimum age is set by this tool, not by the source. Acute bacterial rhinosinusitis cannot be diagnosed reliably in infancy, where the 10-day symptom rule that defines it is hard to apply."}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis — standard dose", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
+    {src:{topic:"Pediatric Acute Bacterial Rhinosinusitis", drug:"Amoxicillin", dx:"Rhinosinusitis, acute bacterial; uncomplicated — standard-dose regimen, for areas where &lt;10% of S. pneumoniae are penicillin-nonsusceptible", dose:"Oral: 45 mg/kg/day in divided doses every 12 hours; maximum dose 875 mg/dose", caveat:"The 12-month minimum age is set by this tool, not by the source. Acute bacterial rhinosinusitis cannot be diagnosed reliably in infancy, where the 10-day symptom rule that defines it is hard to apply."}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], pre:"sinus", name:"Acute bacterial rhinosinusitis — standard dose", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
      days:"10–14", minMo:12,
      note:"Standard dose 45 mg/kg/day in two divided doses. Reserve antibiotics for symptoms persisting beyond 10 days, severe presentation, or worsening after initial improvement."}
   ]},
@@ -1062,7 +1091,7 @@ const FORMULARY = [
     {src:{topic:"Pediatric Community-Acquired Pneumonia", drug:"Amoxicillin and clavulanate", dx:"Pneumonia, community acquired \u2014 empiric therapy (infants \u22653 months, children and adolescents)", dose:"Oral: 90 mg amoxicillin/kg/day in divided doses every 12 hours; maximum daily dose 4,000 mg amoxicillin/day. Duration: for outpatient treatment of uncomplicated disease in patients who respond, 5 days is likely adequate; a total course of 7 to 10 days may be necessary in patients who do not respond quickly or who have underlying comorbidities"}, name:"Community-acquired pneumonia \u2014 empiric", type:"mgkgday", perKgDay:90, freq:2, maxDose:2000, maxDay:4000,
      days:"5 \u00b7 7\u201310 if slow response", minMo:3,
      note:"Dose is the AMOXICILLIN component, 90 mg/kg/day in two divided doses. Give with food. Diarrhoea is the usual dose-limiting effect."},
-    {src:{topic:"Rhinosinusitis in Children", ref:"Saudi MOH protocol", drug:"Amoxicillin-clavulanate", dx:"Rhinosinusitis in children \u2014 mild / moderate disease, initial therapy", dose:"Amoxicillin-clavulanate 45 mg/kg per day orally divided in 2 doses (maximum 1.75 g/day) for 10\u201314 days", caveat:"Saudi MOH protocol. Second-line therapy for a child who worsens within three days or fails to improve after three days, and in whom no pathogen is identified, is amoxicillin-clavulanate 90 mg/kg per day divided in 2 doses (maximum 4 g/day) for 10\u201314 days"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
+    {src:{topic:"Rhinosinusitis in Children", ref:"Saudi MOH protocol", drug:"Amoxicillin-clavulanate", dx:"Rhinosinusitis in children \u2014 mild / moderate disease, initial therapy", dose:"Amoxicillin-clavulanate 45 mg/kg per day orally divided in 2 doses (maximum 1.75 g/day) for 10\u201314 days", caveat:"Saudi MOH protocol. Second-line therapy for a child who worsens within three days or fails to improve after three days, and in whom no pathogen is identified, is amoxicillin-clavulanate 90 mg/kg per day divided in 2 doses (maximum 4 g/day) for 10\u201314 days"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], pre:"sinus", name:"Acute bacterial rhinosinusitis", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
      days:"10\u201314", minMo:12,
      note:"Dose is the amoxicillin component, 45 mg/kg/day in two divided doses. Give with food. If the child worsens within 3 days, or has not improved after 3 days, the protocol steps up to 90 mg/kg/day in two divided doses for 10\u201314 days."},
     {src:{topic:"Pediatric Urinary Tract Infections", drug:"Amoxicillin and clavulanate", dx:"Urinary tract infection (infants ≥2 months, children and adolescents)", dose:"Oral: 20 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours; maximum daily dose 1,750 mg/day. Typical duration 7 to 14 days, though it may be as short as 3 to 5 days for uncomplicated cystitis in patients ≥2 years"}, side:UTI_SIDE, name:"Urinary tract infection", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
@@ -1079,7 +1108,8 @@ const FORMULARY = [
 { drug:"Azithromycin", abx:true,
   forms:[{label:"200 mg / 5 mL powder for suspension — Wasfaty",mgPer5:200}],
   indications:[
-    {src:{topic:"Pediatric Community-Acquired Pneumonia — Atypical Pathogens", drug:"Azithromycin (systemic)", dx:"Pneumonia, community acquired — presumed atypical pneumonia or proven C. pneumoniae or M. pneumoniae infection; three-day regimen (infants, children and adolescents)", dose:"Oral: 10 mg/kg/dose once daily for 3 days; maximum dose 500 mg/dose. Longer durations have also been reported, eg 5 to 7 days, typically in more severe or refractory cases", caveat:"The 6-month minimum age is set by this tool, not by the source, which states infants, children and adolescents without a floor."}, name:"Atypical pneumonia — 3-day course", type:"mgkgday", perKgDay:10, freq:1, maxDose:500, maxDay:500,
+    {src:{topic:"Group A Streptococcal Tonsillopharyngitis", drug:"Azithromycin (systemic)", dx:"Streptococcus, group A; pharyngitis / tonsillitis \u2014 alternative agent for severe penicillin allergy; five-day regimen (children and adolescents)", dose:"Oral: 12 mg/kg/dose once daily for 5 days; maximum dose 500 mg/dose. Doses of at least 60 mg/kg per treatment course are preferred due to higher efficacy"}, name:"Group A streptococcal pharyngitis", gated:"phar", type:"mgkgday", perKgDay:12, freq:1, maxDose:500, days:"5", note:"Decided in the Acute pharyngitis pathway. Offered there only for an immediate-type penicillin allergy."},
+        {src:{topic:"Pediatric Community-Acquired Pneumonia — Atypical Pathogens", drug:"Azithromycin (systemic)", dx:"Pneumonia, community acquired — presumed atypical pneumonia or proven C. pneumoniae or M. pneumoniae infection; three-day regimen (infants, children and adolescents)", dose:"Oral: 10 mg/kg/dose once daily for 3 days; maximum dose 500 mg/dose. Longer durations have also been reported, eg 5 to 7 days, typically in more severe or refractory cases", caveat:"The 6-month minimum age is set by this tool, not by the source, which states infants, children and adolescents without a floor."}, name:"Atypical pneumonia — 3-day course", type:"mgkgday", perKgDay:10, freq:1, maxDose:500, maxDay:500,
      days:"3", minMo:6,
      note:"10 mg/kg once daily for 3 days — one fixed number each day. The 5-day alternative uses 10 mg/kg on day 1 then 5 mg/kg on days 2–5, which is two different doses and a common dispensing error."}
   ]},
@@ -1098,7 +1128,8 @@ const FORMULARY = [
 { drug:"Cefuroxime axetil", abx:true,
   forms:[{label:"125 mg / 5 mL suspension",mgPer5:125}],
   indications:[
-    {src:{topic:"Pediatric Acute Bacterial Sinusitis", ref:"Amboss", drug:"Cefuroxime", dx:"Acute bacterial sinusitis, age 3 months \u2013 12 years", dose:"Oral: mild-to-moderate infection beyond the neonatal period \u2014 20 to 30 mg/kg/day orally, divided every 12 hours; maximum 1 g/day. Acute bacterial sinusitis, age 3 months to 12 years: 250 mg orally every 12 hours for 10 days", caveat:"The Saudi MOH rhinosinusitis protocol places cefuroxime in the penicillin-allergy branch at 30 mg/kg/day in 2 divided doses, maximum 500 mg per dose, for 10\u201314 days \u2014 with or without clindamycin, which is not on the Wasfaty formulary. Levofloxacin, listed there as initial therapy for that group, is deliberately not offered in this tool"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], name:"Acute bacterial rhinosinusitis", type:"mgkgday", perKgDay:30, freq:2, maxDose:500, maxDay:1000,
+    {name:"Group A streptococcal pharyngitis", gated:"phar", type:"mgkgday", perKgDay:30, freq:2, maxDay:1000, days:"10", note:"Decided in the Acute pharyngitis pathway. Offered there only where the penicillin reaction was a delayed rash."},
+        {src:{topic:"Pediatric Acute Bacterial Sinusitis", ref:"Amboss", drug:"Cefuroxime", dx:"Acute bacterial sinusitis, age 3 months \u2013 12 years", dose:"Oral: mild-to-moderate infection beyond the neonatal period \u2014 20 to 30 mg/kg/day orally, divided every 12 hours; maximum 1 g/day. Acute bacterial sinusitis, age 3 months to 12 years: 250 mg orally every 12 hours for 10 days", caveat:"The Saudi MOH rhinosinusitis protocol places cefuroxime in the penicillin-allergy branch at 30 mg/kg/day in 2 divided doses, maximum 500 mg per dose, for 10\u201314 days \u2014 with or without clindamycin, which is not on the Wasfaty formulary. Levofloxacin, listed there as initial therapy for that group, is deliberately not offered in this tool"}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], pre:"sinus", name:"Acute bacterial rhinosinusitis", type:"mgkgday", perKgDay:30, freq:2, maxDose:500, maxDay:1000,
      days:"10\u201314", minMo:3,
      note:"For a child with penicillin allergy. Take with food to improve absorption. The suspension tastes bitter \u2014 a common reason a course is not finished."},
     {src:{topic:"Pediatric Acute Otitis Media", ref:"Amboss", drug:"Cefuroxime", dx:"Acute otitis media, age 3 months \u2013 12 years", dose:"Oral: 250 mg every 12 hours for 10 days (tablets, for children able to swallow tablets whole). Mild-to-moderate infection beyond the neonatal period: 20 to 30 mg/kg/day orally, divided every 12 hours; maximum 1 g/day. A 5-day regimen has been given, but the AAP does not recommend oral anti-infective regimens of under 10 days in children under 2 years or in patients with severe symptoms"}, name:"Acute otitis media", gated:"ent", type:"mgkgday", perKgDay:30, freq:2, maxDose:500, maxDay:1000, days:"10", minMo:3,
@@ -1312,6 +1343,7 @@ function buildPrep(){
 
 $('med').addEventListener('change',function(){
   buildPrep();
+  resetSinus();
   if($('gateRedirect')) $('gateRedirect').style.display='none';
   const s=$('dx'); s.innerHTML='<option value="">-- Select indication --</option>';
   $('result').style.display='none';
@@ -1322,7 +1354,7 @@ $('med').addEventListener('change',function(){
   });
   if(s.options.length===2) s.selectedIndex=1;      // single indication → preselect
 });
-$('dx').addEventListener('change',()=>{$('result').style.display='none';if($('gateRedirect'))$('gateRedirect').style.display='none'});
+$('dx').addEventListener('change',()=>{$('result').style.display='none';resetSinus();if($('gateRedirect'))$('gateRedirect').style.display='none'});
 $('prep').addEventListener('change',()=>{$('result').style.display='none';if($('gateRedirect'))$('gateRedirect').style.display='none'});
 
 /* ═══════════════════ AGE: one value + a Years / Months switch ═══════════════════ */
@@ -1372,6 +1404,8 @@ function jumpToDrug(rx){
   $('med').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
+function resetSinus(){ SINUS_READY=false; const e=$('preStep'); if(e){e.style.display='none'; e.innerHTML='';} }
+
 function calculate(){
   const mi=$('med').value, ii=$('dx').value;
   if(mi===''){alert('Please select a medication.');return}
@@ -1388,18 +1422,37 @@ function calculate(){
 
   const med=FORMULARY[mi], ind=med.indications[ii];
 
-  if(ind.gated==='ent'){
-    const what = 'acute otitis media';
-    const tab  = 'Ear pain / acute otitis media';
+  /* Indications whose decision precedes the dose. The calculator must not become a
+     back door around the pathway that makes that decision. */
+  const GATES={
+    ent:{mode:'aom', tab:'Ear pain / acute otitis media',
+      why:'Most children with acute otitis media do not need an antibiotic, so the dose for this indication '+
+          'is not released on its own.'},
+    phar:{mode:'phar', tab:'Acute pharyngitis',
+      why:'Most sore throats in children are viral, so the dose for this indication is not released on its own.'}
+  };
+  /* The pre-step runs before anything is dosed, and only until it has been settled. */
+  if(ind.pre==='sinus' && !SINUS_READY){
+    $('result').style.display='none';
+    $('gateRedirect').style.display='none';
+    $('preStep').innerHTML = sinusPanel();
+    $('preStep').style.display='block';
+    buildYN();
+    $('preStep').scrollIntoView({behavior:'smooth',block:'nearest'});
+    return;
+  }
+
+  if(GATES[ind.gated]){
+    const G = GATES[ind.gated];
     $('result').style.display='none';
     $('gateRedirect').innerHTML =
       '<div class="chk" style="border-left-color:var(--gold);background:#FCFAF4">'+
       '<h4 style="color:#8A6400">This one is decided before it is dosed</h4>'+
       '<div style="font-size:13.3px;color:var(--ink-2);line-height:1.6;margin-bottom:11px">'+
-      'Most children with '+what+' do not need an antibiotic, so the dose for this indication is not released on its own. '+
-      'The '+tab+' pathway assesses the child first and gives the dose only where treatment is indicated \u2014 '+
+      G.why+' '+
+      'The '+G.tab+' pathway assesses the child first and gives the dose only where treatment is indicated \u2014 '+
       'and it picks the drug from the allergy history and what Wasfaty stocks.</div>'+
-      '<button class="fig-btn" onclick="setMode(\'aom\')">'+
+      '<button class="fig-btn" onclick="setMode(\''+G.mode+'\')">'+
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+
       '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'+
       'Open the pathway</button></div>';
@@ -1475,6 +1528,12 @@ function calculate(){
     'difficulty breathing, collapse, or hives within an hour of a dose point to an IgE-mediated allergy and rule out the whole class. '+
     'Ask also whether the reaction needed treatment or admission, and whether any antibiotic has been tolerated since. '+
     'A clinic visit is not the place to remove an allergy label \u2014 if the history is unclear, treat the label as real and choose another class.']);
+  /* Carry the pre-step decision onto the result, so the dose is not read as "start now". */
+  if(ind.pre==='sinus' && SINUS_READY==='backup')
+    alerts.unshift(['warn','This is a back-up prescription, not a course to start today',
+      'The pre-step recorded a decision to observe for three more days. Give the family the prescription and the '+
+      'rule for filling it: <b>only if symptoms worsen, or do not improve</b>, over those three days. '+
+      'About half of children with acute bacterial sinusitis recover without an antibiotic.']);
   if(ind.ask) alerts.push(['danger','Ask before you prescribe','<ul style="margin:6px 0 0 16px;padding:0">'+
     ind.ask.map(q=>'<li style="margin-bottom:5px">'+q+'</li>').join('')+'</ul>']);
   if(ind.refer) alerts.push(['danger','Refer urgently if any of these is present',
@@ -1621,6 +1680,259 @@ function pickBand(bands,ageMo,wt){
   return bands.find(ok) || bands.find(b=>ageMo<=b.maxMo) || bands[bands.length-1];
 }
 function fmtNum(n){ return typeof n==='number' ? n.toLocaleString('en-US') : n; }
+
+/* ═══════════ BNFC safety set ═══════════
+   Every string below was read from BNF for Children 2020-2021 and checked against
+   the page named in each entry. The side-effect filter is BNFC's own: only its
+   "Common or very common" band is carried. Where BNFC puts the common effects in
+   the drug-class entry rather than the drug monograph, the class is named, because
+   attributing a class list to one drug would misquote the source.
+   Generated from bnfc/common.py — the same strings as companion reference 10. */
+const BNFC_CLS = {
+ "Penicillins": {
+  "page": 367,
+  "common": "Diarrhoea · hypersensitivity · nausea · skin reactions · thrombocytopenia · vomiting",
+  "cautions": "History of allergy",
+  "note": "Diarrhoea frequently occurs during oral penicillin therapy. It is most common with broad-spectrum penicillins, which can cause antibiotic-associated colitis."
+ },
+ "Cephalosporins": {
+  "page": 338,
+  "common": "Abdominal pain · diarrhoea · dizziness · eosinophilia · headache · leucopenia · nausea · neutropenia · skin reactions · thrombocytopenia · vomiting · vulvovaginal candidiasis",
+  "cautions": "",
+  "note": "Contra-indicated in cephalosporin hypersensitivity. About 0.5–6.5% of penicillin-sensitive patients will also be allergic to the cephalosporins; patients with a history of immediate hypersensitivity to penicillin should not receive a cephalosporin."
+ },
+ "Macrolides": {
+  "page": 352,
+  "common": "Appetite decreased · diarrhoea · dizziness · gastrointestinal discomfort · headache · hearing impairment · insomnia · nausea · pancreatitis · paraesthesia · skin reactions · taste altered · vasodilation · vision disorders · vomiting",
+  "cautions": "Electrolyte disturbances (predisposition to QT interval prolongation) · may aggravate myasthenia gravis · predisposition to QT interval prolongation",
+  "note": "This is the band for the macrolide class as a whole, which in BNFC pools erythromycin and clarithromycin with azithromycin. Azithromycin's own monograph lists only arthralgia as common or very common."
+ }
+};
+const BNFC = {
+ "Paracetamol (Acetaminophen)": {
+  "bnf": "Paracetamol",
+  "page": 288,
+  "contra_none": "BNFC lists none.",
+  "check": "Check when paracetamol was last given and the cumulative dose over the previous 24 hours · body-weight under 50 kg · chronic malnutrition or dehydration · hepatocellular insufficiency",
+  "common_none": "BNFC lists none in the common band for the oral route.",
+  "family": "Do not give any other paracetamol-containing product at the same time. Keep to the stated interval and the 24-hour maximum."
+ },
+ "Ibuprofen": {
+  "bnf": "Ibuprofen",
+  "page": 703,
+  "contra": "Varicella (chickenpox) infection · active gastro-intestinal bleeding or ulceration · severe heart failure · previous hypersensitivity to aspirin or any other NSAID",
+  "check": "Dehydration (risk of renal impairment) · asthma and allergic disorders · history of gastro-intestinal disorders · cardiac or renal impairment",
+  "common_none": "BNFC lists none in the common band; its highest band here is uncommon — gastro-intestinal discomfort, headache, nausea and skin reactions.",
+  "family": "Give with or after food. Stop and seek review if a rash appears. Keep fluids up, especially while the child is vomiting or has diarrhoea."
+ },
+ "Amoxicillin": {
+  "bnf": "Amoxicillin",
+  "page": 368,
+  "contra_none": "No drug-specific contra-indications; penicillin hypersensitivity applies.",
+  "check": "Glandular fever — erythematous rashes are common and are not penicillin allergy · maintain adequate hydration with high doses",
+  "family": "Shake the bottle and use the pipette supplied. Loose stools are common and usually settle. Finish the course. A rash that comes with swelling or breathlessness needs urgent review.",
+  "cls": "Penicillins"
+ },
+ "Co-Amoxiclav (Amoxicillin–Clavulanate)": {
+  "bnf": "Co-amoxiclav",
+  "page": 372,
+  "contra": "Previous jaundice or hepatic dysfunction associated with co-amoxiclav or with any penicillin",
+  "check": "Glandular fever (erythematous rashes common) · maintain adequate hydration with high doses",
+  "common": "Increased risk of infection",
+  "family": "Diarrhoea is the usual complaint and is more frequent than with amoxicillin alone. Give with food. Report yellowing of the eyes or skin, which can appear weeks after the course.",
+  "serious": "BNFC notes hepatic events have rarely been reported in children, and may appear several weeks after the course is finished.",
+  "cls": "Penicillins"
+ },
+ "Azithromycin": {
+  "bnf": "Azithromycin",
+  "page": 354,
+  "contra_none": "No drug-specific contra-indications.",
+  "check": "Predisposition to QT-interval prolongation, including electrolyte disturbance",
+  "common": "Arthralgia",
+  "family": "Once daily, at the same time each day. Stomach upset and loose stools are the usual effects.",
+  "cls": "Macrolides"
+ },
+ "Cefalexin": {
+  "bnf": "Cefalexin",
+  "page": 339,
+  "contra": "Cephalosporin hypersensitivity · immediate hypersensitivity to penicillin",
+  "check_none": "No drug-specific cautions beyond the class allergy guidance.",
+  "family": "Loose stools and stomach upset are the usual effects. Finish the course.",
+  "cls": "Cephalosporins"
+ },
+ "Cefuroxime axetil": {
+  "bnf": "Cefuroxime",
+  "page": 341,
+  "contra": "Cephalosporin hypersensitivity · immediate hypersensitivity to penicillin",
+  "check_none": "No drug-specific cautions beyond the class allergy guidance.",
+  "common": "Increased risk of infection",
+  "family": "Must be given with food — absorption is poor on an empty stomach. The tablets taste bitter; do not crush them.",
+  "cls": "Cephalosporins"
+ },
+ "Cefixime": {
+  "bnf": "Cefixime",
+  "page": 342,
+  "contra": "Cephalosporin hypersensitivity · immediate hypersensitivity to penicillin",
+  "check": "Licensed for acute infections only",
+  "common_none": "BNFC's list for cefixime is ungraded, so nothing falls in the common band.",
+  "family": "Once daily. Loose stools are the usual effect.",
+  "cls": "Cephalosporins"
+ },
+ "Co-Trimoxazole (Sulfamethoxazole–Trimethoprim)": {
+  "bnf": "Co-trimoxazole",
+  "page": 378,
+  "contra": "Acute porphyrias · infants under 6 weeks · blood disorders, unless under specialist supervision",
+  "check": "G6PD deficiency (risk of haemolytic anaemia) · asthma · maintain adequate fluid intake · predisposition to folate deficiency or to hyperkalaemia",
+  "common": "Diarrhoea · electrolyte imbalance · fungal overgrowth · headache · nausea · skin reactions",
+  "family": "Keep fluids up throughout the course. Stop and seek review at once for any rash, mouth ulcers, sore throat or bruising.",
+  "serious": "BNFC restricts co-trimoxazole: it should be used in urinary-tract infection only where there is bacteriological evidence of sensitivity and good reason to prefer it to a single antibacterial, and in acute otitis media only where there is good reason to prefer it."
+ },
+ "Metronidazole": {
+  "bnf": "Metronidazole",
+  "page": 358,
+  "contra_none": "BNFC lists no systemic contra-indications.",
+  "check_none": "BNFC lists cautions only for the vaginal route, which the tool does not use.",
+  "common": "Dry mouth · myalgia · nausea · oral disorders · taste altered · vomiting",
+  "family": "A metallic taste and dry mouth are expected. Urine may darken — this is harmless. Avoid alcohol-containing preparations during the course and for 48 hours after."
+ },
+ "Cetirizine": {
+  "bnf": "Cetirizine hydrochloride",
+  "page": 186,
+  "contra_none": "BNFC lists none.",
+  "check": "Epilepsy",
+  "common_none": "BNFC lists none in the common band; drowsiness sits under frequency not known.",
+  "family": "Drowsiness is uncommon but can happen and may affect cycling, driving or school tasks. Not licensed under 2 years."
+ },
+ "Ondansetron": {
+  "bnf": "Ondansetron",
+  "page": 286,
+  "contra": "Congenital long QT syndrome",
+  "check": "Susceptibility to QT-interval prolongation, including electrolyte disturbance · subacute intestinal obstruction",
+  "common": "Constipation · feeling hot · headache · sensation abnormal",
+  "family": "Constipation and headache are the usual effects. Show the carer how to use the orodispersible film or tablet.",
+  "serious": "MHRA/CHM, January 2020 — a small increased risk of oral clefts after use in the first 12 weeks of pregnancy. This applies to any adolescent girl who could be pregnant."
+ },
+ "Domperidone": {
+  "bnf": "Domperidone",
+  "page": 283,
+  "contra": "Cardiac disease or any condition where cardiac conduction is or could be impaired · gastro-intestinal haemorrhage, obstruction or perforation · prolactinoma",
+  "check": "Moderate to severe hepatic impairment — avoid · renal impairment — reduce the frequency",
+  "common": "Dry mouth",
+  "family": "Teach the family to recognise palpitations or fainting and to seek medical attention if either develops.",
+  "serious": "MHRA/CHM, updated December 2019 — no longer indicated for nausea and vomiting in children under 12 years or under 35 kg. Treatment should not usually exceed 1 week. Sudden cardiac death is listed under frequency not known."
+ },
+ "Permethrin 5% lotion": {
+  "bnf": "Permethrin",
+  "page": 780,
+  "contra_none": "BNFC lists none.",
+  "check": "Do not apply to broken or secondarily infected skin · avoid contact with the eyes · medical supervision required from 2 months to 2 years",
+  "common_none": "BNFC's list is ungraded: scalp irritation and skin reactions.",
+  "family": "Expect some stinging on application. Itching can continue for up to two weeks after successful treatment and does not mean the scabies is still active.",
+  "serious": "MHRA/CHM, March 2018 — risk of serious burns if treated hair is exposed to open flames or other sources of ignition."
+ },
+ "Dimeticone 92%": {
+  "bnf": "Dimeticone",
+  "page": 780,
+  "contra_none": "BNFC lists none.",
+  "check": "Avoid contact with the eyes · medical supervision required under 6 months",
+  "common_none": "BNFC's list is ungraded: scalp changes, skin reactions and eye irritation.",
+  "family": "Keep treated hair away from flames, cigarettes and hair dryers until it has been washed.",
+  "serious": "MHRA/CHM, March 2018 — risk of serious burns if treated hair is exposed to open flames or other sources of ignition."
+ },
+ "Mebendazole": {
+  "bnf": "Mebendazole",
+  "page": 417,
+  "contra_none": "BNFC lists none.",
+  "check_none": "BNFC lists none.",
+  "common": "Gastrointestinal discomfort",
+  "family": "Treat the whole household at the same time. Wash bedding and nightwear, and keep nails short. Not licensed under 2 years."
+ },
+ "Nystatin": {
+  "bnf": "Nystatin",
+  "page": 763,
+  "contra_none": "BNFC lists none.",
+  "check_none": "BNFC lists none.",
+  "common_none": "BNFC lists no side-effects at all for oral nystatin.",
+  "family": "Give after feeds and hold it in the mouth as long as possible. Continue for 48 hours after the lesions clear."
+ },
+ "Lactulose": {
+  "bnf": "Lactulose",
+  "page": 47,
+  "contra": "Galactosaemia · intestinal obstruction",
+  "check": "Lactose intolerance",
+  "common": "Abdominal pain · diarrhoea · flatulence · nausea · vomiting",
+  "family": "Wind and cramping are common in the first few days and usually settle. It may take 48 hours to work. Keep fluids up."
+ },
+ "Simethicone": {
+  "bnf": "Simeticone",
+  "page": 57,
+  "contra_none": "BNFC lists none.",
+  "check_none": "BNFC lists none.",
+  "common_none": "BNFC lists no side-effects.",
+  "family": "Give with or after feeds."
+ },
+ "Vitamin D3 (Colecalciferol)": {
+  "bnf": "Colecalciferol",
+  "page": 663,
+  "contra": "Hypercalcaemia · hypercalciuria · metastatic calcification",
+  "check": "Take care to ensure correct dose in infants · nephrolithiasis · renal impairment",
+  "common_none": "BNFC lists none in the common band.",
+  "family": "A daily dose, long term. Do not add other vitamin D products on top."
+ },
+ "Iron (as ferric hydroxide polymaltose)": {
+  "absent": "BNFC has no monograph for this salt. Its iron entries are ferrous sulfate, ferrous fumarate and sodium feredetate, whose common effects are constipation, diarrhoea, dark stools, nausea and gastro-intestinal discomfort. Carrying those across would be attributing one salt's data to another."
+ },
+ "Dextromethorphan": {
+  "absent": "No BNFC monograph. BNFC advises that cough preparations containing it are not recommended in children, so the source offers no safety set to display."
+ },
+ "Guaifenesin + Dextromethorphan": {
+  "absent": "No BNFC monograph for either component as a children's cough preparation, for the same reason."
+ }
+};
+
+/* Renders the BNFC safety set for one drug, in the same five rows as the
+   printed companion reference. Returns '' when the drug has no entry at all,
+   so a missing key can never be mistaken for "nothing to warn about". */
+function bnfRow(cls,label,val,none){
+  if(val)  return '<div class="br '+cls+'"><div class="bl">'+label+'</div><div class="bv">'+val+'</div></div>';
+  if(none) return '<div class="br '+cls+'"><div class="bl">'+label+'</div><div class="bv none">'+none+'</div></div>';
+  return '';
+}
+function bnfPanel(drugName){
+  const e=BNFC[drugName];
+  if(!e) return '';
+  if(e.absent){
+    return '<div class="bnf"><div class="bh"><span class="bt">Safety — BNF for Children</span>'+
+      '<span class="bp">no monograph</span></div>'+
+      '<div class="babs">'+e.absent+'</div></div>';
+  }
+  let rows='';
+  rows+=bnfRow('b1','Do not give if', e.contra, e.contra_none);
+  rows+=bnfRow('b2','Check first',    e.check,  e.check_none);
+
+  /* BNFC files the common effects of most antibacterials under the drug class,
+     not the drug. Each line is tagged with the entry it was read from. */
+  let common='';
+  if(e.cls && BNFC_CLS[e.cls]){
+    const c=BNFC_CLS[e.cls];
+    common='<span class="ctag">'+e.cls+' class · p.'+c.page+'</span>'+c.common;
+    if(e.common) common+='<br><span class="ctag">'+e.bnf+' itself</span>'+e.common;
+  } else {
+    common=e.common||'';
+  }
+  rows+=bnfRow('b3','Common effects', common, e.cls?'':e.common_none);
+  rows+=bnfRow('b4','Tell the family', e.family);
+  rows+=bnfRow('b5','Serious — act on it', e.serious);
+
+  let src='BNF for Children 2020–2021 — '+e.bnf+', p.'+e.page+'. '+
+    'Side-effects are BNFC’s <b>common or very common</b> band only; its uncommon, rare and '+
+    'frequency-not-known bands are not shown.';
+  if(e.cls && BNFC_CLS[e.cls]) src+=' '+BNFC_CLS[e.cls].note;
+
+  return '<div class="bnf"><div class="bh"><span class="bt">Safety — BNF for Children</span>'+
+    '<span class="bp">p.'+e.page+' · '+e.bnf+'</span></div>'+
+    rows+'<div class="bsrc">'+src+'</div></div>';
+}
 
 /* the reference, as a panel that opens */
 function refBlock(src){
@@ -1862,6 +2174,7 @@ function render(med,ind,perDose,unit,freq,daily,mgkgday,band,vols,alerts,steps,w
   })();
 
   $('rNote').innerHTML=(ind.side||'')+(ind.note?'<div class="note-row">'+ind.note+'</div>':'')+
+    bnfPanel(med.drug)+
     (ind.src?refBlock(ind.src):'');
 
   const ic={danger:'⛔',warn:'⚠',info:'ℹ'};
@@ -1904,6 +2217,131 @@ function setMode(m){
 }
 
 /* ---------- yes / no toggles ---------- */
+/* ══════════ Pre-step: decide before the antibiotic is released ══════════
+   Nelson Ch. 429 defines acute bacterial sinusitis by one of three patterns and
+   leaves a real choice between treating now and observing three more days.
+   The calculator must not hand over a dose before that is settled. */
+const SINUS_Q = {
+  flags:[
+    ['sEye','Swelling or redness around the eye, proptosis, double vision, impaired eye movements, eye pain or reduced visual acuity'],
+    ['sNeuro','Altered mental status, neck stiffness, severe headache or focal neurological findings']
+  ],
+  criteria:[
+    ['sPersist','Nasal discharge or daytime cough for <b>more than 10 days</b>, with no improvement'],
+    ['sWorse','<b>Improved, then suddenly worse again</b> — new fever, nasal discharge or daytime cough'],
+    ['sSevere','<b>Temperature 39 °C or above with purulent nasal discharge</b>, for 3 – 4 consecutive days']
+  ],
+  noObs:[
+    ['sAbx30','An antibiotic in the <b>past 30 days</b> for these symptoms'],
+    ['sUnder','Underlying condition — cystic fibrosis, primary ciliary dyskinesia or immunoglobulin deficiency']
+  ]
+};
+let SINUS_READY=false;              /* set when the user chooses to treat now */
+
+function qrows(list){
+  return list.map(([f,t])=>'<div class="qrow"><label class="qt">'+t+'</label>'+
+    '<span class="yn" data-f="'+f+'"></span></div>').join('');
+}
+function sinusPanel(){
+  const Q=SINUS_Q;
+  return '<div class="chk" style="border-left-color:var(--gold);background:#FCFAF4">'+
+    '<h4 style="color:#8A6400">Decide before the antibiotic</h4>'+
+    '<div style="font-size:13.3px;color:var(--ink-2);line-height:1.6;margin-bottom:4px">'+
+    'About half of children with acute bacterial sinusitis recover without an antibiotic, and the diagnosis '+
+    'overlaps heavily with the common cold. Answer these before the dose is released.</div></div>'+
+
+    '<div class="step-head" style="margin-top:18px"><div><h3>1 · Stop and transfer</h3>'+
+    '<div class="hint">Orbital and intracranial complications progress rapidly — any one ends the pathway</div></div></div>'+
+    qrows(Q.flags)+
+
+    '<div class="step-head" style="margin-top:22px"><div><h3>2 · Does this meet the definition</h3>'+
+    '<div class="hint">Nelson defines it by any one of three patterns — any one is enough</div></div></div>'+
+    qrows(Q.criteria)+
+
+    '<div class="step-head" style="margin-top:22px"><div><h3>3 · Is observation allowed</h3>'+
+    '<div class="hint">Either excludes the observation option and treatment starts now</div></div></div>'+
+    qrows(Q.noObs)+
+
+    '<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">'+
+    '<button class="btn-calc" style="flex:1;min-width:210px" onclick="sinusDecide()">Check</button></div>'+
+    '<div id="sinusOut" style="margin-top:16px"></div>';
+}
+
+function sinusDecide(){
+  const Q=SINUS_Q, out=$('sinusOut');
+  const unanswered=[...Q.flags,...Q.criteria,...Q.noObs].filter(([f])=>YN[f]===undefined);
+  if(unanswered.length){
+    out.innerHTML='<div class="alert a-warn"><span class="ic">⚠</span><span>'+
+      '<b>'+unanswered.length+' question'+(unanswered.length>1?'s':'')+' still unanswered</b>'+
+      'Answer every row before the dose can be released.</span></div>';
+    return;
+  }
+  /* 1 — red flags */
+  if(Q.flags.some(([f])=>YN[f])){
+    out.innerHTML='<div class="alert a-danger"><span class="ic">⛔</span><span>'+
+      '<b>Transfer — do not treat here</b>'+
+      'Orbital or intracranial complications of acute bacterial sinusitis progress rapidly and need intravenous '+
+      'antibiotics, imaging and specialist assessment. No oral dose is released.'+
+      '<div style="margin-top:7px;font-size:12.4px;color:var(--ink-3)">'+
+      'Nelson Textbook of Pediatrics, 22nd edition — Chapter 429, Complications.</div></span></div>';
+    SINUS_READY=false; return;
+  }
+  /* 2 — the definition */
+  const met=Q.criteria.filter(([f])=>YN[f]).length;
+  if(met===0){
+    out.innerHTML='<div class="alert a-ok"><span class="ic">✓</span><span>'+
+      '<b>This looks like a viral upper respiratory infection</b>'+
+      'None of the three patterns that define acute bacterial sinusitis is present, so no antibiotic is indicated '+
+      'and no dose is released. Viral symptoms usually settle within 10 – 14 days, and about 1 in 10 children still '+
+      'have symptoms at 14 days. Review if the discharge or cough passes 10 days without improving, if the child '+
+      'improves and then worsens again, or if fever reaches 39 °C with purulent discharge for 3 – 4 days.'+
+      '<div style="margin-top:7px;font-size:12.4px;color:var(--ink-3)">'+
+      'Nelson Textbook of Pediatrics, 22nd edition — Chapter 429, Diagnosis.</div></span></div>';
+    SINUS_READY=false; return;
+  }
+  /* 3 — treat now, or observe */
+  const blocked = Q.noObs.some(([f])=>YN[f]);
+  const why = blocked
+    ? (YN['sAbx30'] && YN['sUnder'] ? 'an antibiotic in the past 30 days and an underlying condition'
+       : (YN['sAbx30'] ? 'an antibiotic in the past 30 days' : 'an underlying condition'))
+    : '';
+  let h='<div class="alert a-warn"><span class="ic">✓</span><span>'+
+    '<b>'+met+' of 3 criteria met — acute bacterial sinusitis</b>'+
+    'The definition is satisfied. Nelson still leaves a choice here: antibiotic treatment is of uncertain benefit, '+
+    'and about 50% of children recover without one.</span></div>';
+  if(blocked){
+    h+='<div class="alert a-danger"><span class="ic">⚑</span><span>'+
+      '<b>Observation is not an option for this child</b>'+
+      'Nelson advises against continued observation where there has been '+why+'. Treat now.'+
+      '</span></div>'+
+      '<button class="btn-calc" style="width:100%;margin-top:14px" onclick="sinusRelease()">'+
+      'Release the dose</button>';
+  } else {
+    h+='<div style="display:grid;gap:11px;margin-top:14px">'+
+      '<div class="chk"><h4>Option A · Observe for 3 more days</h4>'+
+      '<div style="font-size:13.2px;color:var(--ink-2);line-height:1.6">'+
+      'Give a back-up prescription and a clear return rule: fill it <b>if symptoms worsen or do not improve</b> '+
+      'over the next three days. This is the option that spares the antibiotic in the half who recover without it.'+
+      '</div><button class="fig-btn" style="margin-top:10px" onclick="sinusRelease(1)">'+
+      'Release the dose as a back-up prescription</button></div>'+
+      '<div class="chk"><h4>Option B · Start the antibiotic now</h4>'+
+      '<div style="font-size:13.2px;color:var(--ink-2);line-height:1.6">'+
+      'Equally supported by the guideline where the clinician or family prefers it.'+
+      '</div><button class="fig-btn" style="margin-top:10px" onclick="sinusRelease()">'+
+      'Release the dose</button></div></div>';
+  }
+  h+='<div style="margin-top:12px;font-size:12.4px;color:var(--ink-3)">'+
+     'Nelson Textbook of Pediatrics, 22nd edition — Chapter 429, Treatment.</div>';
+  out.innerHTML=h;
+  SINUS_READY=false;
+}
+
+function sinusRelease(backup){
+  SINUS_READY = backup ? 'backup' : true;
+  $('preStep').style.display='none';
+  calculate();
+}
+
 function buildYN(){
   document.querySelectorAll('.yn').forEach(el=>{
     if(el.dataset.built) return;
@@ -2749,6 +3187,31 @@ function eCheck(w){
   return {mo:mo,wt:wt};
 }
 /* cap a weight-based daily dose, then split it */
+/* The millilitre working, in the same table the calculator section uses, so a
+   prescriber reads one layout everywhere. mgPer5 is the strength per 5 mL.
+   freq is doses per day; pass 0 where the schedule is not a simple daily one. */
+function volPanel(prepLabel, mgPer5, mgPerDose, freq, note){
+  if(!(mgPer5>0) || !(mgPerDose>0)) return '';
+  const perMl   = mgPer5/5;
+  const ml      = Math.round((mgPerDose/perMl)*10)/10;
+  const actual  = Math.round(ml*perMl*100)/100;
+  const off     = Math.abs(actual-mgPerDose)/mgPerDose;
+  const HRS={1:'once daily',2:'every 12 hours',3:'every 8 hours',4:'every 6 hours'};
+  let h='<table class="vol-table"><caption>How much to give, in millilitres</caption>'+
+    '<tr><th>Preparation</th><th>Give per dose</th><th>Delivers</th></tr>'+
+    '<tr class="pick"><td>'+prepLabel+'<span class="pill-pick">dispensing</span></td>'+
+    '<td class="vol">'+ml+' mL</td><td>'+actual+' mg</td></tr>';
+  if(freq>0) h+='<tr><td>Over a day</td><td class="vol">'+(Math.round(ml*freq*10)/10)+' mL</td>'+
+    '<td>'+(Math.round(actual*freq*100)/100)+' mg'+(HRS[freq]?' — '+HRS[freq]:'')+'</td></tr>';
+  h+='</table>';
+  h+='<div class="vol-note" style="margin-top:7px;font-size:12.6px;color:var(--ink-3);line-height:1.6">'+
+     'Measure with the oral syringe or the measuring spoon that comes with the bottle, not a kitchen spoon.'+
+     (note?' '+note:'')+'</div>';
+  if(off>0.05) h+='<div class="alert a-warn" style="margin-top:8px"><span class="ic">⚠</span><span>'+
+    '<b>Rounding note</b>Rounding to the nearest 0.1 mL delivers '+actual+' mg instead of '+mgPerDose+' mg per dose.</span></div>';
+  return h;
+}
+
 function dose(wt,perKgDay,freq,maxDay){
   let day=wt*perKgDay, capped=false;
   if(maxDay&&day>maxDay){ day=maxDay; capped=true; }
@@ -2882,27 +3345,28 @@ function pharRx(P){
     const d1 = dose(P.wt,50,1,1000);
     H+=rx('Amoxicillin','amoxicillin 250 mg / 5 mL suspension',
       '<b>'+d.per+' mg every 12 hours</b> for 10 days'+(d.capped?' (daily total capped at the 1 g maximum)':''),
-      '50 mg/kg/day divided into two doses — '+d.per+' mg twice daily, '+d.day+' mg in a day. '+
-      'Volume: '+mlOf(d.per,250)+' mL of the 250 mg/5 mL suspension per dose.'+
+      '50 mg/kg/day divided into two doses — '+d.per+' mg twice daily, '+d.day+' mg in a day.'+
       '<div style="margin-top:7px;padding:8px 11px;background:#F2F8F4;border-left:3px solid #2E7D52;border-radius:0 6px 6px 0">'+
       '<b>It may also be given once every 24 hours, to make the course easier to complete</b><br>'+
       '<b>'+d1.per+' mg once daily</b> for 10 days — '+mlOf(d1.per,250)+' mL in a single dose. '+
       'The source gives both schedules for the same 50 mg/kg/day. Where a twice-daily course is likely to be missed, '+
-      'the single daily dose is the better one, because finishing all ten days is what prevents rheumatic fever.</div>',
+      'the single daily dose is the better one, because finishing all ten days is what prevents rheumatic fever.</div>'+
+      volPanel('amoxicillin 250 mg / 5 mL suspension',250,d.per,2,
+        'Once daily instead: <b>'+mlOf(d1.per,250)+' mL</b> in a single dose.'),
       ESRC.amox_gas);
   }else if(a==='mild'){
     const d=dose(P.wt,30,2,1000);
     H+=rx('Cefuroxime axetil','cefuroxime axetil 125 mg/5 mL suspension',
       '<b>'+d.per+' mg twice daily</b> for 10 days',
-      'A cephalosporin is acceptable where the reaction was a delayed rash only. Give with food. '+
-      'Volume: '+mlOf(d.per,125)+' mL twice daily.');
+      'A cephalosporin is acceptable where the reaction was a delayed rash only. Give with food.'+
+      volPanel('cefuroxime axetil 125 mg / 5 mL suspension',125,d.per,2,'Give with food.'));
   }else{
     const d1=dose(P.wt,12,1,500);
     H+=rx('Azithromycin','azithromycin 200 mg/5 mL suspension',
       '<b>'+d1.per+' mg once daily</b> for 5 days',
       '12 mg/kg once daily. Clindamycin is the other option in the published pathway but is not stocked on Wasfaty. '+
-      'Macrolide resistance in S. pyogenes is common in some regions — if the child does not improve by 48 – 72 hours, reconsider the diagnosis. '+
-      'Volume: '+mlOf(d1.per,200)+' mL once daily.', ESRC.azi_gas);
+      'Macrolide resistance in S. pyogenes is common in some regions — if the child does not improve by 48 – 72 hours, reconsider the diagnosis.'+
+      volPanel('azithromycin 200 mg / 5 mL suspension',200,d1.per,1), ESRC.azi_gas);
   }
   H+='</div>';
   H+='<div class="alert a-warn"><span class="ic">⚠</span><span><b>Complete the full 10 days</b>'+
@@ -3009,9 +3473,19 @@ function eRunAom(){
     H+=rx('Analgesia, given regularly','paracetamol or ibuprofen',
       'Full weight-based dose, by the clock for the first 48 hours',
       'Pain relief is the part of AOM care that changes how the child feels. Calculate the dose in the Dose Calculator tab.');
-    H+=rx('A back-up prescription','amoxicillin',
-      'Dispensed now, filled only if needed',
-      'The family fills it if the child is no better, or is worse, at 48 – 72 hours. This cuts antibiotic use by about two thirds without increasing complications.');
+    /* The family fills this one themselves, so it has to carry a dose and a
+       volume like any other prescription — not just the word "amoxicillin". */
+    (function(){
+      const bk=dose(P.wt,90,2,4000);
+      /* The course length is decided in aomRx; work it out here from the same rule. */
+      const bkDays = (yrs<2 || YN['aOtor']===true || YN['aRecur']===true) ? '10 days' : '5 – 7 days';
+      H+=rx('A back-up prescription','amoxicillin 250 mg / 5 mL suspension',
+        '<b>'+bk.per+' mg twice daily</b> for '+bkDays+' &nbsp;·&nbsp; dispensed now, filled only if needed'+
+        (bk.capped?' (capped at 4,000 mg/day)':''),
+        'The family fills it if the child is no better, or is worse, at 48 – 72 hours. This cuts antibiotic use by about two thirds without increasing complications. '+
+        'Write the dose on the prescription now — the decision to start is theirs at home, and they cannot work out the millilitres without it.'+
+        volPanel('amoxicillin 250 mg / 5 mL suspension',250,bk.per,2), ESRC.amox_aom);
+    })();
     H+=rx('A definite review point','',
       'Reassess at 48 – 72 hours',
       'Observation only works if the child is genuinely reviewed. Without a reliable way to follow up, treat now instead.');
@@ -3047,20 +3521,22 @@ function aomRx(P,allergy,yrs){
       H+=rx('Co-amoxiclav — high dose','co-amoxiclav 25 mg amoxicillin / mL suspension — Wasfaty',
         '<b>'+d.per+' mg twice daily</b> (amoxicillin component) &nbsp;=&nbsp; <b>'+mlOf(d.per,125)+' mL</b> per dose, for '+days+(d.capped?' (capped at 4,000 mg/day)':''),
         'Indicated because of '+clavWhy.join(' and ')+' — the clavulanate covers beta-lactamase-producing H. influenzae and M. catarrhalis. '+daysWhy+
-        ' Give with food; diarrhoea is the usual dose-limiting effect.', ESRC.clav_aom);
+        ' Give with food; diarrhoea is the usual dose-limiting effect.'+
+        volPanel('co-amoxiclav 25 mg amoxicillin / mL (125 mg per 5 mL) — Wasfaty',125,d.per,2,
+          'The millilitres are worked from the amoxicillin component.'), ESRC.clav_aom);
     }else{
       const d=dose(P.wt,90,2,4000);
       H+=rx('Amoxicillin — high dose','amoxicillin 250 mg/5 mL suspension',
         '<b>'+d.per+' mg twice daily</b> for '+days+(d.capped?' (capped at 4,000 mg/day)':''),
         '90 mg/kg/day in two divided doses — the high-dose regimen for communities where penicillin-non-susceptible pneumococcus is a concern. '+daysWhy+
-        ' Volume: '+mlOf(d.per,250)+' mL twice daily of the 250 mg/5 mL.', ESRC.amox_aom);
+        volPanel('amoxicillin 250 mg / 5 mL suspension',250,d.per,2), ESRC.amox_aom);
     }
   }else if(allergy==='mild'){
     const d=dose(P.wt,30,2,1000);
     H+=rx('Cefuroxime axetil','cefuroxime axetil 125 mg/5 mL suspension',
       '<b>'+d.per+' mg twice daily</b> for '+days,
-      'A cephalosporin is acceptable where the reaction was a delayed rash without anaphylaxis, bronchospasm or angio-oedema. Give with food. '+daysWhy+
-      ' Volume: '+mlOf(d.per,125)+' mL twice daily.');
+      'A cephalosporin is acceptable where the reaction was a delayed rash without anaphylaxis, bronchospasm or angio-oedema. '+daysWhy+
+      volPanel('cefuroxime axetil 125 mg / 5 mL suspension',125,d.per,2,'Give with food.'));
     H+='</div><div class="alert a-warn"><span class="ic">⚠</span><span><b>Two of the listed alternatives are not stocked</b>'+
        'The pathway also offers cefdinir, cefpodoxime and intramuscular ceftriaxone for this group. None is on the Wasfaty formulary, so cefuroxime axetil is the available cephalosporin. '+
        'Cefixime is stocked but covers pneumococcus poorly and is a weak choice for AOM.</span></div><div class="rx" style="border:none">';
@@ -3069,7 +3545,9 @@ function aomRx(P,allergy,yrs){
     const d2=dose(P.wt,5,1,250);
     H+=rx('Azithromycin','azithromycin 200 mg/5 mL suspension',
       '<b>'+d.per+' mg</b> on day 1, then <b>'+d2.per+' mg once daily</b> on days 2 – 5',
-      '10 mg/kg on the first day, 5 mg/kg on days 2 to 5. Volume: '+mlOf(d.per,200)+' mL then '+mlOf(d2.per,200)+' mL.');
+      '10 mg/kg on the first day, 5 mg/kg on days 2 to 5.'+
+      volPanel('azithromycin 200 mg / 5 mL suspension — day 1',200,d.per,1,
+        'On days 2 to 5 the dose is '+d2.per+' mg — <b>'+mlOf(d2.per,200)+' mL</b> once daily.'));
     H+='</div><div class="alert a-danger"><span class="ic">⛔</span><span><b>This is the weakest option in the pathway</b>'+
        'Clindamycin, the other choice for a true IgE-mediated allergy, is not stocked. Macrolides cover pneumococcus and H. influenzae poorly in AOM, so treatment failure is more likely. '+
        'Review this child at 48 – 72 hours without fail, and refer rather than cycling to another oral antibiotic if there is no improvement.</span></div><div class="rx" style="border:none">';
