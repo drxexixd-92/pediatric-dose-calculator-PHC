@@ -1177,9 +1177,9 @@ const FORMULARY = [
 { drug:"Ibuprofen", nsaid:true,
   forms:[{label:"100 mg / 5 mL suspension",mgPer5:100}],
   indications:[
-    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever 39 \u00b0C or above, or pain the predominant symptom", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss permits up to 40 mg/kg/day. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same milligrams per kilogram every 8 hours, which is standard paediatric practice but is not carried by the sentence quoted here. The source sets the dose by temperature, so this tool carries the two branches separately rather than giving the higher dose to every child"}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], name:"Fever 39 \u00b0C or above, or pain the predominant symptom", type:"mgkgday", perKgDay:30, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:30, days:"as required", minMo:6,
+    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever 39 \u00b0C or above, or pain the predominant symptom", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss permits up to 40 mg/kg/day. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same milligrams per kilogram every 8 hours, which is standard paediatric practice but is not carried by the sentence quoted here. The source sets the dose by temperature, so this tool carries the two branches separately rather than giving the higher dose to every child"}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], hardBlock:{minMo:6,why:'Nelson gives ibuprofen as an antipyretic only in children older than 6 months. Below that age this tool does not dispense it.',src:'Nelson Textbook of Pediatrics, 22nd edition \u2014 Chapter 219, Fever, Management: \u201Cacetaminophen 10-15 mg/kg/dose every 4 hours and ibuprofen in children &gt;6 months old at 5-10 mg/kg/dose every 8 hours\u201D.',alt:{match:'Paracetamol', label:'Open paracetamol instead',text:'<b>Paracetamol is the antipyretic for this age and it is stocked.</b> Nelson gives it at 10 \u2013 15 mg/kg per dose every 4 hours, and it carries its own entry in this calculator from 2 months upward.'}}, name:"Fever 39 \u00b0C or above, or pain the predominant symptom", type:"mgkgday", perKgDay:30, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:30, days:"as required", minMo:6,
      note:"10 mg/kg per dose every 8 hours \u2014 the dose the source specifies for a temperature of 39 \u00b0C or above, and for fever below 39 \u00b0C where pain is the predominant symptom. Minimum age 6 months. Give with food. Avoid in dehydration, varicella, renal impairment, or active wheeze."},
-    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever below 39 \u00b0C", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss permits up to 40 mg/kg/day. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same milligrams per kilogram every 8 hours, which is standard paediatric practice but is not carried by the sentence quoted here. The source sets the dose by temperature, so this tool carries the two branches separately rather than giving the higher dose to every child"}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], name:"Fever below 39 \u00b0C", type:"mgkgday", perKgDay:15, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:15, days:"as required", minMo:6,
+    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever below 39 \u00b0C", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", caveat:"Maximum 30 mg/kg/day, and not given below 6 months \u2014 both as specified for this tool. Amboss permits up to 40 mg/kg/day. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same milligrams per kilogram every 8 hours, which is standard paediatric practice but is not carried by the sentence quoted here. The source sets the dose by temperature, so this tool carries the two branches separately rather than giving the higher dose to every child"}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], hardBlock:{minMo:6,why:'Nelson gives ibuprofen as an antipyretic only in children older than 6 months. Below that age this tool does not dispense it.',src:'Nelson Textbook of Pediatrics, 22nd edition \u2014 Chapter 219, Fever, Management: \u201Cacetaminophen 10-15 mg/kg/dose every 4 hours and ibuprofen in children &gt;6 months old at 5-10 mg/kg/dose every 8 hours\u201D.',alt:{match:'Paracetamol', label:'Open paracetamol instead',text:'<b>Paracetamol is the antipyretic for this age and it is stocked.</b> Nelson gives it at 10 \u2013 15 mg/kg per dose every 4 hours, and it carries its own entry in this calculator from 2 months upward.'}}, name:"Fever below 39 \u00b0C", type:"mgkgday", perKgDay:15, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:15, days:"as required", minMo:6,
      note:"5 mg/kg per dose every 8 hours \u2014 the dose the source specifies for a temperature below 39 \u00b0C. If pain rather than fever is the predominant symptom, use the higher-dose indication instead. Minimum age 6 months. Give with food. Avoid in dehydration, varicella, renal impairment, or active wheeze."}
   ]},
 
@@ -1198,7 +1198,19 @@ const FORMULARY = [
 { drug:"Domperidone",
   forms:[{label:"1 mg / mL suspension — Wasfaty",mgPerMl:1}],
   indications:[
-    { hardBlock:{minMo:144,minKg:35},
+    { hardBlock:{minMo:144,minKg:35,
+        why:'The Saudi FDA advises that domperidone is not indicated in children younger than 12 years or '+
+            'weighing less than 35 kg because of insufficient efficacy evidence.',
+        src:'Saudi FDA recommendation issued September 2026.',
+        eligible:{title:'For eligible adolescents', items:[
+          '10 mg up to three times daily',
+          'Maximum 30 mg/day',
+          'Treatment usually no longer than 1 week',
+          'Avoid in patients with QT prolongation, significant electrolyte disturbances or relevant cardiac disease']},
+        alt:{match:'Ondansetron', label:'Open ondansetron instead',
+          text:'<b>Ondansetron is the better choice and it is stocked.</b> It is the preferred '+
+               'antiemetic in children, is supported by trial evidence in gastroenteritis, and carries its own entry in this '+
+               'calculator from 6 months and 8 kg upward.'}},
      src:{topic:"Nausea and Vomiting in Adolescents", ref:"SFDA", drug:"Domperidone",
           dx:"Nausea and vomiting — adolescents 12 years and over weighing 35 kg or more",
           dose:"10 mg up to three times daily. Maximum 30 mg/day. Treatment usually no longer than 1 week. Avoid in patients with QT prolongation, significant electrolyte disturbances or relevant cardiac disease. Saudi FDA recommendation issued September 2026",
@@ -1462,40 +1474,45 @@ function calculate(){
   }
   /* A hard block refuses the dose outright. Unlike an alert, nothing is
      calculated and no number reaches the screen. */
+  /* A hard block refuses the dose outright. Unlike an alert, nothing is
+     calculated and no number reaches the screen. The panel is a template: the
+     reason, the source, the eligible-patient box and the alternative offered all
+     come from the indication, so a second blocked drug cannot inherit the
+     first one's wording. */
   if(ind.hardBlock){
     const hb=ind.hardBlock, why=[];
-    if(hb.minMo && ageMo<hb.minMo) why.push('aged '+fmtAge(ageMo)+', under the '+(hb.minMo/12)+'-year limit');
+    const lim = m => m<12 ? m+'-month' : (m/12)+'-year';
+    if(hb.minMo && ageMo<hb.minMo) why.push('aged '+fmtAge(ageMo)+', under the '+lim(hb.minMo)+' limit');
     if(hb.minKg && !(wt>=hb.minKg)) why.push('weighs '+wt+' kg, under the '+hb.minKg+' kg limit');
     if(why.length){
       $('result').style.display='none';
-      $('gateRedirect').innerHTML =
-        '<div class="chk" style="border-left-color:#B3453B;background:#FDF4F3">'+
-        '<h4 style="color:#8E2F26">Not dispensed \u2014 this child '+why.join(', and ')+'</h4>'+
+      let B='<div class="chk" style="border-left-color:#B3453B;background:#FDF4F3">'+
+        '<h4 style="color:#8E2F26">Not dispensed — this child '+why.join(', and ')+'</h4>'+
         '<div style="font-size:13.3px;color:var(--ink-2);line-height:1.65;margin-bottom:11px">'+
-        '<b>The Saudi FDA advises that domperidone is not indicated in children younger than 12 years or '+
-        'weighing less than 35 kg because of insufficient efficacy evidence.</b>'+
-        '<div style="margin-top:7px;font-size:12.4px;color:var(--ink-3)">Saudi FDA recommendation issued September 2026.</div>'+
-        '<div style="margin:11px 0 0;padding:11px 13px;background:#FFF;border:1px solid #F0DAD7;border-radius:9px">'+
-        '<div style="font-weight:700;color:var(--navy-800);font-size:12.2px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px">'+
-        'For eligible adolescents</div>'+
-        '<ul style="margin:0 0 0 17px;padding:0">'+
-        '<li style="margin-bottom:4px">10 mg up to three times daily</li>'+
-        '<li style="margin-bottom:4px">Maximum 30 mg/day</li>'+
-        '<li style="margin-bottom:4px">Treatment usually no longer than 1 week</li>'+
-        '<li>Avoid in patients with QT prolongation, significant electrolyte disturbances or relevant cardiac disease</li>'+
-        '</ul></div>'+
-        '<div style="margin-top:11px"><b>Ondansetron is the better choice and it is stocked.</b> It is the preferred '+
-        'antiemetic in children, is supported by trial evidence in gastroenteritis, and carries its own entry in this '+
-        'calculator from 6 months and 8 kg upward.</div></div>'+
-        '<button class="fig-btn" onclick="jumpToDrug(/Ondansetron/i)">'+
+        '<b>'+hb.why+'</b>';
+      if(hb.src) B+='<div style="margin-top:7px;font-size:12.4px;color:var(--ink-3)">'+hb.src+'</div>';
+      if(hb.eligible){
+        B+='<div style="margin:11px 0 0;padding:11px 13px;background:#FFF;border:1px solid #F0DAD7;border-radius:9px">'+
+           '<div style="font-weight:700;color:var(--navy-800);font-size:12.2px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px">'+
+           hb.eligible.title+'</div><ul style="margin:0 0 0 17px;padding:0">'+
+           hb.eligible.items.map((t,i,a)=>'<li'+(i<a.length-1?' style="margin-bottom:4px"':'')+'>'+t+'</li>').join('')+
+           '</ul></div>';
+      }
+      if(hb.alt) B+='<div style="margin-top:11px">'+hb.alt.text+'</div>';
+      B+='</div>';
+      /* the attribute is double-quoted, so the pattern must be single-quoted inside it */
+      if(hb.alt) B+='<button class="fig-btn" onclick="jumpToDrug(new RegExp(\''+hb.alt.match+'\',\'i\'))">'+
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+
         '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'+
-        'Open ondansetron instead</button></div>';
+        hb.alt.label+'</button>';
+      B+='</div>';
+      $('gateRedirect').innerHTML=B;
       $('gateRedirect').style.display='block';
       $('gateRedirect').scrollIntoView({behavior:'smooth',block:'nearest'});
       return;
     }
   }
+
 
   $('gateRedirect').style.display='none';
   const alerts=[], steps=[];
@@ -1545,7 +1562,8 @@ function calculate(){
 
   /* Nelson's first rule for a febrile child is appearance, not age, and it runs the
      whole way to 36 months. A reminder to look, not a finding — so it warns. */
-  if(PARA && ageMo<36){
+  const IBU = /^Ibuprofen/i.test(med.drug);
+  if((PARA || IBU) && ageMo<36){
     alerts.push(['warn','Before this dose — exclude the toxic-appearing child',
       'Nelson’s first row covers every age here: <b>any toxic-appearing child 0 – 36 months with a '+
       'temperature of 38 °C or above</b> is hospitalised for blood, urine and CSF cultures and given '+
@@ -1560,6 +1578,9 @@ function calculate(){
       '• Skin — rash, petechiae, cyanosis</div>'+
       '<div style="margin-top:7px">Hypothermia counts as much as fever here. Septic arthritis and '+
       'osteomyelitis may look well apart from disuse of the limb and pain on being comforted.</div>'+
+      '<div style="margin-top:7px"><b>This matters most when no focus for the fever has been found.</b> '+
+      'Nelson\u2019s chapter is <i>Fever Without a Focus</i>, and an antipyretic given on its own is the '+
+      'case it describes \u2014 once a focus is identified the child leaves that chapter.</div>'+
       '<div style="margin-top:7px;font-size:12.4px;color:var(--ink-3)">'+
       'Nelson Textbook of Pediatrics, 22nd edition — Chapter 220, Table 220.2 and Clinical Manifestations.</div>']);
   }
