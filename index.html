@@ -1500,12 +1500,69 @@ function calculate(){
   $('gateRedirect').style.display='none';
   const alerts=[], steps=[];
 
-  /* ---- age appropriateness ---- */
-  if(ind.minMo&&ageMo<ind.minMo){
+  /* ---- age appropriateness ----
+     Paracetamol is the only route in this tool by which a febrile child under two
+     months can reach a dose: ibuprofen starts at six months and no other indication
+     is a fever indication. So Nelson's febrile-infant rule is carried here and
+     nowhere else — a child coming for vitamin D or prophylactic iron is not
+     a febrile child, and must not be handed a sepsis alert. */
+  const PARA = /^Paracetamol/i.test(med.drug);
+
+  if(PARA && ageMo<1){
+    /* Nelson stratifies risk not at all below 22 days, and between 22 and 28 days
+       only as far as permitting observation IN hospital. Month granularity cannot
+       separate those two, and does not need to: both end in admission. */
+    alerts.push(['danger','Fever under 1 month is a red flag, whatever the child looks like',
+      'Nelson defines fever at this age as a <b>rectal</b> temperature of <b>38.0 °C</b> or above — '+
+      'not 38.5, and not axillary. It calls for hospital assessment with blood, urine and CSF cultures '+
+      'and parenteral antibiotics. Below 22 days Nelson applies <b>no risk stratification at all</b>; '+
+      'between 22 and 28 days the most a low-risk infant earns is observation <b>in hospital</b>. '+
+      'Either way this child is admitted, and a well appearance does not change it. If the child looks '+
+      'septic, empiric antibiotics are due <b>within 1 hour</b>.'+
+      '<div style="margin-top:7px">Give the antipyretic while transfer is arranged if the child is '+
+      'uncomfortable — but do not treat the fever and send the family home. Neonatal dosing also '+
+      'differs from the regimens held here.</div>'+
+      '<div style="margin-top:7px;font-size:12.4px;color:var(--ink-3)">'+
+      'Nelson Textbook of Pediatrics, 22nd edition — Chapter 220, Table 220.2.</div>']);
+  } else if(PARA && ageMo<2){
+    alerts.push(['danger','Fever between 1 and 2 months — the low-risk route has conditions you may not be able to meet',
+      'A <b>rectal 38.0 °C</b> or above at this age calls for urinalysis, blood culture and inflammatory '+
+      'markers. Nelson permits <b>close observation at home with follow-up within 24 – 36 hours</b> — but '+
+      'only when <b>every</b> low-risk criterion holds: uncomplicated history, well-appearing, negative '+
+      'leucocyte esterase and nitrite with ≤5 WBC/hpf, temperature ≤38.5 °C, '+
+      '<b>procalcitonin ≤0.5 ng/mL</b>, <b>CRP ≤20 mg/L</b>, and <b>ANC ≤4,000 – 5,200/mm³</b>.'+
+      '<div style="margin-top:7px"><b>If any of these cannot be obtained here, the home route is not '+
+      'available and the child is transferred.</b> Procalcitonin is usually the one that decides it.</div>'+
+      '<div style="margin-top:7px">Paracetamol is also below its minimum age at '+fmtAge(ageMo)+'; '+
+      'this indication starts at 2 months.</div>'+
+      '<div style="margin-top:7px;font-size:12.4px;color:var(--ink-3)">'+
+      'Nelson Textbook of Pediatrics, 22nd edition — Chapter 220, Table 220.2.</div>']);
+  } else if(ind.minMo&&ageMo<ind.minMo){
     const t=ind.minMo>=12?(ind.minMo/12)+' years':ind.minMo+' months';
     alerts.push(['danger','Below the minimum age','This indication is generally not recommended under '+t+'. The patient is '+fmtAge(ageMo)+'. Review before prescribing.']);
   }
-  if(ageMo<1) alerts.push(['danger','Neonate','Neonatal dosing differs substantially from the regimens held here. Use the neonatal protocol.']);
+  if(!PARA && ageMo<1) alerts.push(['danger','Neonate','Neonatal dosing differs substantially from the regimens held here. Use the neonatal protocol.']);
+
+  /* Nelson's first rule for a febrile child is appearance, not age, and it runs the
+     whole way to 36 months. A reminder to look, not a finding — so it warns. */
+  if(PARA && ageMo<36){
+    alerts.push(['warn','Before this dose — exclude the toxic-appearing child',
+      'Nelson’s first row covers every age here: <b>any toxic-appearing child 0 – 36 months with a '+
+      'temperature of 38 °C or above</b> is hospitalised for blood, urine and CSF cultures and given '+
+      'parenteral antibiotics. A child who appears critically ill needs empiric antibiotics '+
+      '<b>within 1 hour</b>.'+
+      '<div style="margin-top:7px"><b>Signs of systemic illness</b><br>'+
+      '• Temperature — hypothermia below 36 °C, or fever 38 °C and above<br>'+
+      '• Breathing — rate above 60, respiratory distress, apnoea<br>'+
+      '• Circulation — heart rate above 180, capillary refill over 3 seconds, weak or bounding pulses<br>'+
+      '• Abdomen — abnormal examination<br>'+
+      '• Neurological — lethargy, irritability, altered tone<br>'+
+      '• Skin — rash, petechiae, cyanosis</div>'+
+      '<div style="margin-top:7px">Hypothermia counts as much as fever here. Septic arthritis and '+
+      'osteomyelitis may look well apart from disuse of the limb and pain on being comforted.</div>'+
+      '<div style="margin-top:7px;font-size:12.4px;color:var(--ink-3)">'+
+      'Nelson Textbook of Pediatrics, 22nd edition — Chapter 220, Table 220.2 and Clinical Manifestations.</div>']);
+  }
 
   /* ---- weight plausibility vs age ---- */
   const exp = ageMo<12 ? 3.5+ageMo*0.6 : (ageMo<=60 ? 2*(ageMo/12)+8 : 3*(ageMo/12)+7);
