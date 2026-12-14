@@ -2207,6 +2207,7 @@ function resetAll(){
    ══════════════════════════════════════════════════════════════════════ */
 let aUnit='years', aPath=null;
 const YN={};                                   // every yes/no toggle on the page
+const YN_HOOK={};                              // toggles that fire the moment they are set
 
 function setMode(m){
   [['dose','mbDose'],['phar','mbPhar'],['aom','mbAom'],['asthma','mbAsthma'],['dehyd','mbDehyd']].forEach(([k,btn])=>{
@@ -2237,6 +2238,8 @@ const SINUS_Q = {
   ]
 };
 let SINUS_READY=false;              /* set when the user chooses to treat now */
+/* Both red flags act on answer, not on Check. */
+SINUS_Q.flags.forEach(([f])=>{ YN_HOOK[f]=sinusFlagCheck; });
 
 function qrows(list){
   return list.map(([f,t])=>'<div class="qrow"><label class="qt">'+t+'</label>'+
@@ -2267,6 +2270,33 @@ function sinusPanel(){
     '<div id="sinusOut" style="margin-top:16px"></div>';
 }
 
+/* The transfer wording lives here and nowhere else, so the panel a red flag fires
+   on its own is character-for-character the one the Check button produces. */
+function sinusTransferHTML(){
+  return '<div class="alert a-danger"><span class="ic">\u26d4</span><span>'+
+    '<b>Transfer \u2014 do not treat here</b>'+
+    'Orbital or intracranial complications of acute bacterial sinusitis progress rapidly and need intravenous '+
+    'antibiotics, imaging and specialist assessment. No oral dose is released.'+
+    '<div style="margin-top:7px;font-size:12.4px;color:var(--ink-3)">'+
+    'Nelson Textbook of Pediatrics, 22nd edition \u2014 Chapter 429, Complications.</div></span></div>';
+}
+
+/* A red flag must not wait for a button. The moment either is answered yes the
+   pathway ends: the transfer shows, any dose already on screen is withdrawn, and
+   the remaining questions stop mattering. Answering no again clears it. */
+function sinusFlagCheck(){
+  const out=$('sinusOut'); if(!out) return;
+  const flagged=SINUS_Q.flags.some(([f])=>YN[f]===true);
+  if(flagged){
+    out.innerHTML=sinusTransferHTML();
+    SINUS_READY=false;
+    const r=$('result'); if(r) r.style.display='none';
+    out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  } else if(/Transfer \u2014 do not treat here/.test(out.innerHTML)){
+    out.innerHTML='';                      /* the flag was withdrawn; start clean */
+  }
+}
+
 function sinusDecide(){
   const Q=SINUS_Q, out=$('sinusOut');
   const unanswered=[...Q.flags,...Q.criteria,...Q.noObs].filter(([f])=>YN[f]===undefined);
@@ -2276,16 +2306,8 @@ function sinusDecide(){
       'Answer every row before the dose can be released.</span></div>';
     return;
   }
-  /* 1 — red flags */
-  if(Q.flags.some(([f])=>YN[f])){
-    out.innerHTML='<div class="alert a-danger"><span class="ic">⛔</span><span>'+
-      '<b>Transfer — do not treat here</b>'+
-      'Orbital or intracranial complications of acute bacterial sinusitis progress rapidly and need intravenous '+
-      'antibiotics, imaging and specialist assessment. No oral dose is released.'+
-      '<div style="margin-top:7px;font-size:12.4px;color:var(--ink-3)">'+
-      'Nelson Textbook of Pediatrics, 22nd edition — Chapter 429, Complications.</div></span></div>';
-    SINUS_READY=false; return;
-  }
+  /* 1 — red flags. The same wording the toggles fire on their own. */
+  if(Q.flags.some(([f])=>YN[f])){ out.innerHTML=sinusTransferHTML(); SINUS_READY=false; return; }
   /* 2 — the definition */
   const met=Q.criteria.filter(([f])=>YN[f]).length;
   if(met===0){
@@ -2352,6 +2374,7 @@ function buildYN(){
       YN[k]= b.dataset.v==='1';
       el.querySelector('[data-v="1"]').className = YN[k]?'on-y':'';
       el.querySelector('[data-v="0"]').className = YN[k]?'':'on-n';
+      if(YN_HOOK[k]) YN_HOOK[k]();          /* questions that must act at once */
     });
   });
 }
