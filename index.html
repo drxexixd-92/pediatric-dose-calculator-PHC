@@ -1121,6 +1121,10 @@ const CEFUR_GAS={ref:"Amboss", topic:"Cefuroxime (Systemic)",
            "that market, and the 125 mg/5 mL suspension is stocked here. The lower age limit of 2 years is the "+
            "source\u2019s own; the pharyngitis pathway is more cautious still and advises against treating under 3 years"};
 
+/* Topical-first gate for impetigo: shown by BOTH oral entries, so neither
+   can be reached without it. One copy, so the two cannot drift apart. */
+const IMPETIGO_LEAD=["danger","Topical treatment is the first line \u2014 not this","Impetigo that is limited to a few lesions is treated topically, and an oral antibiotic adds nothing to it. Clean off the crusts with soap and water, then apply <b>mupirocin 2%</b>, <b>two to three times a day for 10 \u2013 14 days</b>, and keep the child off nursery or school until the lesions have crusted over or 48 hours of treatment have passed.<div style=\"margin-top:8px;padding:8px 11px;background:#F3F6FB;border-left:3px solid var(--navy-600);border-radius:6px;font-size:12.8px\"><b>Nelson, Chapter 706 \u2014 Cutaneous Bacterial Infections:</b> \u201CTopical therapy with mupirocin 2% and retapamulin 1% 2-3 times a day for 10-14 days is acceptable for localized disease caused by <i>S. aureus</i>, though there are resistant strains to these topical antibiotics.\u201D Mupirocin is the agent stocked here; retapamulin is Nelson\u2019s alternative and is not carried.<div style=\"margin-top:6px;color:var(--ink-3)\">Nelson Textbook of Pediatrics, 22nd edition \u2014 Chapter 706.</div></div><br><br><b>Nelson gives the oral course for these, and only these:</b><ul style=\"margin:6px 0 0 16px;padding:0\"><li style=\"margin-bottom:4px\">Streptococcal infection, or <b>widespread</b> involvement of a staphylococcal infection</li><li style=\"margin-bottom:4px\">Lesions <b>near the mouth</b>, where topical medication may be licked off</li><li style=\"margin-bottom:4px\">Evidence of <b>deep involvement</b> \u2014 cellulitis, furunculosis, abscess formation, or suppurative lymphadenitis</li></ul><div style=\"margin-top:8px;padding:8px 11px;background:#F3F6FB;border-left:3px solid var(--navy-600);border-radius:6px;font-size:12.8px\"><b>Nelson, Chapter 706.1 \u2014 Impetigo, Treatment:</b> \u201CSystemic therapy with oral antibiotics should be prescribed for patients with streptococcal or widespread involvement of staphylococcal infections; when lesions are near the mouth, where topical medication may be licked off; or in cases with evidence of deep involvement, including cellulitis, furunculosis, abscess formation, or suppurative lymphadenitis. Cephalexin 25-50 mg/kg/day in three to four divided doses for 7 days is an excellent choice for initial therapy.\u201D<div style=\"margin-top:6px;color:var(--ink-3)\">Nelson names <b>cephalexin</b> as the oral agent, and it is stocked \u2014 open <b>Cefalexin \u2192 Impetigo</b> for that course. Co-amoxiclav is the alternative this tool also carries. Nelson Textbook of Pediatrics, 22nd edition \u2014 Chapter 706.1.</div></div>"];
+
 const FORMULARY = [
 { drug:"Amoxicillin", abx:true,
   forms:[{label:"250 mg / 5 mL suspension",mgPer5:250}],
@@ -1152,7 +1156,7 @@ const FORMULARY = [
     {src:{topic:"Pediatric Bite Wound Infections", drug:"Amoxicillin and clavulanate", dx:"Bite wound infection, prophylaxis or treatment — animal or human bite (infants, children and adolescents)", dose:"Oral: 40 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours. Maximum dose: every-12-hour dosing 875 mg amoxicillin/dose. For prophylaxis, duration is 3 to 5 days; for treatment of established infection, typically 5 to 14 days"}, name:"Animal or human bite", type:"mgkgday", perKgDay:45, freq:2, maxDose:875, maxDay:1750,
      days:"3–5 prophylaxis · 5–14 treatment", minMo:3,
      note:"Covers Pasteurella and oral anaerobes. Assess tetanus and rabies risk separately."},
-    {lead:["danger","Topical treatment is the first line \u2014 not this","Impetigo that is limited to a few lesions is treated topically, and an oral antibiotic adds nothing to it. Clean off the crusts with soap and water, then apply <b>mupirocin 2%</b>, <b>two to three times a day for 10 \u2013 14 days</b>, and keep the child off nursery or school until the lesions have crusted over or 48 hours of treatment have passed.<div style=\"margin-top:8px;padding:8px 11px;background:#F3F6FB;border-left:3px solid var(--navy-600);border-radius:6px;font-size:12.8px\"><b>Nelson, Chapter 706 \u2014 Cutaneous Bacterial Infections:</b> \u201CTopical therapy with mupirocin 2% and retapamulin 1% 2-3 times a day for 10-14 days is acceptable for localized disease caused by <i>S. aureus</i>, though there are resistant strains to these topical antibiotics.\u201D Mupirocin is the agent stocked here; retapamulin is Nelson\u2019s alternative and is not carried.<div style=\"margin-top:6px;color:var(--ink-3)\">Nelson Textbook of Pediatrics, 22nd edition \u2014 Chapter 706.</div></div><br><br><b>Give the oral course below only where one of these applies:</b><ul style=\"margin:6px 0 0 16px;padding:0\"><li style=\"margin-bottom:4px\">The lesions are numerous or spreading widely</li><li style=\"margin-bottom:4px\">There is bullous impetigo, or fever and systemic upset</li><li style=\"margin-bottom:4px\">There are several affected people in one household or classroom</li><li style=\"margin-bottom:4px\">Topical treatment has been used properly and the lesions have not improved</li></ul>"], src:{topic:"Pediatric Impetigo", drug:"Amoxicillin and clavulanate", dx:"Impetigo (infants, children and adolescents)", dose:"Oral: 25 to 45 mg amoxicillin/kg/day in divided doses every 8 to 12 hours for 7 days. Maximum dose: every-12-hour dosing 875 mg amoxicillin/dose"}, name:"Impetigo", type:"mgkgday", perKgDay:40, freq:2, maxDose:875, maxDay:1750,
+    {lead:IMPETIGO_LEAD, src:{topic:"Pediatric Impetigo", drug:"Amoxicillin and clavulanate", dx:"Impetigo (infants, children and adolescents)", dose:"Oral: 25 to 45 mg amoxicillin/kg/day in divided doses every 8 to 12 hours for 7 days. Maximum dose: every-12-hour dosing 875 mg amoxicillin/dose"}, name:"Impetigo", type:"mgkgday", perKgDay:40, freq:2, maxDose:875, maxDay:1750,
      days:"7", minMo:3,
      note:"Amoxicillin component. Topical therapy is preferred for limited lesions."}
   ]},
@@ -1174,7 +1178,11 @@ const FORMULARY = [
      note:"50 mg/kg/day in three divided doses, every 8 hours. Take on an empty stomach where tolerated. Send a urine culture before starting and review the choice against the sensitivities."},
     {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Febrile urinary tract infection or suspected pyelonephritis", dose:"Oral: 50 to 100 mg/kg/day, divided into 4 doses. Typical duration 7 to 10 days", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 1 month\u201311 years: 25 mg/kg 2\u20134 times a day (max. per dose 1 g 4 times a day) \u2014 the 1,000 mg per dose and 4,000 mg per day ceilings applied here."}}, side:UTI_SIDE, name:"Pyelonephritis", type:"mgkgday", perKgDay:75, freq:4, maxDose:1000, maxDay:4000,
      days:"7\u201310", minMo:1,
-     note:"75 mg/kg/day in FOUR divided doses, every 6 hours. A child who is toxic, vomiting, or under 3 months needs admission and intravenous treatment, not an oral cephalosporin. Send a urine culture before the first dose."}
+     note:"75 mg/kg/day in FOUR divided doses, every 6 hours. A child who is toxic, vomiting, or under 3 months needs admission and intravenous treatment, not an oral cephalosporin. Send a urine culture before the first dose."},
+    {lead:IMPETIGO_LEAD,
+     src:{ref:"Nelson", topic:"Chapter 706.1 \u2014 Impetigo", drug:"Cephalexin", dx:"Impetigo \u2014 systemic therapy, where topical treatment is not enough", dose:"Cephalexin 25-50 mg/kg/day in three to four divided doses for 7 days is an excellent choice for initial therapy", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 12\u201317 years: 500 mg 2\u20133 times a day \u2014 the 500 mg per dose and 1,500 mg per day ceilings applied here."}}, name:"Impetigo", type:"mgkgday", perKgDay:50, freq:3, maxDose:500, maxDay:1500,
+     days:"7", minMo:1,
+     note:"Nelson gives 25\u201350 mg/kg/day in three to four divided doses; 50 in three divided doses is used as the standard working dose, because impetigo is usually staphylococcal and the lower end risks under-treating it. Give this ONLY where one of Nelson\u2019s criteria above is met \u2014 topical mupirocin remains first line for localised disease. Nelson adds that a culture should be taken, as MRSA needs a different agent."}
   ]},
 
 { drug:"Cefuroxime axetil", abx:true,
@@ -1200,7 +1208,7 @@ const FORMULARY = [
   forms:[{label:"240 mg / 5 mL (200/40)",mgPer5:40}],
   indications:[
     {src:{topic:"Pediatric Urinary Tract Infections", drug:"Trimethoprim-sulfamethoxazole (co-trimoxazole)", dx:"Urinary tract infection (UTI), treatment — infants ≥2 months, children and adolescents", dose:"Oral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose. For uncomplicated cystitis 3 to 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate"}, side:UTI_SIDE, name:"Urinary tract infection", type:"mgkgday", perKgDay:8, freq:2, maxDose:160, maxDay:320, days:"3–5 (cystitis) · 7–10 (complicated)", minMo:2,
-     note:"Dose shown is the TRIMETHOPRIM component. Avoid under 6 weeks of age and in G6PD deficiency."}
+     lead:["warn","Check the age and G6PD status before giving this","BNF for Children <b>contraindicates</b> co-trimoxazole in <b>infants under 6 weeks</b>, and in acute porphyrias and blood disorders unless under specialist supervision. It lists <b>G6PD deficiency</b> among the cautions, because of the risk of haemolytic anaemia \u2014 which matters here, as G6PD deficiency is common in parts of Saudi Arabia.<div style=\"margin-top:8px;padding:8px 11px;background:#FFF;border-left:3px solid var(--navy-600);border-radius:6px;font-size:12.8px;color:var(--ink-2);line-height:1.6\"><b>BNF for Children, Co-trimoxazole (p. 378) \u2014 Contra-indications:</b> \u201CAcute porphyrias \u00b7 infants under 6 weeks \u00b7 blood disorders, unless under specialist supervision\u201D.<br><b>Cautions:</b> \u201CG6PD deficiency (risk of haemolytic anaemia) \u00b7 asthma \u00b7 maintain adequate fluid intake \u00b7 predisposition to folate deficiency or to hyperkalaemia\u201D.<div style=\"margin-top:6px;color:var(--ink-3)\">Ask about G6PD deficiency and about a family history of it before prescribing. Maintain adequate fluid intake during the course.</div></div>"], note:"Dose shown is the TRIMETHOPRIM component. Avoid under 6 weeks of age and in G6PD deficiency."}
   ]},
 
 { drug:"Metronidazole", abx:true,
@@ -1297,6 +1305,7 @@ const FORMULARY = [
   forms:[{label:"100 mg / 5 mL suspension",mgPer5:100}],
   indications:[
     {src:{topic:"Pediatric Enterobiasis (Pinworm)", drug:"Mebendazole", dx:"Enterobiasis (Enterobius vermicularis; pinworm) — children and adolescents; limited data in children &lt;2 years", dose:"Oral: 100 mg as a single dose; repeat in 2 weeks"}, name:"Threadworm (pinworm)", type:"fixedAge", days:"single dose, repeat in 2 weeks", minMo:24,
+     hardBlock:{minMo:24,why:'The dosing source for this entry covers children and adolescents and records that data in children under 2 years are limited. This tool does not dispense it under 2 years.',src:'UpToDate \u2013 Pediatric Enterobiasis (Pinworm): \u201CEnterobiasis (Enterobius vermicularis; pinworm) \u2014 children and adolescents; limited data in children &lt;2 years\u201D.'},
      bands:[{maxMo:999,mg:100,freq:1,label:"All ages over 2 years"}],
      note:"Fixed 100 mg dose regardless of weight. Treat the whole household at the same time and repeat after 2 weeks."}
   ]},
@@ -1352,6 +1361,7 @@ const FORMULARY = [
   forms:[{label:"3 mg / mL syrup — Wasfaty",mgPerMl:3}],
   indications:[
     {src:{topic:"Cough in Children and Adolescents", drug:"Dextromethorphan", dx:"Cough (children ≥12 years and adolescents)", dose:"Oral: 20 mg every 4 hours as needed; do not exceed 6 doses in 24 hours"}, name:"Cough — 12 years and over only", type:"fixedAge", days:"as required", minMo:144,
+     hardBlock:{minMo:144,why:'BNF for Children places dextromethorphan among the cough-suppressant ingredients that children under 6 years must not be given, and the dosing source for this entry gives no dose below 12 years. This tool does not dispense it under 12 years.',src:'BNF for Children 2020\u20132021, Aromatic inhalations, cough preparations and systemic nasal decongestants: \u201Cchildren under 6 years should not be given over-the-counter cough and cold medicines containing the following ingredients: \u2026 dextromethorphan or pholcodine (cough suppressants); guaifenesin or ipecacuanha (expectorants) \u2026\u201D. \u00b7 UpToDate \u2013 Cough in Children and Adolescents gives this dose for \u201CCough (children \u226512 years and adolescents)\u201D only.'},
      bands:[{maxMo:999,mg:20,freq:6,label:"12 years and over"}],
      note:"⚠ 20 mg every 4 hours as required, no more than 6 doses in 24 hours. The source gives no dosing below 12 years, and FDA/AAP advise against over-the-counter cough and cold products under 4 years."}
   ]},
@@ -1360,6 +1370,7 @@ const FORMULARY = [
   forms:[{label:"Guaifenesin 100 mg + DM 10 mg per 5 mL syrup — Wasfaty"}],
   indications:[
     {src:{topic:"Cough in Children and Adolescents", drug:"Guaifenesin and dextromethorphan", dx:"Cough (children ≥12 years and adolescents)", dose:"Oral: dextromethorphan 10 to 20 mg with guaifenesin 200 to 400 mg every 4 hours as needed"}, name:"Cough — 12 years and over only", type:"fixedMl", days:"as required", minMo:144,
+     hardBlock:{minMo:144,why:'BNF for Children recommends guaifenesin only above 12 years, and places both guaifenesin and dextromethorphan among the ingredients children under 6 years must not be given. This tool does not dispense this syrup under 12 years.',src:'BNF for Children 2020\u20132021, Guaifenesin: \u201CAn over-the-counter cough medicine containing the expectorant guaifenesin may be used for acute cough in children aged over 12 years; there is some evidence to suggest it may reduce symptoms.\u201D \u00b7 BNF for Children 2020\u20132021, Aromatic inhalations, cough preparations and systemic nasal decongestants: \u201Cchildren under 6 years should not be given over-the-counter cough and cold medicines containing the following ingredients: \u2026 dextromethorphan or pholcodine (cough suppressants); guaifenesin or ipecacuanha (expectorants) \u2026\u201D.'},
      bands:[{maxMo:999,ml:10,freq:6,label:"12 years and over"}],
      note:"⚠ 10 mL every 4 hours as required (delivers dextromethorphan 20 mg and guaifenesin 200 mg), no more than 6 doses in 24 hours. No dosing below 12 years in the source. Do not combine with the single-agent dextromethorphan syrup."}
   ]},
@@ -1781,8 +1792,8 @@ function calculate(){
     const b=pickBand(ind.bands,ageMo,wt);
     perDose=b.mg; freq=b.freq||ind.freq||1; bandLabel=b.label;
     daily=r2(perDose*freq);
-    steps.push('Age '+fmtAge(ageMo)+' → band "'+b.label+'" = '+perDose+' mg × '+freq+'/day');
-    alerts.push(['info','Dosed by age band \u2014 check the age','This medicine is dosed by age band, not by weight; the weight entered was used only for the safety checks.<br><br>'+'<b>The age you entered chose this dose.</b> You entered <b>'+fmtAge(ageMo)+'</b>, which selects the band \u201c'+b.label+'\u201d. If that is not this child\u2019s age, the dose above is the wrong one \u2014 correct the age and calculate again.']);
+    steps.push(bandWho(ind.bands,ageMo,wt)+' → band "'+b.label+'" = '+perDose+' mg × '+freq+'/day');
+    alerts.push(bandAlert(ind.bands,b,ageMo,wt,''));
     volRows=buildVols(med.forms,perDose);
   }
 
@@ -1791,8 +1802,8 @@ function calculate(){
     const b=pickBand(ind.bands,ageMo,wt);
     perDose=b.ml; unit='mL'; freq=b.freq||2; bandLabel=b.label;
     daily=r2(perDose*freq);
-    steps.push('Age '+fmtAge(ageMo)+' → band "'+b.label+'" = '+perDose+' mL × '+freq+'/day');
-    alerts.push(['info','Fixed volume by age','Dosed by age band as a volume, not by weight.']);
+    steps.push(bandWho(ind.bands,ageMo,wt)+' → band "'+b.label+'" = '+perDose+' mL × '+freq+'/day');
+    alerts.push(bandAlert(ind.bands,b,ageMo,wt,' as a volume'));
   }
 
   /* ═════ SACHETS ═════ */
@@ -1831,8 +1842,8 @@ function calculate(){
     const b=pickBand(ind.bands,ageMo,wt);
     freq=b.freq||ind.freq||1;
     perDose=b.iu; unit='units'; bandLabel=b.label; daily=b.iu*freq;
-    steps.push('Age '+fmtAge(ageMo)+' → band "'+b.label+'" = '+fmtNum(b.iu)+' units × '+freq+'/day');
-    alerts.push(['info','Dosed by age band \u2014 check the age','Dosed by age band in units, not by weight.<br><br>'+'<b>The age you entered chose this dose.</b> You entered <b>'+fmtAge(ageMo)+'</b>, which selects the band \u201c'+b.label+'\u201d. If that is not this child\u2019s age, the dose above is the wrong one \u2014 correct the age and calculate again.']);
+    steps.push(bandWho(ind.bands,ageMo,wt)+' → band "'+b.label+'" = '+fmtNum(b.iu)+' units × '+freq+'/day');
+    alerts.push(bandAlert(ind.bands,b,ageMo,wt,' in units'));
     perDose=fmtNum(b.iu); daily=fmtNum(b.iu*freq);
   }
 
@@ -1848,10 +1859,58 @@ function calculate(){
     'One dose would take <b>'+badSupp.nSupp+' suppositories</b> of '+badSupp.supMg+' mg. More than two at once is not an '+
     'acceptable instruction. Give this dose by mouth instead, or use a suppository strength that matches it \u2014 a '+
     'suppository must not be cut, so the dose cannot be trimmed to fit.']);
+
+  /* A dose that arrives as a very large measured volume is arithmetically right and
+     practically wrong: few children reliably swallow 80 mL of syrup three times a day.
+     Nothing here alters the dose. It only asks whether a solid form would serve better,
+     and it is raised only from an age at which a child can usually swallow one, so a
+     toddler is never told to take a tablet. Volumes that ARE the dose \u2014 rehydration
+     fluid, lactulose, a fixed millilitre band \u2014 are left alone (unit is not mg). */
+  const bigVol=(unit==='mg'&&ageMo>=72)
+    ? (volRows||[]).find(v=>v.chosen&&/^[0-9.]+ mL$/.test(v.val||'')&&parseFloat(v.val)>20)
+    : null;
+  if(bigVol){
+    const ml=parseFloat(bigVol.val), perDay=Math.round(ml*freq*10)/10;
+    alerts.push(['warn','A large volume for one dose',
+      'One dose is <b>'+ml+' mL</b> of the '+bigVol.label+' \u2014 about <b>'+perDay+' mL a day</b>. '+
+      '<b>The dose is correct for this weight and nothing here changes it.</b><br><br>'+
+      'At this age a tablet or capsule of the same drug is usually easier to take, and easier to take '+
+      'accurately, than a volume this size. Check whether a solid form is available before dispensing it. '+
+      'If none is available, confirm the weight entered is the child\u2019s real weight before going ahead.']);
+  }
   render(med,ind,perDose,unit,freq,daily,mgkgday,bandLabel,volRows,alerts,steps,wt,ageMo);
 }
 
 /* band matching: age first, then optional weight limits on the band */
+/* Which input actually chose the band. A band set that carries kg limits is
+   weight-banded whatever the label says; one that carries both is banded by both.
+   Everything below reads this, so no drug can claim the wrong basis. */
+function bandBasis(bands){
+  const kg=bands.some(b=>b.minKg!=null||b.maxKg!=null);
+  const mo=bands.some(b=>(b.maxMo!=null&&b.maxMo<999)||b.minMo!=null);
+  return kg&&mo?'both':kg?'weight':'age';
+}
+function bandWho(bands,ageMo,wt){
+  const k=bandBasis(bands);
+  return k==='weight'?'Weight '+wt+' kg'
+       : k==='both'  ?'Age '+fmtAge(ageMo)+', weight '+wt+' kg'
+       :              'Age '+fmtAge(ageMo);
+}
+function bandAlert(bands,b,ageMo,wt,how){
+  const k=bandBasis(bands), L='\u201c'+b.label+'\u201d';
+  const fix=' If that is not this child\u2019s '+(k==='weight'?'weight':k==='both'?'age and weight':'age')+
+            ', the dose above is the wrong one \u2014 correct it and calculate again.';
+  if(k==='weight') return ['info','Dosed by weight band \u2014 check the weight',
+    'This medicine is dosed by weight band'+how+', not by age; the age entered was used only for the safety checks.<br><br>'+
+    '<b>The weight you entered chose this dose.</b> You entered <b>'+wt+' kg</b>, which selects the band '+L+'.'+fix];
+  if(k==='both') return ['info','Dosed by age and weight band \u2014 check both',
+    'This medicine is banded by age AND weight'+how+'; both inputs are used to choose the dose.<br><br>'+
+    '<b>The age and weight you entered chose this dose.</b> You entered <b>'+fmtAge(ageMo)+'</b> and <b>'+wt+' kg</b>, which select the band '+L+'.'+fix];
+  return ['info','Dosed by age band \u2014 check the age',
+    'This medicine is dosed by age band'+how+', not by weight; the weight entered was used only for the safety checks.<br><br>'+
+    '<b>The age you entered chose this dose.</b> You entered <b>'+fmtAge(ageMo)+'</b>, which selects the band '+L+'.'+fix];
+}
+
 function pickBand(bands,ageMo,wt){
   const ok=b =>
     ageMo<=b.maxMo &&
@@ -3553,7 +3612,17 @@ function eRunPhar(){
     H+='</div>';
     H+='<div class="alert a-warn"><span class="ic">⚠</span><span><b>A caveat that matters in children</b>'+
        'Paediatric guidance advises confirming with a test rather than treating on the score, because 10 – 20% of healthy children carry group A streptococcus in the throat without being infected by it. '+
-       'A score of 4 or more in a child is therefore weaker evidence than the same score in an adult. Weigh it against how unwell this child is and how reliably they can be reviewed.</span></div>';
+       'A score of 4 or more in a child is therefore weaker evidence than the same score in an adult. Weigh it against how unwell this child is and how reliably they can be reviewed.'+
+       '<div style="margin-top:9px;padding:9px 12px;background:#FFF;border-left:3px solid var(--navy-600);border-radius:6px;font-size:12.8px;color:var(--ink-2);line-height:1.6">'+
+       '<b>Nelson, Chapter 430 \u2014 Acute Pharyngitis:</b> \u201CAt best, a McIsaac score \u22654 is associated with a positive '+
+       'laboratory test for GAS in less than 70% of children with pharyngitis (Table 430.3), so it, too, overestimates the likelihood '+
+       'of GAS. Consequently, laboratory testing is essential for an accurate diagnosis. Clinical findings and/or scoring systems can '+
+       'best be used to assist the clinician in identifying patients in need of testing. Evaluating patients indiscriminately can lead '+
+       'to overdiagnosis and overtreatment.\u201D'+
+       '<div style="margin-top:7px;color:var(--ink-3)">So <b>more than 3 in every 10 children treated at this score do not have a '+
+       'streptococcal infection.</b> The score identifies who should be tested, not who should be treated. Where no test is available '+
+       'it is the best substitute there is, not an equivalent. Nelson Textbook of Pediatrics, 22nd edition \u2014 Chapter 430.</div>'+
+       '</div></span></div>';
   }
 
   if(treat) H+=ABXASK+pharRx(P); else H+=symptomatic(P);
