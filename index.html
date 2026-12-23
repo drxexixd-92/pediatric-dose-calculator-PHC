@@ -72,16 +72,17 @@
   }
   /* A printed dose sheet goes in a chart or a parent's hand. A visitor tally has
      no place on it. */
-  @media print{ .visits{display:none!important} }
+  @media print{
+    .visits{display:none!important}
+    /* أزرارُ العمل لا معنى لها على ورقةٍ مطبوعة: الورقةُ تُقرأ ولا يُنقر عليها. */
+    .btn-calc,.btn-reset,.btn-a2hs,.a2hs-hint{display:none!important}
+  }
   .mark{height:64px;width:auto;object-fit:contain;display:block}
   .brand-mark{
     display:flex;align-items:center;gap:14px;flex-shrink:0;
     padding-left:4px;
   }
   .brand-mark .mark{width:auto;height:66px;flex-shrink:0}
-  .brand-text{line-height:1.25;text-align:right}
-  .brand-text .ar{color:#DCE6F2;font-size:13px;letter-spacing:.14em;font-weight:500}
-  .brand-text .en{color:#9FB4D0;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;margin-top:2px}
   .brand-rule{width:1px;align-self:stretch;background:rgba(255,255,255,.16);margin:2px 0}
   .title-block{min-width:0}
   .eyebrow{
@@ -172,6 +173,20 @@
     font-size:14.5px;font-weight:600;color:var(--ink-2);
     background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px;
   }
+  /* حفظُ الموقع على الشاشة الرئيسيّة — زرٌّ بأسلوب Clear نفسه، وتوجيهٌ يُطوى تحته */
+  .btn-a2hs{
+    width:100%;margin-top:11px;cursor:pointer;font-family:inherit;
+    font-size:14.5px;font-weight:600;color:var(--ink-2);
+    background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px;
+  }
+  .btn-a2hs:hover{border-color:var(--gold)}
+  .btn-a2hs[aria-expanded="true"]{border-color:var(--gold);color:var(--ink)}
+  .a2hs-hint{
+    margin-top:9px;padding:11px 13px;border-radius:10px;
+    background:var(--page);border:1px solid var(--line-soft);
+    font-size:13.2px;line-height:1.65;color:var(--ink-2);
+  }
+  .a2hs-hint[hidden]{display:none}
   .btn-reset:hover{background:#F7F9FC}
 
   /* ───────── RESULT ───────── */
@@ -189,23 +204,7 @@
     margin-bottom:22px;
   }
 
-  .dose-hero{
-    display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
-    padding-bottom:20px;border-bottom:1px solid var(--line-soft);
-  }
-  .dose-num{
-    font-family:'IBM Plex Mono',monospace;font-size:44px;font-weight:600;
-    color:var(--navy-700);letter-spacing:-.02em;line-height:1;
-  }
-  .dose-unit{font-size:16px;color:var(--ink-2);font-weight:500}
-  .dose-sched{
-    margin-left:auto;background:#EDF3FA;border:1px solid #CBDCEF;
-    color:var(--navy-600);font-size:13.5px;font-weight:700;
-    padding:8px 16px;border-radius:8px;
-  }
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);
-         border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;margin-top:22px}
   .stat{background:#fff;padding:15px 17px}
   .stat .k{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
   .stat .v{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:600;color:var(--ink);margin-top:5px}
@@ -410,6 +409,13 @@
   .give-row b{display:block;color:#2E7D52;font-weight:700;text-transform:uppercase;
     letter-spacing:.04em;font-size:10.5px;margin-bottom:4px}
   .give-row .amt{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--navy-800)}
+    .nfo{margin:0 0 16px}
+    #referPanel .nfo{margin:16px 0 0}
+    .nfo h4{margin:0 0 9px;font-size:13.6px;font-weight:700;letter-spacing:.01em}
+    .nfo-b{font-size:13.1px;line-height:1.66;color:var(--ink-2)}
+    .nfo-b p{margin:0 0 8px}
+    .nfo-b p:last-child{margin-bottom:0}
+    .nfo-b b{color:var(--navy-800)}
     .mode-nav{display:flex;flex-wrap:wrap;gap:6px;background:#fff;border-radius:12px;padding:5px;margin-bottom:22px;
     box-shadow:0 1px 2px rgba(19,42,76,.06),0 6px 20px rgba(19,42,76,.07)}
   .mode-btn{flex:1 1 130px;line-height:1.3;padding:13px 10px;border:none;border-radius:8px;background:transparent;
@@ -453,7 +459,6 @@
   .v-mild{background:linear-gradient(105deg,#1B6B3A,#2E8B57)}
   .v-mod{background:linear-gradient(105deg,#9A5B00,#C97E12)}
   .v-sev{background:linear-gradient(105deg,#8C1D13,#BE3B2C)}
-  .v-ctrl{background:linear-gradient(105deg,#13294B,#1E4175)}
   .verdict .vl{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.82}
   .verdict .vv{font-family:'Source Serif 4',serif;font-size:27px;font-weight:700;margin-top:4px;line-height:1.15}
   .verdict .vs{font-size:13.5px;margin-top:7px;opacity:.93;line-height:1.55}
@@ -483,7 +488,6 @@
 
   @media(max-width:860px){
     .grid-2,.grid-3{grid-template-columns:1fr}
-    .stats{grid-template-columns:1fr 1fr}
     h1{font-size:25px}
     .head-inner{flex-direction:row;align-items:center;gap:14px}
     .brand-mark .mark{height:54px}
@@ -491,7 +495,6 @@
     .eyebrow{font-size:10px;letter-spacing:.11em}
     .card,.res-body{padding:22px}
     .res-head{padding:20px 22px}
-    .dose-sched{margin-left:0;width:100%;text-align:center}
     main{padding:26px 16px 40px}
   }
 </style>
@@ -573,10 +576,18 @@
       </svg>
       Calculate Dose
     </button>
+    <button class="btn-a2hs" type="button" onclick="toggleA2HS()"
+            aria-expanded="false" aria-controls="a2hsHint" dir="rtl">
+      <span aria-hidden="true">&#128242;</span> &#1575;&#1581;&#1601;&#1592; &#1575;&#1604;&#1605;&#1608;&#1602;&#1593; &#1603;&#1578;&#1591;&#1576;&#1610;&#1602;
+    </button>
+    <div id="a2hsHint" class="a2hs-hint" dir="rtl" hidden>
+      &#1601;&#1610; &#1587;&#1601;&#1575;&#1585;&#1610;: &#1575;&#1590;&#1594;&#1591; &#1586;&#1585; &#1575;&#1604;&#1605;&#1588;&#1575;&#1585;&#1603;&#1577; <span aria-hidden="true">&#11014;&#65039;</span> &#1579;&#1605; &#171;&#1573;&#1590;&#1575;&#1601;&#1577; &#1573;&#1604;&#1609; &#1575;&#1604;&#1588;&#1575;&#1588;&#1577; &#1575;&#1604;&#1585;&#1574;&#1610;&#1587;&#1610;&#1577;&#187;.
+    </div>
     <button class="btn-reset" onclick="resetAll()">Clear</button>
   </div>
 
-  <div id="gateRedirect" style="display:none"></div>
+  <div id="dxPanel" style="display:none"></div>
+<div id="gateRedirect" style="display:none"></div>
   <div id="preStep" style="display:none"></div>
 
   <div id="result">
@@ -613,6 +624,7 @@
       <div class="calc-show" id="rCalc"></div>
     </div>
   </div>
+<div id="referPanel" style="display:none"></div>
 </div>
 <div id="mode-asthma" style="display:none">
 
@@ -1133,9 +1145,9 @@ const FORMULARY = [
     {src:{topic:"Rhinosinusitis in Children", ref:"Saudi MOH protocol", drug:"Amoxicillin-clavulanate", dx:"Rhinosinusitis in children \u2014 mild / moderate disease, initial therapy", dose:"Amoxicillin-clavulanate 45 mg/kg per day orally divided in 2 doses (maximum 1.75 g/day) for 10\u201314 days", caveat:"Saudi MOH protocol. Second-line therapy for a child who worsens within three days or fails to improve after three days, and in whom no pathogen is identified, is amoxicillin-clavulanate 90 mg/kg per day divided in 2 doses (maximum 4 g/day) for 10\u201314 days<br><br><b>Nelson\u2019s Pediatric Antimicrobial Therapy, 2026 edition:</b> \u201CSinusitis, acute \u2014 Same antibiotic therapy as for AOM, as pathogens are similar: either <b>amox/clav (90 mg/kg/day amox component PO div bid)</b> or <b>amoxicillin alone (90 mg/kg/day PO div bid)</b>. Therapy of 14 days may be necessary.\u201D <b>Twice daily is correct for the sinuses</b>, which that book groups with the ear."}, refer:["Fever above 39 \u00b0C","Periorbital oedema","Inflammation or erythema, cranial nerve palsies","Abnormal extraocular movements","Proptosis","Vision changes \u2014 double vision or impaired vision","Severe headache","Altered mental status","Meningeal signs"], pre:"sinus", neoNote:"<b>A younger-infant schedule exists for this drug.</b> Harriet Lane Handbook, 2026 edition gives \u201CInfant 1\u2013&lt;3 mo: 30 mg/kg/24 hr \u00f7 Q12 hr PO (recommended dosage form is 125 mg/5 mL suspension)\u201D \u2014 a lower dose and a different form than any regimen held here.<br><br>", name:"Acute bacterial rhinosinusitis", type:"mgkgday", perKgDay:45, freq:2, maxDay:1750,
      days:"10\u201314", minMo:12,
      note:"Dose is the amoxicillin component, 45 mg/kg/day in two divided doses. Give with food. If the child worsens within 3 days, or has not improved after 3 days, the protocol steps up to 90 mg/kg/day in two divided doses for 10\u201314 days."},
-    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Amoxicillin and clavulanate", dx:"Urinary tract infection (infants ≥2 months, children and adolescents)", dose:"Oral: 20 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours; maximum daily dose 1,750 mg/day. Typical duration 7 to 14 days, though it may be as short as 3 to 5 days for uncomplicated cystitis in patients ≥2 years"}, side:UTI_SIDE, neoNote:"<b>A younger-infant schedule exists for this drug.</b> Harriet Lane Handbook, 2026 edition gives \u201CInfant 1\u2013&lt;3 mo: 30 mg/kg/24 hr \u00f7 Q12 hr PO (recommended dosage form is 125 mg/5 mL suspension)\u201D \u2014 a lower dose and a different form than any regimen held here.<br><br>", name:"Urinary tract infection", type:"mgkgday", pre:"sev", variants:{mild:{perKgDay:20},modsev:{perKgDay:50}}, sevQuote:"<b>Amboss \u2013 Amoxicillin/clavulanate:</b> \u201COral: 20 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours; maximum daily dose 1,750 mg/day.\u201D", sevSourced:false, perKgDay:20, freq:2, maxDay:1750,
+    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Amoxicillin and clavulanate", dx:"Urinary tract infection (infants ≥2 months, children and adolescents)", dose:"Oral: 20 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours; maximum daily dose 1,750 mg/day. Typical duration 7 to 14 days, though it may be as short as 3 to 5 days for uncomplicated cystitis in patients ≥2 years"}, side:UTI_SIDE, neoNote:"<b>A younger-infant schedule exists for this drug.</b> Harriet Lane Handbook, 2026 edition gives \u201CInfant 1\u2013&lt;3 mo: 30 mg/kg/24 hr \u00f7 Q12 hr PO (recommended dosage form is 125 mg/5 mL suspension)\u201D \u2014 a lower dose and a different form than any regimen held here.<br><br>", name:"Urinary tract infection", uti:true, type:"mgkgday", pre:"sev", variants:{mild:{perKgDay:20},modsev:{perKgDay:50}}, sevQuote:"<b>Amboss \u2013 Amoxicillin/clavulanate:</b> \u201COral: 20 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours; maximum daily dose 1,750 mg/day.\u201D", sevSourced:false, perKgDay:20, freq:2, maxDay:1750,
      days:"7–14 · may be 3–5", minMo:2,
-     note:"Amoxicillin component. Source range is 20–50 mg/kg/day; 45 is used as the standard working dose."},
+     note:"Amoxicillin component. The source range is 20–50 mg/kg/day, in two divided doses. Which end is dispensed follows the severity you assessed above: mild takes 20 mg/kg/day, moderate to severe takes 50 mg/kg/day. The range belongs to the source; matching it to severity is your clinical judgement."},
     {src:{topic:"Pediatric Bite Wound Infections", drug:"Amoxicillin and clavulanate", dx:"Bite wound infection, prophylaxis or treatment — animal or human bite (infants, children and adolescents)",  dose:"Oral: 40 to 50 mg amoxicillin/kg/day in divided doses every 8 to 12 hours. Maximum dose: <b>Every-8-hour dosing: 500 mg amoxicillin/dose</b>; every-12-hour dosing: 875 mg amoxicillin/dose. For prophylaxis, duration is 3 to 5 days; for treatment of established infection, duration should be individualized but is typically 5 to 14 days"}, neoNote:"<b>This source covers this age.</b> UpToDate gives this regimen for “Infants, Children, and Adolescents”, so the dose below is the one it sets for a young infant — it is not a regimen borrowed from an older child. Noted for completeness: Harriet Lane Handbook, 2026 edition gives a different schedule for this age, «Infant 1–&lt;3 mo: 30 mg/kg/24 hr ÷ Q12 hr PO (recommended dosage form is 125 mg/5 mL suspension)». This entry follows UpToDate. Either way the child is referred, not treated here.<br><br>", name:"Animal or human bite", type:"mgkgday", pre:"sev", variants:{mild:{perKgDay:40},modsev:{perKgDay:50}}, sevQuote:"<b>UpToDate \u2014 Pediatric Bite Wound Infections:</b> \u201CInfants, Children, and Adolescents: Oral: <b>40 to 50 mg amoxicillin/kg/day</b> in divided doses every 8 to 12 hours.\u201D The source gives a range and does not split it by severity; this tool reads the bottom of the range as the ordinary dose and the top as the one for established infection.", sevSourced:false, perKgDay:40, freq:2, maxDose:875, maxDay:1750,
      days:"3–5 prophylaxis · 5–14 treatment", srcCoversInfants:true,
      note:"Covers Pasteurella and oral anaerobes. Assess tetanus and rabies risk separately.<br><br><b>No age floor.</b> UpToDate gives this regimen for \u201CInfants, Children, and Adolescents\u201D and sets no minimum age, so this tool sets none either. Below 3 months the young-infant rule still applies: that child is referred for assessment in hospital rather than treated here, and Harriet Lane gives a different schedule for 1\u2013&lt;3 months \u2014 30 mg/kg/24 hr \u00f7 Q12 hr PO.<br><br><b>Which per-dose ceiling applies.</b> The source sets two, one for each schedule: \u201CEvery-8-hour dosing: 500 mg amoxicillin/dose; every-12-hour dosing: <b>875 mg</b> amoxicillin/dose.\u201D This entry is dosed <b>every 12 hours</b>, so the <b>875 mg</b> ceiling is the one that applies \u2014 not the 500 mg figure, which belongs to every-8-hour dosing. The 1,750 mg/day figure is this tool\u2019s own arithmetic, 875 mg twice, not a daily ceiling the source states."},
@@ -1156,12 +1168,12 @@ const FORMULARY = [
 { drug:"Cefalexin", abx:true,
   forms:[{label:"25 mg / mL powder for suspension — Wasfaty",mgPerMl:25}],
   indications:[
-    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Afebrile lower urinary tract infection", dose:"Oral: 25 to 50 mg/kg/day, divided every 6 to 8 hours. Typical duration 5 to 10 days in preadolescent children", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 12\u201317 years: 500 mg 2\u20133 times a day \u2014 the 500 mg per dose and 1,500 mg per day ceilings applied here."}}, side:UTI_SIDE, neoNote:"<b>This drug is used at this age, with another schedule.</b> Nelson\u2019s Pediatric Antimicrobial Therapy, 2026 edition, Chapter 2 (Antimicrobial Therapy for Neonates) names it: \u201CCephalexin PO for mild to moderate disease caused by MSSA\u201D. The regimen for this age is not held here \u2014 look it up rather than scaling the dose below.<br><br>", name:"Urinary tract infection \u2014 cystitis", type:"mgkgday", perKgDay:50, freq:3, maxDose:500, maxDay:1500,
+    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Afebrile lower urinary tract infection", dose:"Oral: 25 to 50 mg/kg/day, divided every 6 to 8 hours. Typical duration 5 to 10 days in preadolescent children", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 12\u201317 years: 500 mg 2\u20133 times a day \u2014 the 500 mg per dose and 1,500 mg per day ceilings applied here."}}, side:UTI_SIDE, neoNote:"<b>This drug is used at this age, with another schedule.</b> Nelson\u2019s Pediatric Antimicrobial Therapy, 2026 edition, Chapter 2 (Antimicrobial Therapy for Neonates) names it: \u201CCephalexin PO for mild to moderate disease caused by MSSA\u201D. The regimen for this age is not held here \u2014 look it up rather than scaling the dose below.<br><br>", name:"Urinary tract infection \u2014 cystitis", uti:true, type:"mgkgday", perKgDay:50, freq:3, maxDose:500, maxDay:1500,
      days:"5\u201310", minMo:1,
      note:"50 mg/kg/day in three divided doses, every 8 hours. Take on an empty stomach where tolerated. Send a urine culture before starting and review the choice against the sensitivities."},
-    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Febrile urinary tract infection or suspected pyelonephritis", dose:"Oral: 50 to 100 mg/kg/day, divided into 4 doses. Typical duration 7 to 10 days", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 1 month\u201311 years: 25 mg/kg 2\u20134 times a day (max. per dose 1 g 4 times a day) \u2014 the 1,000 mg per dose and 4,000 mg per day ceilings applied here."}}, side:UTI_SIDE, neoNote:"<b>This drug is used at this age, with another schedule.</b> Nelson\u2019s Pediatric Antimicrobial Therapy, 2026 edition, Chapter 2 (Antimicrobial Therapy for Neonates) names it: \u201CCephalexin PO for mild to moderate disease caused by MSSA\u201D. The regimen for this age is not held here \u2014 look it up rather than scaling the dose below.<br><br>", name:"Pyelonephritis", type:"mgkgday", pre:"sev", variants:{mild:{perKgDay:50},modsev:{perKgDay:100}}, sevQuote:"<b>Amboss \u2013 Pediatric Urinary Tract Infections:</b> \u201COral: 50 to 100 mg/kg/day, divided into 4 doses. Typical duration 7 to 10 days.\u201D<br><b>BNF for Children, Cefalexin:</b> \u201Cincreased dose used in severe infections\u201D.<br><b>Harriet Lane Handbook, 2026 edition, Cephalexin:</b> \u201CMild/moderate infection: 25\u201350 mg/kg/24 hr PO \u00f7 Q6 hr; max. dose: 2 g/24 hr\u201D \u00b7 \u201CSevere infection: 75\u2013100 mg/kg/24 hr PO \u00f7 Q6 hr; max. dose: 4 g/24 hr\u201D.", sevSourced:true, perKgDay:50, freq:4, maxDose:1000, maxDay:4000,
+    {src:{topic:"Pediatric Urinary Tract Infections", ref:"Amboss", drug:"Cephalexin", dx:"Febrile urinary tract infection or suspected pyelonephritis", dose:"Oral: 50 to 100 mg/kg/day, divided into 4 doses. Typical duration 7 to 10 days", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 1 month\u201311 years: 25 mg/kg 2\u20134 times a day (max. per dose 1 g 4 times a day) \u2014 the 1,000 mg per dose and 4,000 mg per day ceilings applied here."}}, side:UTI_SIDE, neoNote:"<b>This drug is used at this age, with another schedule.</b> Nelson\u2019s Pediatric Antimicrobial Therapy, 2026 edition, Chapter 2 (Antimicrobial Therapy for Neonates) names it: \u201CCephalexin PO for mild to moderate disease caused by MSSA\u201D. The regimen for this age is not held here \u2014 look it up rather than scaling the dose below.<br><br>", name:"Pyelonephritis", uti:true, type:"mgkgday", pre:"sev", variants:{mild:{perKgDay:50},modsev:{perKgDay:100}}, sevQuote:"<b>Amboss \u2013 Pediatric Urinary Tract Infections:</b> \u201COral: 50 to 100 mg/kg/day, divided into 4 doses. Typical duration 7 to 10 days.\u201D<br><b>BNF for Children, Cefalexin:</b> \u201Cincreased dose used in severe infections\u201D.<br><b>Harriet Lane Handbook, 2026 edition, Cephalexin:</b> \u201CMild/moderate infection: 25\u201350 mg/kg/24 hr PO \u00f7 Q6 hr; max. dose: 2 g/24 hr\u201D \u00b7 \u201CSevere infection: 75\u2013100 mg/kg/24 hr PO \u00f7 Q6 hr; max. dose: 4 g/24 hr\u201D.", sevSourced:true, perKgDay:50, freq:4, maxDose:1000, maxDay:4000,
      days:"7\u201310", minMo:1,
-     note:"75 mg/kg/day in FOUR divided doses, every 6 hours. A child who is toxic, vomiting, or under 3 months needs admission and intravenous treatment, not an oral cephalosporin. Send a urine culture before the first dose."},
+     note:"FOUR divided doses, every 6 hours, across the source range \u201C50 to 100 mg/kg/day, divided into 4 doses\u201D. Which end is dispensed follows the severity you assessed above: mild takes 50 mg/kg/day, moderate to severe takes 100 mg/kg/day. A child who is toxic, vomiting, or under 3 months needs admission and intravenous treatment, not an oral cephalosporin. Send a urine culture before the first dose."},
     {lead:IMPETIGO_LEAD,
      src:{ref:"Nelson", topic:"Chapter 706.1 \u2014 Impetigo", drug:"Cephalexin", dx:"Impetigo \u2014 systemic therapy, where topical treatment is not enough", dose:"Cephalexin 25-50 mg/kg/day in three to four divided doses for 7 days is an excellent choice for initial therapy", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 12\u201317 years: 500 mg 2\u20133 times a day \u2014 the 500 mg per dose and 1,500 mg per day ceilings applied here."}}, neoNote:"<b>This drug is used at this age, with another schedule.</b> Nelson\u2019s Pediatric Antimicrobial Therapy, 2026 edition, Chapter 2 (Antimicrobial Therapy for Neonates) names it: \u201CCephalexin PO for mild to moderate disease caused by MSSA\u201D. The regimen for this age is not held here \u2014 look it up rather than scaling the dose below.<br><br>", name:"Impetigo", type:"mgkgday", perKgDay:50, freq:3, maxDose:500, maxDay:1500,
      days:"7", minMo:1,
@@ -1182,7 +1194,7 @@ const FORMULARY = [
 { drug:"Cefixime", abx:true,
   forms:[{label:"100 mg / 5 mL suspension — Wasfaty",mgPer5:100}],
   indications:[
-    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Cefixime", dx:"Urinary tract infection (UTI), acute — infants ≥2 months, children and adolescents; limited data in infants &lt;6 months", dose:"Oral: 8 mg/kg/day once daily or in divided doses every 12 hours. For uncomplicated cystitis 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 10\u201317 years: 200\u2013400 mg daily, alternatively 100\u2013200 mg twice daily \u2014 the 400 mg ceiling applied here."}}, side:UTI_SIDE, name:"Urinary tract infection — acute", type:"mgkgday", perKgDay:8, freq:1, maxDose:400, maxDay:400,
+    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Cefixime", dx:"Urinary tract infection (UTI), acute — infants ≥2 months, children and adolescents; limited data in infants &lt;6 months", dose:"Oral: 8 mg/kg/day once daily or in divided doses every 12 hours. For uncomplicated cystitis 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 10\u201317 years: 200\u2013400 mg daily, alternatively 100\u2013200 mg twice daily \u2014 the 400 mg ceiling applied here."}}, side:UTI_SIDE, name:"Urinary tract infection — acute", uti:true, type:"mgkgday", perKgDay:8, freq:1, maxDose:400, maxDay:400,
      days:"5 (cystitis) · 7–10 (complicated)", minMo:2,
      note:"8 mg/kg once daily from 2 months of age. Once-daily dosing is preferred over the divided alternative for adherence."}
   ]},
@@ -1190,14 +1202,14 @@ const FORMULARY = [
 { drug:"Co-Trimoxazole (Sulfamethoxazole–Trimethoprim)", abx:true,
   forms:[{label:"240 mg / 5 mL (200/40)",mgPer5:40}],
   indications:[
-    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Trimethoprim-sulfamethoxazole (co-trimoxazole)", dx:"Urinary tract infection (UTI), treatment — infants ≥2 months, children and adolescents", dose:"Oral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose. For uncomplicated cystitis 3 to 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate", ceiling:{ref:"Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition", topic:"Sulfamethoxazole and Trimethoprim, page 2044", label:"Maximum dose", quote:"“Urinary tract infection: Treatment: Oral: Children &gt;24 months and Adolescents: 8 mg TMP/kg/day in divided doses every 12 hours for 3 days; longer duration may be required in some patients; <b>maximum single dose: 160 mg TMP</b>.”"}}, side:UTI_SIDE, name:"Urinary tract infection", type:"mgkgday", pre:"sev", variants:{mild:{perKgDay:6},modsev:{perKgDay:12}}, sevQuote:"<b>Amboss \u2013 Trimethoprim/sulfamethoxazole:</b> \u201COral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose.\u201D", sevSourced:false, sevUnit:"mg TMP/kg/day", perKgDay:6, freq:2, maxDose:160, maxDay:320, days:"3–5 (cystitis) · 7–10 (complicated)", minMo:2,
+    {src:{topic:"Pediatric Urinary Tract Infections", drug:"Trimethoprim-sulfamethoxazole (co-trimoxazole)", dx:"Urinary tract infection (UTI), treatment — infants ≥2 months, children and adolescents", dose:"Oral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose. For uncomplicated cystitis 3 to 5 days is typically adequate; for complicated UTI including pyelonephritis, 7 to 10 days is likely appropriate", ceiling:{ref:"Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition", topic:"Sulfamethoxazole and Trimethoprim, page 2044", label:"Maximum dose", quote:"“Urinary tract infection: Treatment: Oral: Children &gt;24 months and Adolescents: 8 mg TMP/kg/day in divided doses every 12 hours for 3 days; longer duration may be required in some patients; <b>maximum single dose: 160 mg TMP</b>.”"}}, side:UTI_SIDE, name:"Urinary tract infection", uti:true, type:"mgkgday", pre:"sev", variants:{mild:{perKgDay:6},modsev:{perKgDay:12}}, sevQuote:"<b>Amboss \u2013 Trimethoprim/sulfamethoxazole:</b> \u201COral: 6 to 12 mg TMP/kg/day in divided doses every 12 hours; maximum dose 160 mg TMP/dose.\u201D", sevSourced:false, sevUnit:"mg TMP/kg/day", perKgDay:6, freq:2, maxDose:160, maxDay:320, days:"3–5 (cystitis) · 7–10 (complicated)", minMo:2,
      lead:["warn","Check the age and G6PD status before giving this","BNF for Children <b>contraindicates</b> co-trimoxazole in <b>infants under 6 weeks</b>, and in acute porphyrias and blood disorders unless under specialist supervision. It lists <b>G6PD deficiency</b> among the cautions, because of the risk of haemolytic anaemia \u2014 which matters here, as G6PD deficiency is common in parts of Saudi Arabia.<div style=\"margin-top:8px;padding:8px 11px;background:#FFF;border-left:3px solid var(--navy-600);border-radius:6px;font-size:12.8px;color:var(--ink-2);line-height:1.6\"><b>BNF for Children, Co-trimoxazole (p. 378) \u2014 Contra-indications:</b> \u201CAcute porphyrias \u00b7 infants under 6 weeks \u00b7 blood disorders, unless under specialist supervision\u201D.<br><b>Cautions:</b> \u201CG6PD deficiency (risk of haemolytic anaemia) \u00b7 asthma \u00b7 maintain adequate fluid intake \u00b7 predisposition to folate deficiency or to hyperkalaemia\u201D.<div style=\"margin-top:6px;color:var(--ink-3)\">Ask about G6PD deficiency and about a family history of it before prescribing. Maintain adequate fluid intake during the course.</div></div>"], note:"Dose shown is the TRIMETHOPRIM component. Avoid under 6 weeks of age and in G6PD deficiency."}
   ]},
 
 { drug:"Metronidazole", abx:true,
   forms:[{label:"125 mg / 5 mL suspension — Wasfaty",mgPer5:125}],
   indications:[
-    {src:{topic:"Pediatric Giardiasis", drug:"Metronidazole (systemic)", dx:"Giardiasis (infants, children and adolescents)", dose:"Oral: 5 mg/kg/dose every 8 hours for 5 to 7 days; maximum dose 250 mg/dose", ceiling:{ref:"Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition", topic:"Metronidazole, page 1490", label:"Maximum dose", quote:"“Giardiasis: Infants, Children, and Adolescents: Oral: 15 to 30 mg/kg/day in divided doses every 8 hours for 5 to 7 days; <b>maximum dose: 250 mg/dose</b> (Bradley 2018; Gardner 2001; Granados 2012; Ross 2013; Red Book [AAP 2018]).”"}}, neoNote:"<b>A neonatal schedule exists for this drug.</b> Harriet Lane Handbook, 2026 edition gives metronidazole by postmenstrual age: \u201CLoading dose (all ages): 15 mg/kg \u00d7 1\u201D, then \u201CPMA 24\u201325 wk: 7.5 mg/kg/dose Q24 hr \u00b7 PMA 26\u201327 wk: 10 mg/kg/dose Q24 hr \u00b7 PMA 28\u201333 wk: 7.5 mg/kg/dose Q12 hr \u00b7 PMA 34\u201340 wk: 7.5 mg/kg/dose Q8 hr \u00b7 PMA &gt;40 wk: 7.5 mg/kg/dose Q6 hr\u201D. That schedule is not held here \u2014 look it up rather than scaling the dose below.<br><br>", name:"Giardiasis", type:"mgkgday", perKgDay:15, freq:3, maxDose:250, maxDay:750,
+    {src:{topic:"Pediatric Giardiasis", drug:"Metronidazole (systemic)", dx:"Giardiasis (infants, children and adolescents)", dose:"Oral: 5 mg/kg/dose every 8 hours for 5 to 7 days; maximum dose 250 mg/dose", ceiling:{ref:"Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition", topic:"Metronidazole, page 1490", label:"Maximum dose", quote:"“Giardiasis: Infants, Children, and Adolescents: Oral: 15 to 30 mg/kg/day in divided doses every 8 hours for 5 to 7 days; <b>maximum dose: 250 mg/dose</b> (Bradley 2018; Gardner 2001; Granados 2012; Ross 2013; Red Book [AAP 2018]).”"}}, neoNote:"<b>A neonatal schedule exists for this drug.</b> Harriet Lane Handbook, 2026 edition gives metronidazole by postmenstrual age: \u201CLoading dose (all ages): 15 mg/kg \u00d7 1\u201D, then \u201CPMA 24\u201325 wk: 7.5 mg/kg/dose Q24 hr \u00b7 PMA 26\u201327 wk: 10 mg/kg/dose Q24 hr \u00b7 PMA 28\u201333 wk: 7.5 mg/kg/dose Q12 hr \u00b7 PMA 34\u201340 wk: 7.5 mg/kg/dose Q8 hr \u00b7 PMA &gt;40 wk: 7.5 mg/kg/dose Q6 hr\u201D. That schedule is not held here \u2014 look it up rather than scaling the dose below.<br><br>", name:"Giardiasis", giardia:true, type:"mgkgday", perKgDay:15, freq:3, maxDose:250, maxDay:750,
      days:"5–7", minMo:1,
      note:"5 mg/kg per dose every 8 hours, maximum 250 mg per dose. Treat symptomatic household contacts. Warn about a metallic taste and nausea."}
   ]},
@@ -1209,10 +1221,10 @@ const FORMULARY = [
          {label:"100 mg rectal suppository",supp:100},
          {label:"125 mg rectal suppository",supp:125}],
   indications:[
-    {src:{topic:"Medication Errors with Paracetamol Use in Pediatrics", ref:"SFDA", drug:"Paracetamol", dx:"Fever 39 \u00b0C or above, or moderate pain", dose:"The usual recommended dose of paracetamol for pediatrics is 10 to 15 mg per kg. SFDA Safety Communication of 26 October 2025, issued to remind healthcare professionals and the public of the risk of medication errors \u2014 overdose, wrong dose and improper administration technique \u2014 with paracetamol in children", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 16\u201317 years: 0.5\u20131 g every 4\u20136 hours; maximum 4 doses per day \u2014 the 1,000 mg per dose and 4,000 mg per day ceilings applied here. The same monograph states a maximum of 60 mg/kg per day, the per-kilogram ceiling this tool uses, and gives the interval as every 4\u20136 hours."}, caveat:"The 10 to 15 mg/kg per dose figure is the SFDA's. The 6-hourly and 4-hourly schedules and the 60 mg/kg/day ceiling are from the Amboss paediatric monograph as specified for this tool; Amboss permits up to 75 mg/kg/day from 2 years, and sets 4 hours as the shortest interval between doses. The 2-month minimum age is set by this tool. The daily maximum counts ALL routes and ALL paracetamol-containing preparations, including fixed combinations. This branch takes the upper end of the SFDA range, 15 mg/kg, six-hourly \u2014 four doses reaching the 60 mg/kg/day ceiling exactly"}, name:"Fever 39 \u00b0C or above, or moderate pain", type:"mgkgday", perKgDay:60, freq:4,
+    {src:{topic:"Medication Errors with Paracetamol Use in Pediatrics", ref:"SFDA", drug:"Paracetamol", dx:"Fever 39 \u00b0C or above, or moderate pain", dose:"The usual recommended dose of paracetamol for pediatrics is 10 to 15 mg per kg. SFDA Safety Communication of 26 October 2025, issued to remind healthcare professionals and the public of the risk of medication errors \u2014 overdose, wrong dose and improper administration technique \u2014 with paracetamol in children", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 16\u201317 years: 0.5\u20131 g every 4\u20136 hours; maximum 4 doses per day \u2014 the 1,000 mg per dose and 4,000 mg per day ceilings applied here. The same monograph states a maximum of 60 mg/kg per day, the per-kilogram ceiling this tool uses, and gives the interval as every 4\u20136 hours."}, caveat:"The 10 to 15 mg/kg per dose figure is the SFDA's. The 6-hourly and 4-hourly schedules and the 60 mg/kg/day ceiling are from the Amboss paediatric monograph as specified for this tool; Amboss permits up to 75 mg/kg/day from 2 years, and sets 4 hours as the shortest interval between doses. The 2-month minimum age follows the BNF for Children, which marks the boundary as a licensing one rather than a dosing one: \u201CNot licensed for use in children under 2 months by mouth; under 3 months by rectum\u201D. The entry\u2019s floor note carries that sentence in full. The daily maximum counts ALL routes and ALL paracetamol-containing preparations, including fixed combinations. This branch takes the upper end of the SFDA range, 15 mg/kg, six-hourly \u2014 four doses reaching the 60 mg/kg/day ceiling exactly"}, name:"Fever 39 \u00b0C or above, or moderate pain", type:"mgkgday", perKgDay:60, freq:4,
      maxDose:1000, maxDay:4000, maxDayPerKg:60, days:"as required", minMo:2,
      note:"15 mg/kg per dose every 6 hours. Never more than 4 doses in 24 hours and never above 60 mg/kg/day. Check every combination cold preparation the family is already giving — paracetamol is hidden in most of them, and that is the usual route to an overdose."},
-    {src:{topic:"Medication Errors with Paracetamol Use in Pediatrics", ref:"SFDA", drug:"Paracetamol", dx:"Fever below 39 \u00b0C, or mild pain", dose:"The usual recommended dose of paracetamol for pediatrics is 10 to 15 mg per kg. SFDA Safety Communication of 26 October 2025, issued to remind healthcare professionals and the public of the risk of medication errors \u2014 overdose, wrong dose and improper administration technique \u2014 with paracetamol in children", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 16\u201317 years: 0.5\u20131 g every 4\u20136 hours; maximum 4 doses per day \u2014 the 1,000 mg per dose and 4,000 mg per day ceilings applied here. The same monograph states a maximum of 60 mg/kg per day, the per-kilogram ceiling this tool uses, and gives the interval as every 4\u20136 hours."}, caveat:"The 10 to 15 mg/kg per dose figure is the SFDA's. The 6-hourly and 4-hourly schedules and the 60 mg/kg/day ceiling are from the Amboss paediatric monograph as specified for this tool; Amboss permits up to 75 mg/kg/day from 2 years, and sets 4 hours as the shortest interval between doses. The 2-month minimum age is set by this tool. The daily maximum counts ALL routes and ALL paracetamol-containing preparations, including fixed combinations. This branch takes the lower end of the SFDA range, 10 mg/kg, four-hourly. Six doses of 10 mg/kg also reach 60 mg/kg/day, the same ceiling as the six-hourly branch: what differs is the size of each dose and how soon it may be repeated, not the total paracetamol in a day"}, name:"Fever below 39 \u00b0C, or mild pain", type:"mgkgday", perKgDay:60, freq:6,
+    {src:{topic:"Medication Errors with Paracetamol Use in Pediatrics", ref:"SFDA", drug:"Paracetamol", dx:"Fever below 39 \u00b0C, or mild pain", dose:"The usual recommended dose of paracetamol for pediatrics is 10 to 15 mg per kg. SFDA Safety Communication of 26 October 2025, issued to remind healthcare professionals and the public of the risk of medication errors \u2014 overdose, wrong dose and improper administration technique \u2014 with paracetamol in children", ceiling:{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Absolute maximum", quote:"Child 16\u201317 years: 0.5\u20131 g every 4\u20136 hours; maximum 4 doses per day \u2014 the 1,000 mg per dose and 4,000 mg per day ceilings applied here. The same monograph states a maximum of 60 mg/kg per day, the per-kilogram ceiling this tool uses, and gives the interval as every 4\u20136 hours."}, caveat:"The 10 to 15 mg/kg per dose figure is the SFDA's. The 6-hourly and 4-hourly schedules and the 60 mg/kg/day ceiling are from the Amboss paediatric monograph as specified for this tool; Amboss permits up to 75 mg/kg/day from 2 years, and sets 4 hours as the shortest interval between doses. The 2-month minimum age follows the BNF for Children, which marks the boundary as a licensing one rather than a dosing one: \u201CNot licensed for use in children under 2 months by mouth; under 3 months by rectum\u201D. The entry\u2019s floor note carries that sentence in full. The daily maximum counts ALL routes and ALL paracetamol-containing preparations, including fixed combinations. This branch takes the lower end of the SFDA range, 10 mg/kg, four-hourly. Six doses of 10 mg/kg also reach 60 mg/kg/day, the same ceiling as the six-hourly branch: what differs is the size of each dose and how soon it may be repeated, not the total paracetamol in a day"}, name:"Fever below 39 \u00b0C, or mild pain", type:"mgkgday", perKgDay:60, freq:6,
      maxDose:1000, maxDay:4000, maxDayPerKg:60, days:"as required", minMo:2,
      note:"10 mg/kg per dose, repeatable after 4 hours. The smaller dose may be given sooner, but never more than 6 doses in 24 hours and never above 60 mg/kg/day — the same daily ceiling as the higher-dose branch. Check every combination cold preparation the family is already giving — paracetamol is hidden in most of them, and that is the usual route to an overdose."}
   ]},
@@ -1220,9 +1232,9 @@ const FORMULARY = [
 { drug:"Ibuprofen", nsaid:true,
   forms:[{label:"100 mg / 5 mL suspension",mgPer5:100}],
   indications:[
-    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever 39 \u00b0C or above, or pain the predominant symptom", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", ceiling:[{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Daily ceiling", quote:"Maximum 30 mg/kg per day \u2014 stated for every band from 3 months to 11 years, and the ceiling this tool applies at every age. Amboss permits up to 40 mg/kg/day; the lower of the two is used here."}, {ref:"Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition", topic:"Ibuprofen, page 1134", label:"Maximum dose", quote:"“Infants ≥6 months, Children, and Adolescents: 5 to 10 mg/kg/dose every 6 to 8 hours; <b>maximum single dose: 400 mg</b>; maximum daily dose: 40 mg/kg/day up to 1,200 mg, unless directed by physician; under physician supervision daily doses <b>≤2,400 mg</b> may be used (Kliegman 2011; L'Italien 2001; Sullivan 2011).”"}], caveat:"The 30 mg/kg/day ceiling is the BNF for Children\u2019s, quoted above, and is the reference figure for this tool. Amboss and the Harriet Lane Handbook, 2026 edition both permit up to 40 mg/kg/day; that higher allowance is noted but not applied. <b>The absolute daily ceiling applied here is 1,200 mg.</b> It comes from the Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition, which states: \u201Cmaximum daily dose: 40 mg/kg/day <b>up to 1,200 mg</b>, unless directed by physician; under physician supervision daily doses \u22642,400 mg may be used\u201D. Only the 1,200 mg absolute figure is taken from that sentence; its 40 mg/kg/day allowance is not, and the lower BNF for Children figure governs the milligrams-per-kilogram side instead. The 2,400 mg figure \u2014 which Harriet Lane (\u201Cmax. dose: The lesser of 40 mg/kg/24 hr or 2400 mg/24 hr\u201D), Amboss, and BNF for Children from 7 years all give \u2014 is the <b>supervised</b> ceiling, and this tool does not use it. 1,200 mg is also exactly three 400 mg doses, so the per-dose and daily limits agree instead of one being unreachable. The 400 mg per-dose ceiling is BNF for Children\u2019s (\u201C300\u2013400 mg 3\u20134 times a day\u201D at 12\u201317 years), so with three-times-daily dosing the per-dose figure is what binds in practice. The 6-month floor follows Nelson, Chapter 219. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same milligrams per kilogram every 8 hours, which is the every-8-hours schedule Nelson gives for ibuprofen in Chapter 219. The source sets the dose by temperature, so this tool carries the two branches separately rather than giving the higher dose to every child"}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], hardBlock:{minMo:6,why:'Nelson gives ibuprofen as an antipyretic only in children older than 6 months. Below that age this tool does not dispense it.',src:'Nelson Textbook of Pediatrics, 22nd edition \u2014 Chapter 219, Fever, Management: \u201Cacetaminophen 10-15 mg/kg/dose every 4 hours and ibuprofen in children &gt;6 months old at 5-10 mg/kg/dose every 8 hours\u201D.',alt:{match:'Paracetamol', label:'Open paracetamol instead',text:'<b>Paracetamol is the antipyretic for this age and it is stocked.</b> Nelson gives it at 10 \u2013 15 mg/kg per dose every 4 hours, and it carries its own entry in this calculator from 2 months upward.'}}, name:"Fever 39 \u00b0C or above, or pain the predominant symptom", type:"mgkgday", perKgDay:30, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:30, days:"as required", minMo:6,
+    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever 39 \u00b0C or above, or pain the predominant symptom", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", ceiling:[{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Daily ceiling", quote:"Mild to moderate pain | Pain and inflammation of soft-tissue injuries | Pyrexia with discomfort \u2014 Child 3\u20135 months: 50 mg 3 times a day, maximum daily dose to be given in 3\u20134 divided doses; maximum 30 mg/kg per day \u2026 Child 7\u20139 years: 200 mg 3 times a day, maximum daily dose to be given in 3\u20134 divided doses; maximum 30 mg/kg per day; maximum 2.4 g per day"}, {ref:"Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition", topic:"Ibuprofen, page 1134", label:"Maximum dose", quote:"“Infants ≥6 months, Children, and Adolescents: 5 to 10 mg/kg/dose every 6 to 8 hours; <b>maximum single dose: 400 mg</b>; maximum daily dose: 40 mg/kg/day up to 1,200 mg, unless directed by physician; under physician supervision daily doses <b>≤2,400 mg</b> may be used (Kliegman 2011; L'Italien 2001; Sullivan 2011).”"}], caveat:"The 30 mg/kg/day ceiling is the BNF for Children\u2019s, quoted above, and is the reference figure for this tool. Amboss and the Harriet Lane Handbook, 2026 edition both permit up to 40 mg/kg/day; that higher allowance is noted but not applied. <b>The absolute daily ceiling applied here is 1,200 mg.</b> It comes from the Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition, which states: \u201Cmaximum daily dose: 40 mg/kg/day <b>up to 1,200 mg</b>, unless directed by physician; under physician supervision daily doses \u22642,400 mg may be used\u201D. Only the 1,200 mg absolute figure is taken from that sentence; its 40 mg/kg/day allowance is not, and the lower BNF for Children figure governs the milligrams-per-kilogram side instead. The 2,400 mg figure \u2014 which Harriet Lane (\u201Cmax. dose: The lesser of 40 mg/kg/24 hr or 2400 mg/24 hr\u201D), Amboss, and BNF for Children from 7 years all give \u2014 is the <b>supervised</b> ceiling, and this tool does not use it. 1,200 mg is also exactly three 400 mg doses, so the per-dose and daily limits agree instead of one being unreachable. The 400 mg per-dose ceiling is BNF for Children\u2019s (\u201C300\u2013400 mg 3\u20134 times a day\u201D at 12\u201317 years), so with three-times-daily dosing the per-dose figure is what binds in practice. The 6-month floor follows Nelson, Chapter 219. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same milligrams per kilogram every 8 hours, which is the every-8-hours schedule Nelson gives for ibuprofen in Chapter 219. The source sets the dose by temperature, so this tool carries the two branches separately rather than giving the higher dose to every child"}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], hardBlock:{minMo:6,why:'Nelson gives ibuprofen as an antipyretic only in children older than 6 months. Below that age this tool does not dispense it.',src:'Nelson Textbook of Pediatrics, 22nd edition \u2014 Chapter 219, Fever, Management: \u201Cacetaminophen 10-15 mg/kg/dose every 4 hours and ibuprofen in children &gt;6 months old at 5-10 mg/kg/dose every 8 hours\u201D.',alt:{match:'Paracetamol', label:'Open paracetamol instead',text:'<b>Paracetamol is the antipyretic for this age and it is stocked.</b> Nelson gives it at 10 \u2013 15 mg/kg per dose every 4 hours, and it carries its own entry in this calculator from 2 months upward.'}}, name:"Fever 39 \u00b0C or above, or pain the predominant symptom", type:"mgkgday", perKgDay:30, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:30, days:"as required", minMo:6,
      note:"10 mg/kg per dose every 8 hours \u2014 the dose the source specifies for a temperature of 39 \u00b0C or above, and for fever below 39 \u00b0C where pain is the predominant symptom. Minimum age 6 months. Give with food. Avoid in dehydration, varicella, renal impairment, or active wheeze."},
-    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever below 39 \u00b0C", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", ceiling:[{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Daily ceiling", quote:"Maximum 30 mg/kg per day \u2014 stated for every band from 3 months to 11 years, and the ceiling this tool applies at every age. Amboss permits up to 40 mg/kg/day; the lower of the two is used here."}, {ref:"Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition", topic:"Ibuprofen, page 1134", label:"Maximum dose", quote:"“Infants ≥6 months, Children, and Adolescents: 5 to 10 mg/kg/dose every 6 to 8 hours; <b>maximum single dose: 400 mg</b>; maximum daily dose: 40 mg/kg/day up to 1,200 mg, unless directed by physician; under physician supervision daily doses <b>≤2,400 mg</b> may be used (Kliegman 2011; L'Italien 2001; Sullivan 2011).”"}], caveat:"The 30 mg/kg/day ceiling is the BNF for Children\u2019s, quoted above, and is the reference figure for this tool. Amboss and the Harriet Lane Handbook, 2026 edition both permit up to 40 mg/kg/day; that higher allowance is noted but not applied. <b>The absolute daily ceiling applied here is 1,200 mg.</b> It comes from the Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition, which states: \u201Cmaximum daily dose: 40 mg/kg/day <b>up to 1,200 mg</b>, unless directed by physician; under physician supervision daily doses \u22642,400 mg may be used\u201D. Only the 1,200 mg absolute figure is taken from that sentence; its 40 mg/kg/day allowance is not, and the lower BNF for Children figure governs the milligrams-per-kilogram side instead. The 2,400 mg figure \u2014 which Harriet Lane (\u201Cmax. dose: The lesser of 40 mg/kg/24 hr or 2400 mg/24 hr\u201D), Amboss, and BNF for Children from 7 years all give \u2014 is the <b>supervised</b> ceiling, and this tool does not use it. 1,200 mg is also exactly three 400 mg doses, so the per-dose and daily limits agree instead of one being unreachable. The 400 mg per-dose ceiling is BNF for Children\u2019s (\u201C300\u2013400 mg 3\u20134 times a day\u201D at 12\u201317 years), so with three-times-daily dosing the per-dose figure is what binds in practice. The 6-month floor follows Nelson, Chapter 219. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same milligrams per kilogram every 8 hours, which is the every-8-hours schedule Nelson gives for ibuprofen in Chapter 219. The source sets the dose by temperature, so this tool carries the two branches separately rather than giving the higher dose to every child"}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], hardBlock:{minMo:6,why:'Nelson gives ibuprofen as an antipyretic only in children older than 6 months. Below that age this tool does not dispense it.',src:'Nelson Textbook of Pediatrics, 22nd edition \u2014 Chapter 219, Fever, Management: \u201Cacetaminophen 10-15 mg/kg/dose every 4 hours and ibuprofen in children &gt;6 months old at 5-10 mg/kg/dose every 8 hours\u201D.',alt:{match:'Paracetamol', label:'Open paracetamol instead',text:'<b>Paracetamol is the antipyretic for this age and it is stocked.</b> Nelson gives it at 10 \u2013 15 mg/kg per dose every 4 hours, and it carries its own entry in this calculator from 2 months upward.'}}, name:"Fever below 39 \u00b0C", type:"mgkgday", perKgDay:15, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:15, days:"as required", minMo:6,
+    {src:{topic:"Fever in Children", ref:"Amboss", drug:"Ibuprofen (systemic)", dx:"Fever below 39 \u00b0C", dose:"Oral, children 6 months to 2 years: 5 mg/kg for temperatures &lt;39 \u00b0C; 10 mg/kg for temperatures \u226539 \u00b0C. Maximum 40 mg/kg daily. Where there is fever below 39 \u00b0C with concomitant pain, choose the dose that treats the predominant symptom", ceiling:[{ref:"BNF for Children", topic:"2020\u20132021 edition", label:"Daily ceiling", quote:"Mild to moderate pain | Pain and inflammation of soft-tissue injuries | Pyrexia with discomfort \u2014 Child 3\u20135 months: 50 mg 3 times a day, maximum daily dose to be given in 3\u20134 divided doses; maximum 30 mg/kg per day \u2026 Child 7\u20139 years: 200 mg 3 times a day, maximum daily dose to be given in 3\u20134 divided doses; maximum 30 mg/kg per day; maximum 2.4 g per day"}, {ref:"Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition", topic:"Ibuprofen, page 1134", label:"Maximum dose", quote:"“Infants ≥6 months, Children, and Adolescents: 5 to 10 mg/kg/dose every 6 to 8 hours; <b>maximum single dose: 400 mg</b>; maximum daily dose: 40 mg/kg/day up to 1,200 mg, unless directed by physician; under physician supervision daily doses <b>≤2,400 mg</b> may be used (Kliegman 2011; L'Italien 2001; Sullivan 2011).”"}], caveat:"The 30 mg/kg/day ceiling is the BNF for Children\u2019s, quoted above, and is the reference figure for this tool. Amboss and the Harriet Lane Handbook, 2026 edition both permit up to 40 mg/kg/day; that higher allowance is noted but not applied. <b>The absolute daily ceiling applied here is 1,200 mg.</b> It comes from the Lexicomp Pediatric & Neonatal Dosage Handbook, 28th edition, which states: \u201Cmaximum daily dose: 40 mg/kg/day <b>up to 1,200 mg</b>, unless directed by physician; under physician supervision daily doses \u22642,400 mg may be used\u201D. Only the 1,200 mg absolute figure is taken from that sentence; its 40 mg/kg/day allowance is not, and the lower BNF for Children figure governs the milligrams-per-kilogram side instead. The 2,400 mg figure \u2014 which Harriet Lane (\u201Cmax. dose: The lesser of 40 mg/kg/24 hr or 2400 mg/24 hr\u201D), Amboss, and BNF for Children from 7 years all give \u2014 is the <b>supervised</b> ceiling, and this tool does not use it. 1,200 mg is also exactly three 400 mg doses, so the per-dose and daily limits agree instead of one being unreachable. The 400 mg per-dose ceiling is BNF for Children\u2019s (\u201C300\u2013400 mg 3\u20134 times a day\u201D at 12\u201317 years), so with three-times-daily dosing the per-dose figure is what binds in practice. The 6-month floor follows Nelson, Chapter 219. The quoted band covers 6 months to 2 years; above 2 years this tool continues the same milligrams per kilogram every 8 hours, which is the every-8-hours schedule Nelson gives for ibuprofen in Chapter 219. The source sets the dose by temperature, so this tool carries the two branches separately rather than giving the higher dose to every child"}, ask:["Has the child ever reacted to ibuprofen, aspirin or another anti-inflammatory? A rash, swelling of the lips or face, wheeze or a blocked nose after a dose all count.","Does the child have asthma? Most asthmatic children tolerate ibuprofen, but a minority get bronchospasm from it. Ask whether ibuprofen or aspirin has ever made their breathing worse \u2014 if it has, do not give it.","Any kidney problem, or anything reducing blood flow to the kidneys right now \u2014 vomiting, diarrhoea, poor drinking, dehydration? A febrile child who is not drinking is the common real-world setting for ibuprofen-related kidney injury. Rehydrate first, or use paracetamol instead.","Chickenpox? Avoid ibuprofen \u2014 it is linked with severe skin and soft-tissue infection in varicella.","Stomach ulcer, gastrointestinal bleeding or a bleeding disorder?"], hardBlock:{minMo:6,why:'Nelson gives ibuprofen as an antipyretic only in children older than 6 months. Below that age this tool does not dispense it.',src:'Nelson Textbook of Pediatrics, 22nd edition \u2014 Chapter 219, Fever, Management: \u201Cacetaminophen 10-15 mg/kg/dose every 4 hours and ibuprofen in children &gt;6 months old at 5-10 mg/kg/dose every 8 hours\u201D.',alt:{match:'Paracetamol', label:'Open paracetamol instead',text:'<b>Paracetamol is the antipyretic for this age and it is stocked.</b> Nelson gives it at 10 \u2013 15 mg/kg per dose every 4 hours, and it carries its own entry in this calculator from 2 months upward.'}}, name:"Fever below 39 \u00b0C", type:"mgkgday", perKgDay:15, freq:3, maxDose:400, maxDay:1200, maxDayPerKg:15, days:"as required", minMo:6,
      note:"5 mg/kg per dose every 8 hours \u2014 the dose the source specifies for a temperature below 39 \u00b0C. If pain rather than fever is the predominant symptom, use the higher-dose indication instead. Minimum age 6 months. Give with food. Avoid in dehydration, varicella, renal impairment, or active wheeze."}
   ]},
 
@@ -1244,7 +1256,7 @@ const FORMULARY = [
     { hardBlock:{minMo:144,minKg:35,
         why:'The Saudi FDA advises that domperidone is not indicated in children younger than 12 years or '+
             'weighing less than 35 kg because of insufficient efficacy evidence.',
-        src:'Saudi FDA recommendation issued September 2026.',
+        src:'Saudi FDA recommendation issued 3 June 2025.',
         eligible:{title:'For eligible adolescents', items:[
           '10 mg up to three times daily',
           'Maximum 30 mg/day',
@@ -1256,9 +1268,9 @@ const FORMULARY = [
                'calculator from 6 months and 8 kg upward.'}},
      src:{topic:"Nausea and Vomiting in Adolescents", ref:"SFDA", drug:"Domperidone",
           dx:"Nausea and vomiting — adolescents 12 years and over weighing 35 kg or more",
-          dose:"10 mg up to three times daily. Maximum 30 mg/day. Treatment usually no longer than 1 week. Avoid in patients with QT prolongation, significant electrolyte disturbances or relevant cardiac disease. Saudi FDA recommendation issued September 2026",
-          caveat:"The Saudi FDA advises that domperidone is not indicated in children younger than 12 years or weighing less than 35 kg because of insufficient efficacy evidence. Recommendation issued September 2026."},
-     name:"Nausea and vomiting", type:"fixedAge",
+          dose:"10 mg up to three times daily. Maximum 30 mg/day. Treatment usually no longer than 1 week. Avoid in patients with QT prolongation, significant electrolyte disturbances or relevant cardiac disease. Saudi FDA recommendation issued 3 June 2025",
+          caveat:"The Saudi FDA advises that domperidone is not indicated in children younger than 12 years or weighing less than 35 kg because of insufficient efficacy evidence. Recommendation issued 3 June 2025."},
+     name:"Nausea and vomiting", type:"fixedAge", maxDay:30,
      bands:[{label:"12 years and over, 35 kg and over", mg:10, freq:3, maxMo:999, minKg:35}],
      days:"7 (maximum)", minMo:144,
      giveExtra:"Stop after a week unless there is a clear reason to continue.",
@@ -1326,7 +1338,7 @@ const FORMULARY = [
   indications:[
     {src:{topic:"Scabies", ref:"Amboss", drug:"Permethrin 5%", dx:"Scabies \u2014 topical", dose:"5% cream: apply a thin, uniform layer and massage gently and thoroughly into ALL skin surfaces \u2014 entire trunk and extremities, from the neck to the toes, including the soles of the feet. Wash off by showering or bathing after 8 to 14 hours. One treatment is usually successful in eradicating scabies. There is no consensus on retreatment: some experts retreat if symptoms persist after 1 week, others only if live mites are seen, others retreat routinely, particularly in severe cases with diffuse cutaneous findings", caveat:"The infant and immunocompromised exception in the instruction above \u2014 covering the scalp, face, neck and ears \u2014 is standard practice and is not drawn from this source, which states neck to toes. This tool previously set a 2-month floor on its own judgement; the Harriet Lane Handbook allows treatment below 1 month with a shorter contact time, so the floor is now 1 month.", ceiling:{ref:"Harriet Lane", topic:"Permethrin", label:"Minimum age", quote:"\u201CScabies: Apply 5% cream from neck to toe (head to toe for infants and toddlers); wash off with water in 8\u201314 hr. May repeat in 14 days if mites appear. <b>Use in full-term infants &lt;1 mo is safe and effective when applied for a 6-hr period.</b>\u201D"}}, route:"apply to the skin", name:"Scabies", type:"label", days:"single application · may repeat in 14 days if mites appear", minMo:1,
      text:"Apply to the whole body from the neck down in a child over 2 years. Under 2 years, and in anyone who is immunocompromised or has crusted scabies, cover the scalp, face (keeping clear of the eyes and mouth), neck and ears as well. Wash off after 8–14 hours",
-     note:"<b>Retreatment.</b> This entry follows the Harriet Lane Handbook, 2026 edition: \u201CMay repeat in <b>14 days</b> if mites appear.\u201D Note the condition \u2014 retreatment is for <b>live mites</b>, not for itch, which commonly persists for weeks after successful treatment. Amboss records that there is <b>no consensus</b> on retreatment: \u201Csome experts retreat if symptoms persist after 1 week, others only if live mites are seen, others retreat routinely, particularly in severe cases with diffuse cutaneous findings.\u201D Where the sources differ, this tool takes the figure Harriet Lane states.<br><br>In infants and young children include the scalp, face (avoiding eyes and mouth), neck and ears. Treat all household contacts at the same time and launder bedding and clothing."}
+     note:"<b>Retreatment.</b> This entry follows the Harriet Lane Handbook, 2026 edition: \u201CMay repeat in <b>14 days</b> if mites appear.\u201D Note the condition \u2014 retreatment is for <b>live mites</b>, not for itch, which commonly persists for weeks after successful treatment. Amboss sets the disagreement out in full: \u201CNo consensus on the need for retreatment; some experts recommend retreatment if symptoms persist after 1 week, while others recommend retreatment only if live mites are observed. Still others recommend routine retreatment (i.e., 2 courses), particularly in severe cases with diffuse cutaneous findings.\u201D Where the sources differ, this tool takes the figure Harriet Lane states.<br><br>In infants and young children include the scalp, face (avoiding eyes and mouth), neck and ears. Treat all household contacts at the same time and launder bedding and clothing."}
   ]},
 
 { drug:"Simethicone",
@@ -1396,7 +1408,22 @@ function buildPrep(){
   f.style.display='block'; $('ptRow').className='grid-3';
 }
 
-$('med').addEventListener('change',function(){
+/* البطاقة تُمحى عند أيّ تغييرٍ في المدخلات؛ ونافذتا التشخيص والتحويل كانتا
+   تبقيان، فيُقرأ تشخيصُ المسالك فوق دواءٍ آخر. لا إخراجَ يبقى بلا حسابٍ جارٍ. */
+/* يُظهر التوجيه ويُخفيه. لا يمسّ شيئًا آخر في الصفحة. */
+function toggleA2HS(){
+  const h=document.getElementById('a2hsHint');
+  const b=document.querySelector('.btn-a2hs');
+  if(!h||!b) return;
+  const open=h.hasAttribute('hidden');
+  if(open) h.removeAttribute('hidden'); else h.setAttribute('hidden','');
+  b.setAttribute('aria-expanded', open?'true':'false');
+}
+
+function hideDxPanels(){
+  ['dxPanel','referPanel'].forEach(i=>{ const e=$(i); if(e){ e.style.display='none'; e.innerHTML=''; } });
+}
+$('med').addEventListener('change',function(){ hideDxPanels();
   buildPrep();
   resetSinus(); resetIron(); resetSev();
   if($('gateRedirect')) $('gateRedirect').style.display='none';
@@ -1409,8 +1436,8 @@ $('med').addEventListener('change',function(){
   });
   if(s.options.length===2) s.selectedIndex=1;      // single indication → preselect
 });
-$('dx').addEventListener('change',()=>{$('result').style.display='none';resetSinus(); resetIron(); resetSev();if($('gateRedirect'))$('gateRedirect').style.display='none'});
-$('prep').addEventListener('change',()=>{$('result').style.display='none';if($('gateRedirect'))$('gateRedirect').style.display='none'});
+$('dx').addEventListener('change',()=>{hideDxPanels();$('result').style.display='none';resetSinus(); resetIron(); resetSev();if($('gateRedirect'))$('gateRedirect').style.display='none'});
+$('prep').addEventListener('change',()=>{hideDxPanels();$('result').style.display='none';if($('gateRedirect'))$('gateRedirect').style.display='none'});
 
 /* ═══════════════════ AGE: one value + a Years / Months switch ═══════════════════ */
 let ageUnit='years';
@@ -1476,6 +1503,21 @@ function calculate(){
   const ageMo = ageUnit==='years' ? aNum*12 : aNum;
 
   const med=FORMULARY[mi]; let ind=med.indications[ii];
+  /* نافذتا المسالك. التشخيص قبل العلاج دائمًا، فيُعرض أعلى الصفحة
+     ولو انتهى الأمر إلى حجب؛ والتحويل أسفلها. */
+  (function(){
+    const dp=$('dxPanel'), rp=$('referPanel');
+    const dxHtml  = !ind ? null : (ind.uti ? UTI_DX : (ind.giardia ? GIARD_DX : null));
+    const refHtml = (ind && ind.uti) ? UTI_REFER : null;
+    if(dxHtml){
+      dp.innerHTML=dxHtml; dp.style.display='block';
+      if(refHtml){ rp.innerHTML=refHtml; rp.style.display='block'; }
+      else { rp.style.display='none'; rp.innerHTML=''; }
+    }else{
+      dp.style.display='none';  dp.innerHTML='';
+      rp.style.display='none';  rp.innerHTML='';
+    }
+  })();
 
   /* Indications whose decision precedes the dose. The calculator must not become a
      back door around the pathway that makes that decision. */
@@ -2074,6 +2116,51 @@ const FLOOR_WHY = {
    block and not an alert: nothing is calculated and no milligram figure reaches the screen,
    because a number on the card can be read as a prescription however the warning above it
    is worded. */
+
+/* نافذتا المسالك: التشخيص قبل العلاج، والتحويل بعده. النصّ من نيلسون الفصل 575. */
+const UTI_DX =
+ '<div class="chk nfo" style="border-left-color:var(--gold);background:#FBF8F1">'+
+ '<h4 style="color:var(--navy-800)">Diagnosis — Nelson, Ch. 575</h4>'+
+ '<div class="nfo-b">'+
+ '<p>“Pyuria is defined as ≥5 white blood cells (WBCs)/high-power field on a centrifuged '+
+ 'specimen… or any leukocyte esterase on a dipstick.”</p>'+
+ '<p><b>Diagnosis needs both:</b> “a positive urinalysis… (i.e., presence of pyuria) plus a '+
+ 'urine culture with ≥50,000 colony-forming units (CFU)/mL of a single uropathogen.”</p>'+
+ '<p><b>Before the culture:</b> “If the symptoms are severe, and the urinalysis shows pyuria, '+
+ 'presumptive treatment should be started while awaiting urine culture results. If the symptoms '+
+ 'are mild or the diagnosis is doubtful, treatment can be delayed until the results of culture '+
+ 'are known.”</p>'+
+ '<p>“For children 2-24 months who are not toilet trained, a catheterized urine sample should '+
+ 'be obtained.”</p>'+
+ '</div></div>';
+
+
+/* الجيارديا: تشخيصٌ فقط، بلا نافذة تحويل. النصّ من نيلسون 328.1. */
+const GIARD_DX =
+ '<div class="chk nfo" style="border-left-color:var(--gold);background:#FBF8F1">'+
+ '<h4 style="color:var(--navy-800)">Diagnosis — Nelson, Ch. 328.1</h4>'+
+ '<div class="nfo-b">'+
+ '<p>“Giardiasis should be considered in children who have acute nondysenteric diarrhea, '+
+ 'persistent diarrhea… malabsorption, chronic crampy abdominal pain and bloating, failure to '+
+ 'thrive, or weight loss.”</p>'+
+ '<p>“Stool enzyme immunoassay (EIA) or direct fluorescent antibody tests for Giardia antigens '+
+ 'are the tests of choice… more sensitive for detection of Giardia than microscopy.”</p>'+
+ '<p><b>If only microscopy is available:</b> “three stool specimens are required to achieve a '+
+ 'sensitivity of &gt;90%.”</p>'+
+ '</div></div>';
+
+const UTI_REFER =
+ '<div class="chk nfo" style="border-left-color:#C8761F;background:#FDF8F1">'+
+ '<h4 style="color:#8A4F12">Referral and intravenous treatment — Nelson, Ch. 575</h4>'+
+ '<div class="nfo-b">'+
+ '<p>“A UTI can be treated safely and effectively with oral antibiotics in the outpatient '+
+ 'setting, including in younger children. Thus route of therapy should be based on practical '+
+ 'considerations.”</p>'+
+ '<p><b>Refer for parenteral therapy:</b> “Parenteral therapy should be used in children who '+
+ 'are dehydrated, are vomiting, are unable to drink fluids, have complicated infection, or in '+
+ 'whom urosepsis is a possibility.”</p>'+
+ '</div></div>';
+
 function abxInfantBlock(drugName, ageMo){
   const age = (ageMo==null) ? 'this age'
             : (ageMo<1 ? 'a newborn' : ageMo+(ageMo===1?' month old':' months old'));
@@ -2708,6 +2795,11 @@ function resetAll(){
   ['wt','ageVal'].forEach(i=>$(i).value='');
   setAgeUnit('years');
   $('result').style.display='none';
+  ['dxPanel','referPanel'].forEach(i=>{$(i).style.display='none'; $(i).innerHTML='';});
+  /* لوحةُ «احفظ الموقع كتطبيق» تُطوى مع ما يُطوى — لا يبقى شيءٌ مفتوحًا بعد Clear. */
+  const h=$('a2hsHint'), ab=document.querySelector('.btn-a2hs');
+  if(h) h.setAttribute('hidden','');
+  if(ab) ab.setAttribute('aria-expanded','false');
 }
 
 /* ═══════════════════ DRAWER ═══════════════════ */
